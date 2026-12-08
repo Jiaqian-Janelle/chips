@@ -33,6 +33,8 @@ p{margin:0}
 .asm{display:inline-block;font-size:12px;padding:2px 7px;border-radius:5px;background:rgba(210,142,5,.14);color:#E9B24A;border:1px solid rgba(210,142,5,.35);white-space:nowrap}
 :focus-visible{outline:2px solid var(--te);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+a.co{color:inherit;text-decoration:none;border-bottom:1px solid rgba(61,214,200,.35);transition:color .15s,border-color .15s}
+a.co:hover,a.co:focus-visible{color:var(--te);border-bottom-color:var(--te)}
 </style>
 </head>
 <body>
@@ -99,10 +101,10 @@ th.n{text-align:right}
   <div class="grid2">
    <div class="panel">
     <h3>Operating margin, latest quarter</h3>
-    <div class="chart" id="opm"></div>
+    <div class="chart" id="opm" data-lk></div>
     <p class="src" style="margin-top:10px">Operating income ÷ revenue from each company's latest quarterly report (mostly GAAP; Broadcom is company-wide non-GAAP and includes software). Intel Foundry is segment-level.</p>
    </div>
-   <div class="tw scroll"><table class="stack"><thead><tr><th>Company · link</th><th class="n">Quarterly revenue</th><th class="n">Gross margin</th></tr></thead><tbody id="revT"></tbody></table></div>
+   <div class="tw scroll"><table class="stack"><thead><tr><th>Company · link</th><th class="n">Quarterly revenue</th><th class="n">Gross margin</th></tr></thead><tbody data-lk id="revT"></tbody></table></div>
   </div>
   <div class="panel" style="margin-top:18px;display:grid;gap:10px">
    <h3>How to read this</h3>
@@ -216,7 +218,7 @@ details.as summary{cursor:pointer;color:var(--te);min-height:32px}
 .mk p{color:#C9D3DB;font-size:15px}
 .mk .num{font:500 13.5px var(--fm);color:var(--ink)}
 </style>
-<section class="band" id="markets">
+<section class="band" id="markets" data-lk>
  <div class="wrap">
   <h2>Markets: who is making money, and how big each pool is</h2>
   <p class="lead">Ordered along the supply chain. The profitability tag is a judgement based on the margins above.</p>
@@ -243,7 +245,7 @@ details.as summary{cursor:pointer;color:var(--te);min-height:32px}
 .risk{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
 .risk .panel p{color:#C9D3DB;font-size:15px}
 </style>
-<section class="band" id="path">
+<section class="band" id="path" data-lk>
  <div class="wrap">
   <h2>Path for a new entrant: go fabless into a niche first; build packaging or fabs only once volume exists</h2>
   <p class="lead">An analytical judgement from the data above, not investment advice. "Buy raw materials, design and manufacture" breaks down like this: the foundry buys the wafer materials, while a fabless company buys finished wafers and memory (HBM or LPDDR), and memory is currently the scarcest and most expensive input.</p>
@@ -290,6 +292,39 @@ details.as summary{cursor:pointer;color:var(--te);min-height:32px}
 <div class="tip" id="tip" role="tooltip"></div>
 
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+/* Company links: official websites. Used by the market map, players table and any container marked data-lk. */
+window.CO_URL={
+"NVIDIA":"https://www.nvidia.com/","NVIDIA data centre":"https://www.nvidia.com/en-us/data-center/","AMD":"https://www.amd.com/","AMD data centre":"https://www.amd.com/en/products/data-center.html","Intel":"https://www.intel.com/","Intel Foundry":"https://www.intel.com/content/www/us/en/foundry/overview.html",
+"TSMC":"https://www.tsmc.com/english","Samsung":"https://semiconductor.samsung.com/","Samsung (chips)":"https://semiconductor.samsung.com/","Samsung chip division":"https://semiconductor.samsung.com/","Samsung Memory":"https://semiconductor.samsung.com/dram/","Samsung Foundry":"https://semiconductor.samsung.com/foundry/",
+"SK hynix":"https://www.skhynix.com/","Micron":"https://www.micron.com/","Broadcom":"https://www.broadcom.com/","Broadcom AI chips":"https://www.broadcom.com/","Marvell":"https://www.marvell.com/","Qualcomm":"https://www.qualcomm.com/","MediaTek":"https://www.mediatek.com/",
+"Google":"https://cloud.google.com/tpu","Google TPU":"https://cloud.google.com/tpu","AWS":"https://aws.amazon.com/ai/machine-learning/trainium/","AWS (Annapurna)":"https://aws.amazon.com/ai/machine-learning/trainium/","Amazon":"https://www.aboutamazon.com/","Microsoft":"https://www.microsoft.com/","Alphabet":"https://abc.xyz/","Meta":"https://about.meta.com/","OpenAI":"https://openai.com/","Apple":"https://www.apple.com/",
+"Huawei":"https://www.huawei.com/en/","Huawei (Ascend)":"https://www.huawei.com/en/","Cerebras":"https://www.cerebras.ai/","Groq":"https://groq.com/","Etched":"https://www.etched.com/","MatX":"https://matx.com/","Ayar Labs":"https://ayarlabs.com/","Rapidus":"https://www.rapidus.inc/en/","IonQ":"https://ionq.com/","SkyWater":"https://www.skywatertechnology.com/","SkyWater Technology":"https://www.skywatertechnology.com/",
+"Texas Instruments":"https://www.ti.com/","Silicon Labs":"https://www.silabs.com/","onsemi":"https://www.onsemi.com/","Synaptics":"https://www.synaptics.com/","GlobalFoundries":"https://gf.com/","ASE":"https://ase.aseglobal.com/","ASE / SPIL":"https://ase.aseglobal.com/","SMIC":"https://www.smics.com/en/",
+"ASML":"https://www.asml.com/","Applied Materials":"https://www.appliedmaterials.com/","Lam Research":"https://www.lamresearch.com/","Tokyo Electron":"https://www.tel.com/","KLA":"https://www.kla.com/","Synopsys":"https://www.synopsys.com/","Cadence":"https://www.cadence.com/","Ansys":"https://www.ansys.com/","Siemens EDA":"https://eda.sw.siemens.com/","Arm":"https://www.arm.com/","SiFive":"https://www.sifive.com/",
+"Supermicro":"https://www.supermicro.com/","Dell":"https://www.dell.com/","HPE":"https://www.hpe.com/","Foxconn":"https://www.foxconn.com/en-us","Quanta":"https://www.quantatw.com/","Wiwynn":"https://www.wiwynn.com/",
+"Kioxia":"https://www.kioxia.com/","Sandisk":"https://www.sandisk.com/","CXMT":"https://www.cxmt.com/","YMTC":"https://www.ymtc.com/","Nanya":"https://www.nanya.com/en","Winbond":"https://www.winbond.com/","Amkor":"https://amkor.com/","Infineon":"https://www.infineon.com/","Analog Devices":"https://www.analog.com/","NXP":"https://www.nxp.com/","STMicroelectronics":"https://www.st.com/","Renesas":"https://www.renesas.com/","Microchip":"https://www.microchip.com/","Lattice":"https://www.latticesemi.com/",
+"Hua Hong":"https://www.huahonggrace.com/","UMC":"https://www.umc.com/","Advantest":"https://www.advantest.com/","Teradyne":"https://www.teradyne.com/","Credo":"https://credosemi.com/","Astera Labs":"https://www.asteralabs.com/","Realtek":"https://www.realtek.com/","Monolithic Power":"https://www.monolithicpower.com/","Shin-Etsu Chemical":"https://www.shinetsu.co.jp/en/","Coherent":"https://www.coherent.com/","Lumentum":"https://www.lumentum.com/","Tenstorrent":"https://tenstorrent.com/",
+"Meta MTIA":"https://ai.meta.com/","Microsoft Maia":"https://www.microsoft.com/","Cambricon":"https://www.cambricon.com/","Kokusai Electric":"https://www.kokusai-electric.com/en/","Screen Holdings":"https://www.screen.co.jp/en/","ASM International":"https://www.asm.com/","Lasertec":"https://www.lasertec.co.jp/en/","SUMCO":"https://www.sumcosi.com/english/","Entegris":"https://www.entegris.com/","JSR":"https://www.jsr.co.jp/jsr/en/","Naura":"https://www.naura.com/","AMEC":"https://www.amec-inc.com/","Zeiss SMT":"https://www.zeiss.com/semiconductor-manufacturing-technology/","Disco":"https://www.disco.co.jp/eg/","BE Semiconductor (Besi)":"https://www.besi.com/","Onto Innovation":"https://ontoinnovation.com/",
+"Tower Semiconductor":"https://towersemi.com/","PSMC":"https://www.powerchip.com/en-global","Vanguard (VIS)":"https://www.vis.com.tw/en/","JCET":"https://www.jcetglobal.com/en/","Powertech (PTI)":"https://www.pti.com.tw/en/","Ibiden":"https://www.ibiden.com/","Unimicron":"https://www.unimicron.com/","Ampere":"https://amperecomputing.com/",
+"Novatek":"https://www.novatek.com.tw/en-global","UNISOC":"https://www.unisoc.com/en/","Ambarella":"https://www.ambarella.com/","Mobileye":"https://www.mobileye.com/","Skyworks":"https://www.skyworksinc.com/","Qorvo":"https://www.qorvo.com/","Wolfspeed":"https://www.wolfspeed.com/","Rambus":"https://www.rambus.com/","Andes Technology":"https://www.andestech.com/en/","Empyrean":"https://www.empyrean.com.cn/en/","Lightmatter":"https://lightmatter.co/",
+"SambaNova":"https://sambanova.ai/","d-Matrix":"https://www.d-matrix.ai/","Axelera AI":"https://axelera.ai/","Hailo":"https://hailo.ai/","EnCharge AI":"https://www.enchargeai.com/","Positron":"https://www.positron.ai/","Xsight Labs":"https://xsightlabs.com/","Eliyan":"https://eliyan.com/","Cornelis Networks":"https://www.cornelisnetworks.com/"};
+/* names that are also ordinary words or too generic to link inside running text */
+window.CO_NOAUTO=new Set([]);
+(function(){
+ const names=Object.keys(CO_URL).filter(n=>!CO_NOAUTO.has(n)).sort((a,b)=>b.length-a.length);
+ const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+ const src="(^|[^\\w-])("+names.map(esc).join("|")+")(?![\\w-])";const re=new RegExp(src,"g"),reT=new RegExp(src);
+ window.coLink=(n,label)=>CO_URL[n]?`<a class="co" href="${CO_URL[n]}" target="_blank" rel="noopener">${label||n}</a>`:(label||n);
+ function linkify(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:t=>t.parentElement.closest("a,button,script,style,input,svg,h2")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const todo=[];let n;while((n=w.nextNode()))if(reT.test(n.nodeValue))todo.push(n);
+  todo.forEach(t=>{const s=t.nodeValue;const f=document.createDocumentFragment();let last=0;s.replace(re,(m,pre,name,off)=>{const st=off+pre.length;f.append(s.slice(last,st));const a=document.createElement("a");a.className="co";a.href=CO_URL[name];a.target="_blank";a.rel="noopener";a.textContent=name;f.append(a);last=st+name.length;return m});f.append(s.slice(last));t.replaceWith(f)});
+ }
+ window.coLinkify=linkify;
+ let q=false;new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;document.querySelectorAll("[data-lk]").forEach(linkify)})}).observe(document,{childList:true,subtree:true});
+})();
+</script>
 <script>
 {
 "use strict";

@@ -185,8 +185,9 @@ nav.bar a[aria-current="true"]{color:var(--te);border-bottom-color:var(--te)}
 
 <style>
 .mm-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:18px;margin-top:28px;align-items:start}
-#coMap{aspect-ratio:16/10}@media (max-width:640px){#coMap{aspect-ratio:3/4}}
+#coMap{aspect-ratio:16/11}@media (max-width:640px){#coMap{aspect-ratio:3/4}}
 .tm{position:relative;width:100%;border-radius:10px;overflow:hidden;background:#0B1015;border:1px solid var(--ln)}
+.tm a.t{text-decoration:none}
 .tm .t{position:absolute;box-sizing:border-box;border:1px solid #0A0D11;padding:6px 7px;overflow:hidden;color:#06141A;cursor:default;transition:filter .15s}
 .tm .t:hover,.tm .t:focus{filter:brightness(1.15);outline:none;z-index:2}
 .tm .t b{display:block;font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -202,7 +203,7 @@ nav.bar a[aria-current="true"]{color:var(--te);border-bottom-color:var(--te)}
 <section class="band" id="map">
  <div class="wrap">
   <h2>The market map: memory and AI compute account for most of 2026's growth</h2>
-  <p class="lead" style="margin-top:14px">Left: the 2026 market by product category. Right: the largest listed chip companies by layer of the supply chain, with tile area set by latest-quarter revenue and colour by year-on-year growth. Hover or focus a tile for figures.</p>
+  <p class="lead" style="margin-top:14px">Left: the 2026 market by product category. Right: the largest listed chip companies by layer of the supply chain, with tile area set by latest-quarter revenue and colour by year-on-year growth. Hover or focus a tile for figures; select a company to open its website.</p>
   <div class="mm-g">
    <div>
     <h3 style="margin-bottom:10px">2026 market by product ($1.8T)</h3>
@@ -213,7 +214,7 @@ nav.bar a[aria-current="true"]{color:var(--te);border-bottom-color:var(--te)}
     <h3 style="margin-bottom:10px">Company heatmap: latest-quarter revenue and growth</h3>
     <div class="tm" id="coMap"></div>
     <div class="lg" id="coLeg"></div>
-    <p class="src" style="margin-top:8px">Latest reported quarter, ended June–October 2026, from company releases. Non-USD figures converted at the rates the companies or their reporters used (KRW ≈ 1,335/$, EUR ≈ $1.15). Intel shown as one company; Samsung is its Device Solutions (chip) division, whose year-ago figure is not on this page.</p>
+    <p class="src" style="margin-top:8px">Latest reported quarter, ended June–October 2026, from company releases. Non-USD figures converted at the rates the companies or their reporters used (KRW ≈ 1,335/$, EUR ≈ $1.15, NT$ ≈ 32/$, JPY ≈ 158/$, Renesas's own planning rate). Tokyo Electron's July–September quarter is its first-half total less its first quarter. Intel shown as one company; Samsung is its Device Solutions (chip) division, whose year-ago figure is not on this page.</p>
    </div>
   </div>
  </div>
@@ -301,7 +302,7 @@ nav.bar a[aria-current="true"]{color:var(--te);border-bottom-color:var(--te)}
  <div class="wrap">
   <h2>Mainstream chips, their architecture and what they sell for</h2>
   <p class="lead" style="margin-top:14px">Most AI chips are never list-priced; figures below are official list prices where they exist and analyst estimates otherwise. What these chips cost to build, who profits along the chain, and a business-model calculator are in the companion page, <a href="economics/">Chip Economics</a>.</p>
-  <div class="tw ar"><table class="stack"><thead><tr><th>Chip</th><th>Architecture</th><th>Process</th><th>Memory</th><th>Power</th><th>Price</th></tr></thead><tbody id="archRows"></tbody></table></div>
+  <div class="tw ar"><table class="stack"><thead><tr><th>Chip</th><th>Architecture</th><th>Process</th><th>Memory</th><th>Power</th><th>Price</th></tr></thead><tbody id="archRows" data-lk></tbody></table></div>
   <p class="src" style="margin-top:12px">"Est." marks analyst estimates; "list" marks the maker's own 1,000-unit price. Google TPUs are cloud-only and not sold as chips.</p>
  </div>
 </section>
@@ -377,7 +378,7 @@ nav.bar a[aria-current="true"]{color:var(--te);border-bottom-color:var(--te)}
   <p class="lead" style="margin-top:14px">Read from the foundation up. Select a layer to see its core technologies, what changed in 2026 and who leads it.</p>
   <div class="stk">
    <div class="pyr" id="pyr"></div>
-   <aside class="det" id="det" aria-live="polite"></aside>
+   <aside class="det" id="det" aria-live="polite" data-lk></aside>
   </div>
  </div>
 </section>
@@ -393,7 +394,7 @@ nav.bar a[aria-current="true"]{color:var(--te);border-bottom-color:var(--te)}
  <div class="wrap">
   <h2>Eight directions the industry is moving in</h2>
   <p class="lead" style="margin-top:14px">Ordered by strength of evidence. Figures are linked in Sources.</p>
-  <div class="tgrid" id="tgrid"></div>
+  <div class="tgrid" id="tgrid" data-lk></div>
  </div>
 </section>
 
@@ -411,15 +412,21 @@ tr:last-child td{border-bottom:0}
 td.nm{font-weight:600;white-space:nowrap}
 td .lt{font-size:13px;color:var(--te);white-space:nowrap}
 td.ds{color:#B9C4CD}
+@media (min-width:861px){.tw.pl{max-height:760px;overflow:auto}.tw.pl thead th{position:sticky;top:0;background:var(--p1);z-index:1}}
+td.rv{white-space:nowrap;font-variant-numeric:tabular-nums;font-weight:600}
+td.rv small{display:block;font-weight:400;color:var(--mu);font-size:12.5px}
+a.co{color:inherit;text-decoration:none;border-bottom:1px solid rgba(61,214,200,.35);transition:color .15s,border-color .15s}
+a.co:hover,a.co:focus-visible{color:var(--te);border-bottom-color:var(--te)}
+td.nm a.co::after{content:" ↗";font-size:.8em;color:var(--mu)}
 @media(max-width:640px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 14px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mu);font-size:13px;font-weight:400}}
 </style>
 <section class="band" id="players">
  <div class="wrap">
   <h2>Who builds each layer</h2>
-  <p class="lead" style="margin-top:14px">The leading companies in each layer of the stack. Revenue and growth for the largest are in the market map above.</p>
+  <p class="lead" style="margin-top:14px">108 companies across ten layers of the stack, from toolmakers to start-ups. Company names open their official websites; revenue is the latest reported quarter, as in the market map.</p>
   <div class="flt" id="lf" role="group" aria-label="Filter by layer"></div>
   <div class="flt"><input id="q" type="search" placeholder="Search company or technology" aria-label="Search companies"><span class="cnt" id="cnt"></span></div>
-  <div class="tw"><table class="stack"><thead><tr><th>Company</th><th>Layer</th><th>HQ</th><th>Role</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <div class="tw pl"><table class="stack"><thead><tr><th>Company</th><th>Layer</th><th>HQ</th><th>Latest quarter revenue</th><th>Role</th></tr></thead><tbody id="rows"></tbody></table></div>
  </div>
 </section>
 
@@ -449,13 +456,13 @@ td.ds{color:#B9C4CD}
  <div class="wrap">
   <h2>Capital flows over the past year: cloud capex pays the chip vendors, who pay the foundries, who pay the toolmakers</h2>
   <p class="lead" style="margin-top:14px">One quarter of the money chain, Q3 2026, on a common scale. Each column lists the largest flows at that stage; the stages overlap and are not additive, because capex also buys buildings, power and networking, and chip vendors sell to many buyers.</p>
-  <div class="flow" id="flow"></div>
+  <div class="flow" id="flow" data-lk></div>
   <p class="src" style="margin-top:12px">Quarterly figures, Q3 2026 or the nearest fiscal quarter. Hyperscaler capex: Microsoft, Alphabet, Amazon and Meta combined ($208.7B). Company figures from earnings releases; ASML converted at EUR ≈ $1.15.</p>
 
   <div class="cap2">
    <div class="panel" style="display:grid;gap:12px">
     <h3>2026 investment commitments</h3>
-    <div class="tw"><table class="stack dl"><thead><tr><th>Who</th><th>What</th><th class="n" style="text-align:right">2026</th></tr></thead><tbody>
+    <div class="tw" data-lk><table class="stack dl"><thead><tr><th>Who</th><th>What</th><th class="n" style="text-align:right">2026</th></tr></thead><tbody>
      <tr><td>Microsoft, Alphabet, Amazon, Meta</td><td>Combined capital spending, up 77% on 2025's $410B</td><td class="v">~$725B</td></tr>
      <tr><td>TSMC</td><td>Capex raised from $52–56B; 70–80% for advanced nodes</td><td class="v">$60–64B</td></tr>
      <tr><td>Leading Asian chipmakers</td><td>Foundry and memory capex across Korea, Taiwan, Japan, China, +25%</td><td class="v">&gt;$136B</td></tr>
@@ -472,7 +479,7 @@ td.ds{color:#B9C4CD}
   </div>
 
   <h3 style="margin-top:30px">Largest deals and listings, December 2025 to December 2026</h3>
-  <div class="tw" style="margin-top:12px"><table class="stack dl"><thead><tr><th>Date</th><th>Deal</th><th>Type</th><th style="text-align:right">Value</th></tr></thead><tbody id="dealRows"></tbody></table></div>
+  <div class="tw" style="margin-top:12px"><table class="stack dl"><thead><tr><th>Date</th><th>Deal</th><th>Type</th><th style="text-align:right">Value</th></tr></thead><tbody id="dealRows" data-lk></tbody></table></div>
   <p class="src" style="margin-top:10px">Values as reported at announcement. OpenAI's supply agreements with NVIDIA, Broadcom and AMD were signed in September–October 2025 and begin delivering in the second half of 2026; they are listed for context.</p>
  </div>
 </section>
@@ -495,7 +502,7 @@ td.ds{color:#B9C4CD}
   <div class="pol">
    <div>
     <h3 style="margin-bottom:10px">Policy milestones</h3>
-    <ol class="tl">
+    <ol class="tl" data-lk>
      <li><div class="d">Aug 2022</div><div><b>US CHIPS and Science Act</b><span>About $52.7B for US chip manufacturing, research and workforce, including $39B in manufacturing incentives.</span></div></li>
      <li><div class="d">Oct 2022</div><div><b>US export controls on advanced computing</b><span>Limits on shipping leading AI chips and chipmaking tools to China; tightened again in October 2023.</span></div></li>
      <li><div class="d">Sep 2023</div><div><b>EU Chips Act in force</b><span>Framework to raise Europe's share of global production and fund pilot lines.</span></div></li>
@@ -504,7 +511,7 @@ td.ds{color:#B9C4CD}
      <li><div class="d">Sep 2026</div><div><b>US government takes GlobalFoundries shares</b><span>GF issued 9.9 million ordinary shares to the US government during the quarter.</span></div></li>
     </ol>
    </div>
-   <div class="next">
+   <div class="next" data-lk>
     <h3>What to watch in 2027</h3>
     <ul>
      <li>TSMC's A16 node, with backside power delivery for AI processors, ramps in 2027; its 2 nm capacity is reported booked into 2028.</li>
@@ -528,6 +535,14 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
  <div class="wrap">
   <h2>Sources</h2>
   <ol class="srcs">
+   <li><a href="https://www.sec.gov/Archives/edgar/data/0000319201/000031920126000032/exhibit991earningsrelease0.htm">KLA fiscal Q1 2027 results ($4.14B)</a></li>
+   <li><a href="https://www.gyokaidigest.com/en/companies/tokyo-electron/report/2027-Q2">Tokyo Electron first half FY2027 (¥1.67T, +41.3%)</a> · <a href="https://quartr.com/events/tokyo-electron-8035-q1-2027_oja5MuJY">Q1 FY2027 (¥732.3B)</a></li>
+   <li><a href="https://www.advantest.com/en/investors/financial-highlights/forecast/">Advantest Q2 FY2026 (¥477.7B)</a> · <a href="https://www.financialcontent.com/article/bizwire-2026-10-27-teradyne-reports-third-quarter-2026-results">Teradyne Q3 2026 ($1.31B)</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001047127/000104712726000049/amkr9302026erex-991.htm">Amkor Q3 2026 ($1.99B)</a></li>
+   <li><a href="https://newsroom.arm.com/news/arm-q2-fye27-results">Arm Q2 FY2027 ($1.44B, +27%)</a></li>
+   <li><a href="https://capital.com/en-eu/news/nxp-semiconductors-reports-third-quarter-2026-results">NXP Q3 2026 ($3.79B)</a> · <a href="https://finviz.com/news/411093/stmicroelectronics-reports-q3-2026-financial-results">STMicroelectronics Q3 2026 ($3.76B)</a> · <a href="https://2slides.com/et/gallery/renesas-electronics-q3-fy2026-earnings-presentation">Renesas Q3 2026 (¥435.2B)</a> · <a href="https://www.renesas.com/en/about/newsroom/renesas-announces-consolidated-forecasts-2026-07-31">Renesas ¥158/$ planning rate</a></li>
+   <li><a href="https://finviz.com/news/417835/microchip-technology-announces-financial-results-for-second-quarter-of-fiscal-year-2027">Microchip fiscal Q2 2027 ($1.62B)</a> · <a href="https://www.mfn.se/one/a/monolithic-power-systems/monolithic-power-systems-reports-third-quarter-results-on-october-29-2026-a960b87c">Monolithic Power Q3 2026 ($1.20B)</a></li>
+   <li><a href="https://stockanalysis.com/news/pr/290511-umc-reports-third-quarter-2026-results/">UMC Q3 2026 ($2.32B)</a> · <a href="https://technode.global/?p=997143">Hua Hong Q3 2026 ($987M)</a> · <a href="https://www.techpowerup.com/353632/nanya-reports-results-for-q3-2026-revenue-increases-61-9">Nanya Q3 2026</a> · <a href="https://focustaiwan.tw/business/202610120025">Nanya in USD</a> · <a href="https://uk.investing.com/equities/realtek-earnings">Realtek Q3 2026 (NT$37.7B)</a></li>
+   <li><a href="https://www.financialcontent.com/article/gnwcq-2026-11-3-astera-labs-reports-third-quarter-2026-financial-results">Astera Labs Q3 2026 ($584.9M)</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001807794/000162828026076473/credoq22027ex-991.htm">Credo fiscal Q2 2027 ($540.2M)</a></li>
    <li><a href="https://www.tomshardware.com/news/firm-estimates-a-2nm-chip-now-costs-dollar725-million-to-design">Tom's Hardware: IBS estimates a 2 nm chip costs $725M to design ($314M software, $154M verification)</a></li>
    <li><a href="https://www.csis.org/analysis/billion-dollar-chip-who-can-afford-design-future">CSIS: The billion-dollar chip ($48M design cost at 28 nm)</a></li>
    <li><a href="https://siliconanalysts.com/mpw-access-planning-guide/">Silicon Analysts: mask-set cost by node ($10–20M at 3 nm)</a></li>
@@ -574,6 +589,39 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 <footer><div class="wrap"><span>Silicon Atlas · part of <a href="https://jiaqian-janelle.github.io/">jiaqian-janelle.github.io</a> · companion to the US Physical AI Atlas and <a href="economics/">Chip Economics</a></span><span>Data as of 7 December 2026</span></div></footer>
 
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+/* Company links: official websites. Used by the market map, players table and any container marked data-lk. */
+window.CO_URL={
+"NVIDIA":"https://www.nvidia.com/","NVIDIA data centre":"https://www.nvidia.com/en-us/data-center/","AMD":"https://www.amd.com/","AMD data centre":"https://www.amd.com/en/products/data-center.html","Intel":"https://www.intel.com/","Intel Foundry":"https://www.intel.com/content/www/us/en/foundry/overview.html",
+"TSMC":"https://www.tsmc.com/english","Samsung":"https://semiconductor.samsung.com/","Samsung (chips)":"https://semiconductor.samsung.com/","Samsung chip division":"https://semiconductor.samsung.com/","Samsung Memory":"https://semiconductor.samsung.com/dram/","Samsung Foundry":"https://semiconductor.samsung.com/foundry/",
+"SK hynix":"https://www.skhynix.com/","Micron":"https://www.micron.com/","Broadcom":"https://www.broadcom.com/","Broadcom AI chips":"https://www.broadcom.com/","Marvell":"https://www.marvell.com/","Qualcomm":"https://www.qualcomm.com/","MediaTek":"https://www.mediatek.com/",
+"Google":"https://cloud.google.com/tpu","Google TPU":"https://cloud.google.com/tpu","AWS":"https://aws.amazon.com/ai/machine-learning/trainium/","AWS (Annapurna)":"https://aws.amazon.com/ai/machine-learning/trainium/","Amazon":"https://www.aboutamazon.com/","Microsoft":"https://www.microsoft.com/","Alphabet":"https://abc.xyz/","Meta":"https://about.meta.com/","OpenAI":"https://openai.com/","Apple":"https://www.apple.com/",
+"Huawei":"https://www.huawei.com/en/","Huawei (Ascend)":"https://www.huawei.com/en/","Cerebras":"https://www.cerebras.ai/","Groq":"https://groq.com/","Etched":"https://www.etched.com/","MatX":"https://matx.com/","Ayar Labs":"https://ayarlabs.com/","Rapidus":"https://www.rapidus.inc/en/","IonQ":"https://ionq.com/","SkyWater":"https://www.skywatertechnology.com/","SkyWater Technology":"https://www.skywatertechnology.com/",
+"Texas Instruments":"https://www.ti.com/","Silicon Labs":"https://www.silabs.com/","onsemi":"https://www.onsemi.com/","Synaptics":"https://www.synaptics.com/","GlobalFoundries":"https://gf.com/","ASE":"https://ase.aseglobal.com/","ASE / SPIL":"https://ase.aseglobal.com/","SMIC":"https://www.smics.com/en/",
+"ASML":"https://www.asml.com/","Applied Materials":"https://www.appliedmaterials.com/","Lam Research":"https://www.lamresearch.com/","Tokyo Electron":"https://www.tel.com/","KLA":"https://www.kla.com/","Synopsys":"https://www.synopsys.com/","Cadence":"https://www.cadence.com/","Ansys":"https://www.ansys.com/","Siemens EDA":"https://eda.sw.siemens.com/","Arm":"https://www.arm.com/","SiFive":"https://www.sifive.com/",
+"Supermicro":"https://www.supermicro.com/","Dell":"https://www.dell.com/","HPE":"https://www.hpe.com/","Foxconn":"https://www.foxconn.com/en-us","Quanta":"https://www.quantatw.com/","Wiwynn":"https://www.wiwynn.com/",
+"Kioxia":"https://www.kioxia.com/","Sandisk":"https://www.sandisk.com/","CXMT":"https://www.cxmt.com/","YMTC":"https://www.ymtc.com/","Nanya":"https://www.nanya.com/en","Winbond":"https://www.winbond.com/","Amkor":"https://amkor.com/","Infineon":"https://www.infineon.com/","Analog Devices":"https://www.analog.com/","NXP":"https://www.nxp.com/","STMicroelectronics":"https://www.st.com/","Renesas":"https://www.renesas.com/","Microchip":"https://www.microchip.com/","Lattice":"https://www.latticesemi.com/",
+"Hua Hong":"https://www.huahonggrace.com/","UMC":"https://www.umc.com/","Advantest":"https://www.advantest.com/","Teradyne":"https://www.teradyne.com/","Credo":"https://credosemi.com/","Astera Labs":"https://www.asteralabs.com/","Realtek":"https://www.realtek.com/","Monolithic Power":"https://www.monolithicpower.com/","Shin-Etsu Chemical":"https://www.shinetsu.co.jp/en/","Coherent":"https://www.coherent.com/","Lumentum":"https://www.lumentum.com/","Tenstorrent":"https://tenstorrent.com/",
+"Meta MTIA":"https://ai.meta.com/","Microsoft Maia":"https://www.microsoft.com/","Cambricon":"https://www.cambricon.com/","Kokusai Electric":"https://www.kokusai-electric.com/en/","Screen Holdings":"https://www.screen.co.jp/en/","ASM International":"https://www.asm.com/","Lasertec":"https://www.lasertec.co.jp/en/","SUMCO":"https://www.sumcosi.com/english/","Entegris":"https://www.entegris.com/","JSR":"https://www.jsr.co.jp/jsr/en/","Naura":"https://www.naura.com/","AMEC":"https://www.amec-inc.com/","Zeiss SMT":"https://www.zeiss.com/semiconductor-manufacturing-technology/","Disco":"https://www.disco.co.jp/eg/","BE Semiconductor (Besi)":"https://www.besi.com/","Onto Innovation":"https://ontoinnovation.com/",
+"Tower Semiconductor":"https://towersemi.com/","PSMC":"https://www.powerchip.com/en-global","Vanguard (VIS)":"https://www.vis.com.tw/en/","JCET":"https://www.jcetglobal.com/en/","Powertech (PTI)":"https://www.pti.com.tw/en/","Ibiden":"https://www.ibiden.com/","Unimicron":"https://www.unimicron.com/","Ampere":"https://amperecomputing.com/",
+"Novatek":"https://www.novatek.com.tw/en-global","UNISOC":"https://www.unisoc.com/en/","Ambarella":"https://www.ambarella.com/","Mobileye":"https://www.mobileye.com/","Skyworks":"https://www.skyworksinc.com/","Qorvo":"https://www.qorvo.com/","Wolfspeed":"https://www.wolfspeed.com/","Rambus":"https://www.rambus.com/","Andes Technology":"https://www.andestech.com/en/","Empyrean":"https://www.empyrean.com.cn/en/","Lightmatter":"https://lightmatter.co/",
+"SambaNova":"https://sambanova.ai/","d-Matrix":"https://www.d-matrix.ai/","Axelera AI":"https://axelera.ai/","Hailo":"https://hailo.ai/","EnCharge AI":"https://www.enchargeai.com/","Positron":"https://www.positron.ai/","Xsight Labs":"https://xsightlabs.com/","Eliyan":"https://eliyan.com/","Cornelis Networks":"https://www.cornelisnetworks.com/"};
+/* names that are also ordinary words or too generic to link inside running text */
+window.CO_NOAUTO=new Set([]);
+(function(){
+ const names=Object.keys(CO_URL).filter(n=>!CO_NOAUTO.has(n)).sort((a,b)=>b.length-a.length);
+ const esc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
+ const src="(^|[^\\w-])("+names.map(esc).join("|")+")(?![\\w-])";const re=new RegExp(src,"g"),reT=new RegExp(src);
+ window.coLink=(n,label)=>CO_URL[n]?`<a class="co" href="${CO_URL[n]}" target="_blank" rel="noopener">${label||n}</a>`:(label||n);
+ function linkify(root){
+  const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT,{acceptNode:t=>t.parentElement.closest("a,button,script,style,input,svg,h2")?NodeFilter.FILTER_REJECT:NodeFilter.FILTER_ACCEPT});
+  const todo=[];let n;while((n=w.nextNode()))if(reT.test(n.nodeValue))todo.push(n);
+  todo.forEach(t=>{const s=t.nodeValue;const f=document.createDocumentFragment();let last=0;s.replace(re,(m,pre,name,off)=>{const st=off+pre.length;f.append(s.slice(last,st));const a=document.createElement("a");a.className="co";a.href=CO_URL[name];a.target="_blank";a.rel="noopener";a.textContent=name;f.append(a);last=st+name.length;return m});f.append(s.slice(last));t.replaceWith(f)});
+ }
+ window.coLinkify=linkify;
+ let q=false;new MutationObserver(()=>{if(q)return;q=true;requestAnimationFrame(()=>{q=false;document.querySelectorAll("[data-lk]").forEach(linkify)})}).observe(document,{childList:true,subtree:true});
+})();
+</script>
 <script>
 {
 "use strict";
@@ -1090,25 +1138,26 @@ function draw(el,groups,W,H,fmt){
  const gr=squarify(groups.map(g=>({k:g.k,v:g.items.reduce((a,i)=>a+i.v,0),g})),0,0,W,H);
  gr.forEach(G=>{const showH=multi&&G.w/W*cw>60&&G.h/H*chh>60,top=showH?hd:0;
   const tiles=squarify(G.g.items,G.x,G.y+top,G.w,G.h-top);
-  tiles.forEach(t=>{const d=document.createElement("div");d.className="t"+(dark(t.g)?" dk":"");d.tabIndex=0;
+  tiles.forEach(t=>{const u=window.CO_URL&&CO_URL[t.n];const d=document.createElement(u?"a":"div");if(u){d.href=u;d.target="_blank";d.rel="noopener"}else d.tabIndex=0;d.className="t"+(dark(t.g)?" dk":"");
    Object.assign(d.style,{left:t.x/W*100+"%",top:t.y/H*100+"%",width:t.w/W*100+"%",height:t.h/H*100+"%",background:colG(t.g)});
    const pw=t.w/W*cw,ph=t.h/H*chh;
    if(pw>58&&ph>26)d.innerHTML=`<b>${t.n}</b>`+(pw>96&&ph>42?`<span>${fmt(t)}</span>`:"");
-   const h=`<b>${t.n}</b><br>${G.g.k}<br>${t.tipx||fmt(t)}`;d.setAttribute("aria-label",h.replace(/<[^>]+>/g," "));
+   const h=`<b>${t.n}</b><br>${G.g.k}<br>${t.tipx||fmt(t)}${u?"<br><span style='color:var(--te)'>Open website ↗</span>":""}`;d.setAttribute("aria-label",h.replace(/<[^>]+>/g," "));
    d.addEventListener("mousemove",e=>showTip(e,h));d.addEventListener("mouseleave",hideTip);d.addEventListener("focus",()=>{const r=d.getBoundingClientRect();showTip({clientX:r.left,clientY:r.bottom},h)});d.addEventListener("blur",hideTip);el.appendChild(d)});
   const b=document.createElement("div");b.className="gb";Object.assign(b.style,{left:G.x/W*100+"%",top:G.y/H*100+"%",width:G.w/W*100+"%",height:G.h/H*100+"%"});el.appendChild(b);
   if(showH){const l=document.createElement("div");l.className="gl";l.textContent=G.g.k;Object.assign(l.style,{left:G.x/W*100+"%",top:G.y/H*100+"%",width:G.w/W*100+"%",height:hd/H*100+"%"});el.appendChild(l)}});
 }
 const SEG=[{k:"Product category",items:[{n:"Memory",v:1000,g:335,tipx:"~$1.0T · +335%"},{n:"Logic",v:470,g:57,tipx:"~$470B · +57%"},{n:"Micro",v:108,g:27,tipx:"~$108B · +27%"},{n:"Analog",v:104,g:20,tipx:"~$104B · +20%"},{n:"Discrete, opto, sensors",v:118,g:10,tipx:"~$118B · +1% to +16%"}]}];
 const CO=[
- {k:"Chip design",items:[["NVIDIA",115.8,103],["Broadcom",29.6,86],["AMD",13.4,45],["Qualcomm",10.3,-8],["MediaTek",5.25,18],["Marvell",3.16,52]]},
- {k:"Memory",items:[["Samsung (chips)",110.2,null],["SK hynix",78.4,328],["Micron",54.2,379],["Kioxia",15.8,453],["Sandisk",11.0,378]]},
- {k:"Foundry & IDM",items:[["TSMC",46.7,41],["Intel",16.5,21],["SMIC",3.19,34],["GlobalFoundries",1.90,13]]},
- {k:"Equipment",items:[["ASML",13.4,55],["Applied Materials",10.4,53],["Lam Research",8.22,54]]},
- {k:"Analog & power",items:[["Texas Instruments",6.06,28],["Infineon",4.80,13],["Analog Devices",4.02,40],["onsemi",1.72,11]]},
- {k:"Packaging & test",items:[["ASE",7.63,36]]},
- {k:"EDA",items:[["Synopsys",2.48,42],["Cadence",1.63,22]]}
+ {k:"Chip design",items:[["NVIDIA",115.8,103],["Broadcom",29.6,86],["AMD",13.4,45],["Qualcomm",10.3,-8],["MediaTek",5.25,18],["Marvell",3.16,52],["Realtek",1.18,28],["Astera Labs",0.585,154],["Credo",0.540,102]]},
+ {k:"Memory",items:[["Samsung (chips)",110.2,null],["SK hynix",78.4,328],["Micron",54.2,379],["Kioxia",15.8,453],["Sandisk",11.0,378],["Nanya",4.19,612]]},
+ {k:"Foundry & IDM",items:[["TSMC",46.7,41],["Intel",16.5,21],["SMIC",3.19,34],["UMC",2.32,26],["GlobalFoundries",1.90,13],["Hua Hong",0.987,20]]},
+ {k:"Equipment",items:[["ASML",13.4,55],["Applied Materials",10.4,53],["Lam Research",8.22,54],["Tokyo Electron",5.92,48],["KLA",4.14,29]]},
+ {k:"Analog, MCU & power",items:[["Texas Instruments",6.06,28],["Infineon",4.80,13],["Analog Devices",4.02,40],["NXP",3.79,19],["STMicroelectronics",3.76,18],["Renesas",2.75,30],["onsemi",1.72,11],["Microchip",1.62,42],["Monolithic Power",1.20,63]]},
+ {k:"Packaging & test",items:[["ASE",7.63,36],["Advantest",3.02,82],["Amkor",1.99,0],["Teradyne",1.31,70]]},
+ {k:"EDA & IP",items:[["Synopsys",2.48,42],["Cadence",1.63,22],["Arm",1.44,27]]}
 ].map(g=>({k:g.k,items:g.items.map(([n,v,gr])=>({n,v,g:gr}))}));
+window.HEAT={};CO.forEach(g=>g.items.forEach(t=>HEAT[t.n]=t));
 const fCo=t=>`$${t.v>=10?t.v.toFixed(1):t.v.toFixed(2)}B · ${t.g==null?"YoY n/a":(t.g>0?"+":"")+t.g+"%"}`;
 const fSeg=t=>t.tipx;
 const segEl=document.getElementById("segMap"),coEl=document.getElementById("coMap");
@@ -1172,19 +1221,14 @@ const TR=[
 $("#tgrid").innerHTML=TR.map(([ly,t,tk,pts])=>`<article class="tc"><div class="ly">${ly}</div><h3>${t}</h3><p class="tk">${tk}</p><ul>${pts.map(x=>`<li>${x}</li>`).join("")}</ul></article>`).join("");
 
 /* ---------------- PLAYERS ---------------- */
-const LY={eq:"Equipment & materials",fab:"Foundry",mem:"Memory",pkg:"Packaging & test",acc:"Accelerators & CPUs",ic:"Interconnect",eda:"EDA & IP"};
-const CO=[["ASML","eq","Veldhoven, NL","Sole supplier of EUV and High-NA EUV scanners"],["Applied Materials","eq","Santa Clara, US","Deposition, etch, implant and process control"],["Lam Research","eq","Fremont, US","Etch and deposition, key for GAA and 3D NAND"],["Tokyo Electron","eq","Tokyo, JP","Coater/developers, etch and deposition"],["KLA","eq","Milpitas, US","Inspection and metrology"],["Shin-Etsu Chemical","eq","Tokyo, JP","300 mm wafers and photoresists"],
- ["TSMC","fab","Hsinchu, TW","N2 in volume; A16 in 2027; CoWoS and SoIC packaging"],["Intel Foundry","fab","Santa Clara, US","18A with PowerVia backside power; 14A with High-NA"],["Samsung Foundry","fab","Hwaseong, KR","SF2 gate-all-around process"],["Rapidus","fab","Tokyo / Hokkaido, JP","Japan's 2 nm foundry start-up"],["SMIC","fab","Shanghai, CN","China's most advanced logic foundry"],
- ["SK hynix","mem","Icheon, KR","HBM leader through HBM3E; HBM4 ramping"],["Samsung Memory","mem","Hwaseong, KR","Largest DRAM maker; HBM4 for Vera Rubin"],["Micron","mem","Boise, US","DRAM, NAND and HBM4"],["CXMT","mem","Hefei, CN","China's leading DRAM maker"],
- ["ASE / SPIL","pkg","Kaohsiung, TW","Largest outsourced assembly and test"],["Amkor","pkg","Tempe, US","Advanced packaging, building in Arizona"],
- ["NVIDIA","acc","Santa Clara, US","GPUs, NVLink and rack-scale systems"],["AMD","acc","Santa Clara, US","Instinct accelerators and EPYC CPUs"],["Google","acc","Mountain View, US","TPU accelerators"],["AWS (Annapurna)","acc","Seattle, US","Trainium and Graviton chips"],["Huawei (Ascend)","acc","Shenzhen, CN","Ascend AI accelerators"],
- ["Broadcom","ic","Palo Alto, US","Custom AI ASICs, Ethernet switches, co-packaged optics"],["Marvell","ic","Santa Clara, US","Custom silicon and optical DSPs"],["Ayar Labs","ic","San Jose, US","Optical I/O chiplets"],
- ["Synopsys","eda","Sunnyvale, US","EDA and IP; owns Ansys since Jul 2025"],["Cadence","eda","San Jose, US","EDA, emulation and IP"],["Siemens EDA","eda","Wilsonville, US","Calibre signoff and verification"],["Arm","eda","Cambridge, UK","CPU architecture and Neoverse IP"],["SiFive","eda","San Mateo, US","RISC-V processor IP"]];
+const LY={eq:"Equipment & materials",fab:"Foundry",mem:"Memory",pkg:"Packaging & test",acc:"AI accelerators & CPUs",soc:"Mobile, PC & edge SoCs",ana:"Analog, power & MCU",ic:"Interconnect & optics",eda:"EDA & IP",su:"Start-ups"};
+const PCO=[["ASML", "eq", "Veldhoven, NL", "Sole supplier of EUV and High-NA EUV scanners", "ASML"], ["Applied Materials", "eq", "Santa Clara, US", "Deposition, etch, implant and process control", "Applied Materials"], ["Lam Research", "eq", "Fremont, US", "Etch and deposition, key for gate-all-around and 3D NAND", "Lam Research"], ["Tokyo Electron", "eq", "Tokyo, JP", "Coater/developers, etch and deposition", "Tokyo Electron"], ["KLA", "eq", "Milpitas, US", "Inspection and metrology", "KLA"], ["ASM International", "eq", "Almere, NL", "Atomic layer deposition and epitaxy", ""], ["Screen Holdings", "eq", "Kyoto, JP", "Wafer cleaning equipment", ""], ["Kokusai Electric", "eq", "Tokyo, JP", "Batch deposition and treatment furnaces", ""], ["Lasertec", "eq", "Yokohama, JP", "EUV mask inspection", ""], ["Disco", "eq", "Tokyo, JP", "Dicing, grinding and polishing tools", ""], ["BE Semiconductor (Besi)", "eq", "Duiven, NL", "Hybrid-bonding and die-attach tools", ""], ["Onto Innovation", "eq", "Wilmington, US", "Metrology and lithography for advanced packaging", ""], ["Zeiss SMT", "eq", "Oberkochen, DE", "Optics for ASML's EUV scanners", ""], ["Naura", "eq", "Beijing, CN", "China's largest etch and deposition toolmaker", ""], ["AMEC", "eq", "Shanghai, CN", "Plasma etch and MOCVD tools", ""], ["Shin-Etsu Chemical", "eq", "Tokyo, JP", "300 mm silicon wafers and photoresists", ""], ["SUMCO", "eq", "Tokyo, JP", "300 mm silicon wafers", ""], ["Entegris", "eq", "Billerica, US", "Specialty chemicals, filters and wafer handling", ""], ["JSR", "eq", "Tokyo, JP", "Photoresists, including metal-oxide resists for EUV", ""], ["TSMC", "fab", "Hsinchu, TW", "N2 in volume; A16 in 2027; CoWoS and SoIC packaging", "TSMC"], ["Intel Foundry", "fab", "Santa Clara, US", "18A with PowerVia backside power; 14A with High-NA", "Intel"], ["Samsung Foundry", "fab", "Hwaseong, KR", "SF2 gate-all-around process", ""], ["GlobalFoundries", "fab", "Malta, US", "Specialty nodes, FD-SOI and silicon photonics", "GlobalFoundries"], ["UMC", "fab", "Hsinchu, TW", "22/28 nm and mature-node specialty processes", "UMC"], ["SMIC", "fab", "Shanghai, CN", "China's most advanced logic foundry", "SMIC"], ["Hua Hong", "fab", "Shanghai, CN", "Specialty and power processes; China's second-largest foundry", "Hua Hong"], ["Rapidus", "fab", "Tokyo / Hokkaido, JP", "Japan's 2 nm foundry start-up", ""], ["Tower Semiconductor", "fab", "Migdal HaEmek, IL", "Analog, RF and silicon-photonics foundry", ""], ["PSMC", "fab", "Hsinchu, TW", "Memory and mature-logic foundry", ""], ["Vanguard (VIS)", "fab", "Hsinchu, TW", "Mature-node foundry; joint fab with NXP in Singapore", ""], ["SkyWater Technology", "fab", "Bloomington, US", "US trusted foundry; being acquired by IonQ", ""], ["SK hynix", "mem", "Icheon, KR", "HBM leader; DRAM and HBM booked through 2029", "SK hynix"], ["Samsung Memory", "mem", "Hwaseong, KR", "Largest DRAM maker; HBM4 for Vera Rubin", "Samsung (chips)"], ["Micron", "mem", "Boise, US", "DRAM, NAND and HBM4", "Micron"], ["Kioxia", "mem", "Tokyo, JP", "NAND flash, partnered with Sandisk", "Kioxia"], ["Sandisk", "mem", "Milpitas, US", "NAND flash and SSDs", "Sandisk"], ["Nanya", "mem", "New Taipei, TW", "Specialty and commodity DRAM", "Nanya"], ["Winbond", "mem", "Taichung, TW", "Specialty DRAM and NOR flash", ""], ["CXMT", "mem", "Hefei, CN", "China's leading DRAM maker", ""], ["YMTC", "mem", "Wuhan, CN", "China's leading 3D NAND maker", ""], ["ASE", "pkg", "Kaohsiung, TW", "Largest outsourced assembly and test (with SPIL)", "ASE"], ["Amkor", "pkg", "Tempe, US", "Advanced packaging, building in Arizona", "Amkor"], ["JCET", "pkg", "Jiangyin, CN", "China's largest outsourced packaging house", ""], ["Powertech (PTI)", "pkg", "Hsinchu, TW", "Memory packaging and test", ""], ["Advantest", "pkg", "Tokyo, JP", "SoC and memory test systems", "Advantest"], ["Teradyne", "pkg", "North Reading, US", "Semiconductor test systems and robotics", "Teradyne"], ["Ibiden", "pkg", "Ogaki, JP", "ABF substrates for AI processors", ""], ["Unimicron", "pkg", "Taoyuan, TW", "ABF substrates and PCBs", ""], ["NVIDIA", "acc", "Santa Clara, US", "GPUs, NVLink and rack-scale systems", "NVIDIA"], ["AMD", "acc", "Santa Clara, US", "Instinct accelerators and EPYC CPUs", "AMD"], ["Intel", "acc", "Santa Clara, US", "Xeon CPUs and Gaudi accelerators", "Intel"], ["Google TPU", "acc", "Mountain View, US", "TPU accelerators, cloud only", ""], ["AWS (Annapurna)", "acc", "Seattle, US", "Trainium and Graviton chips", ""], ["Huawei (Ascend)", "acc", "Shenzhen, CN", "Ascend AI accelerators with in-house HBM", ""], ["Cambricon", "acc", "Beijing, CN", "AI accelerators for Chinese data centres", ""], ["Cerebras", "acc", "Sunnyvale, US", "Wafer-scale processors; Nasdaq-listed since May 2026", ""], ["Groq", "acc", "Mountain View, US", "LPU inference chips; technology licensed to NVIDIA", ""], ["Ampere", "acc", "Santa Clara, US", "Arm-based server CPUs", ""], ["Qualcomm", "soc", "San Diego, US", "Snapdragon mobile, PC and automotive SoCs", "Qualcomm"], ["MediaTek", "soc", "Hsinchu, TW", "Dimensity mobile SoCs; ASIC design partner", "MediaTek"], ["Apple", "soc", "Cupertino, US", "A- and M-series SoCs for its own devices", ""], ["Realtek", "soc", "Hsinchu, TW", "Networking, audio and PC peripheral chips", "Realtek"], ["Novatek", "soc", "Hsinchu, TW", "Display drivers and timing controllers", ""], ["UNISOC", "soc", "Shanghai, CN", "Low-cost mobile and IoT SoCs", ""], ["Ambarella", "soc", "Santa Clara, US", "Vision SoCs for cameras and robotics", ""], ["Mobileye", "soc", "Jerusalem, IL", "EyeQ driver-assistance SoCs", ""], ["Texas Instruments", "ana", "Dallas, US", "Analog and embedded processing; acquiring Silicon Labs", "Texas Instruments"], ["Infineon", "ana", "Munich, DE", "Power semiconductors and automotive MCUs", "Infineon"], ["Analog Devices", "ana", "Wilmington, US", "Data converters, sensors and power management", "Analog Devices"], ["NXP", "ana", "Eindhoven, NL", "Automotive processors, MCUs and secure chips", "NXP"], ["STMicroelectronics", "ana", "Geneva, CH", "MCUs, power and sensors", "STMicroelectronics"], ["Renesas", "ana", "Tokyo, JP", "Automotive and industrial MCUs", "Renesas"], ["onsemi", "ana", "Scottsdale, US", "Silicon-carbide power and image sensors", "onsemi"], ["Microchip", "ana", "Chandler, US", "Microcontrollers, FPGAs and analog", "Microchip"], ["Monolithic Power", "ana", "Schaffhausen, CH", "Power modules for AI servers", "Monolithic Power"], ["Lattice", "ana", "Hillsboro, US", "Low-power FPGAs", ""], ["Skyworks", "ana", "Irvine, US", "RF front-end modules", ""], ["Qorvo", "ana", "Greensboro, US", "RF and power solutions", ""], ["Wolfspeed", "ana", "Durham, US", "Silicon-carbide wafers and power devices", ""], ["Silicon Labs", "ana", "Austin, US", "Low-power wireless SoCs", ""], ["Broadcom", "ic", "Palo Alto, US", "Custom AI ASICs, Ethernet switches, co-packaged optics", "Broadcom"], ["Marvell", "ic", "Santa Clara, US", "Custom silicon and optical DSPs", "Marvell"], ["Astera Labs", "ic", "San Jose, US", "PCIe/CXL retimers and Scorpio fabric switches", "Astera Labs"], ["Credo", "ic", "San Jose, US", "Active electrical cables and SerDes", "Credo"], ["Coherent", "ic", "Saxonburg, US", "Optical transceivers and lasers", ""], ["Lumentum", "ic", "San Jose, US", "Lasers and optical components", ""], ["Ayar Labs", "ic", "San Jose, US", "Optical I/O chiplets", ""], ["Lightmatter", "ic", "Boston, US", "Photonic interconnect", ""], ["Cornelis Networks", "ic", "Wayne, US", "Scale-out networking for AI and HPC", ""], ["Xsight Labs", "ic", "Kiryat Gat, IL", "Ethernet switch and DPU silicon", ""], ["Eliyan", "ic", "Santa Clara, US", "Die-to-die chiplet interconnect", ""], ["Synopsys", "eda", "Sunnyvale, US", "EDA and IP; owns Ansys since Jul 2025", "Synopsys"], ["Cadence", "eda", "San Jose, US", "EDA, emulation and IP", "Cadence"], ["Siemens EDA", "eda", "Wilsonville, US", "Calibre signoff and verification", ""], ["Arm", "eda", "Cambridge, UK", "CPU architecture and Neoverse IP; now also sells chips", "Arm"], ["SiFive", "eda", "San Mateo, US", "RISC-V processor IP", ""], ["Andes Technology", "eda", "Hsinchu, TW", "RISC-V processor IP", ""], ["Rambus", "eda", "San Jose, US", "Memory interface chips and IP", ""], ["Empyrean", "eda", "Beijing, CN", "China's largest EDA vendor", ""], ["Etched", "su", "California, US", "Transformer-specific inference ASIC", ""], ["MatX", "su", "California, US", "Chips for large-model training and inference", ""], ["Tenstorrent", "su", "Toronto, CA", "RISC-V CPUs and AI accelerators", ""], ["SambaNova", "su", "Palo Alto, US", "Reconfigurable dataflow AI systems", ""], ["d-Matrix", "su", "Santa Clara, US", "In-memory compute for inference", ""], ["Positron", "su", "US", "Inference systems for large models", ""], ["EnCharge AI", "su", "Santa Clara, US", "Analog in-memory compute", ""], ["Axelera AI", "su", "Eindhoven, NL", "Edge AI inference chips", ""], ["Hailo", "su", "Tel Aviv, IL", "Edge AI processors", ""]];
 let lf="all";
 $("#lf").innerHTML=[["all","All"],...Object.entries(LY)].map(([k,v])=>`<button data-k="${k}" aria-pressed="${k=="all"}">${v}</button>`).join("");
-function rows(){const q=$("#q").value.trim().toLowerCase();const r=CO.filter(c=>(lf=="all"||c[1]==lf)&&(!q||c.join(" ").toLowerCase().includes(q)));
- $("#rows").innerHTML=r.length?r.map(c=>`<tr><td class="nm">${c[0]}</td><td><span class="lt">${LY[c[1]]}</span></td><td>${c[2]}</td><td class="ds">${c[3]}</td></tr>`).join(""):`<tr><td colspan="4" style="color:var(--mu)">No companies match. Try another layer or search term.</td></tr>`;
- $("#cnt").textContent=`${r.length} of ${CO.length} companies`}
+const revOf=k=>{const t=k&&window.HEAT&&HEAT[k];return t?`$${t.v>=10?t.v.toFixed(1):t.v.toFixed(2)}B<small>${t.g==null?"YoY n/a":(t.g>0?"+":"")+t.g+"% YoY"}</small>`:"—"};
+function rows(){const q=$("#q").value.trim().toLowerCase();const r=PCO.filter(c=>(lf=="all"||c[1]==lf)&&(!q||(c.slice(0,4).join(" ")+" "+LY[c[1]]).toLowerCase().includes(q)));
+ $("#rows").innerHTML=r.length?r.map(c=>`<tr><td class="nm">${coLink(c[0])}</td><td><span class="lt">${LY[c[1]]}</span></td><td>${c[2]}</td><td class="rv">${revOf(c[4])}</td><td class="ds">${c[3]}</td></tr>`).join(""):`<tr><td colspan="5" style="color:var(--mu)">No companies match. Try another layer or search term.</td></tr>`;
+ $("#cnt").textContent=`${r.length} of ${PCO.length} companies`}
 $("#lf").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lf=b.dataset.k;$("#lf").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b));rows()});
 $("#q").addEventListener("input",rows);rows();
 
