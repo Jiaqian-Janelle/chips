@@ -67,7 +67,7 @@ nav.bar a[aria-current="true"]{color:var(--te);border-bottom-color:var(--te)}
  </div>
 </div></header>
 <nav class="bar" aria-label="Sections"><div class="wrap">
- <a href="#pools">Profit pools</a><a href="#teardown">Cost teardown</a><a href="#entry">Cost of entry</a><a href="#calc">Business-model calculator</a><a href="#markets">Markets</a><a href="#path">Path for a new entrant</a><a href="#sources">Sources</a>
+ <a href="#pools">Profit pools</a><a href="#teardown">Cost teardown</a><a href="#entry">Cost of entry</a><a href="#calc">Business-model calculator</a><a href="#markets">Markets</a><a href="#chain">Supply chain</a><a href="#path">Path for a new entrant</a><a href="#sources">Sources</a>
 </div></nav>
 
 <main>
@@ -245,6 +245,151 @@ details.as summary{cursor:pointer;color:var(--te);min-height:32px}
 .risk{margin-top:16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
 .risk .panel p{color:#C9D3DB;font-size:15px}
 </style>
+<style>
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.sub{margin-top:40px;display:grid;gap:8px}
+.sub h3{font-size:20px}
+.sub .note{color:var(--mu);font-size:14.5px;max-width:78ch}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--mu);margin-top:4px}
+.legend span{display:inline-flex;align-items:center;gap:7px}
+.legend i{width:14px;height:10px;border-radius:3px;display:inline-block}
+.cad{margin-top:12px;display:grid;gap:2px;border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:var(--ln)}
+.cad-h,.cad-r{display:grid;grid-template-columns:190px repeat(4,minmax(0,1fr));gap:2px}
+.cad-h span{background:#0E141A;padding:9px 12px;font-size:12.5px;font-weight:600;color:var(--mu)}
+.cad-l{background:var(--p1);padding:12px;display:grid;align-content:start;gap:2px}
+.cad-l small{color:var(--mu);font-size:12.5px;line-height:1.3}
+.cad-c{background:var(--p1);padding:10px 12px 12px;display:grid;align-content:start;gap:3px;font-size:14px;line-height:1.3;border-top:3px solid transparent;cursor:default}
+.cad-c small{color:var(--mu);font-size:12.5px}
+.cad-c .y{display:none;font-size:12px;color:var(--mu)}
+.cad-c .b{font-size:11.5px;font-weight:600;letter-spacing:.02em}
+.st-s{border-top-color:var(--c1)}.st-s .b{color:#3DD6C8}
+.st-r{border-top-color:var(--c4);background:#16191A}.st-r .b{color:#E9B24A}
+.st-a{border-top-color:#4A5864;background-image:repeating-linear-gradient(135deg,transparent 0 7px,rgba(147,161,173,.05) 7px 8px)}.st-a .b{color:var(--mu)}
+.cad-x{color:#5F6E7A;font-size:13px}
+.cad-c:hover,.cad-c:focus-visible{filter:brightness(1.18)}
+.lg-s{background:var(--c1)}.lg-r{background:var(--c4)}.lg-a{background:#4A5864}
+@media(max-width:860px){.cad-h{display:none}.cad-r{grid-template-columns:1fr 1fr}.cad-l{grid-column:1/-1}.cad-c .y{display:block}}
+.spd{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:12px;margin-top:12px}
+.spd .panel{display:grid;gap:6px;align-content:start}
+.spd .v{font:500 26px/1.1 var(--fm);color:var(--te)}
+.spd p{color:#C9D3DB;font-size:14.5px}
+.nb{display:flex;gap:2px;height:34px;margin-top:12px}
+.nb span{display:flex;align-items:center;justify-content:center;font:500 12.5px var(--fm);color:#071014;white-space:nowrap;overflow:hidden;border-radius:0}
+.nb span:first-child{border-radius:4px 0 0 4px}.nb span:last-child{border-radius:0 4px 4px 0;color:#E8EEF2}
+.nb span:hover,.nb span:focus-visible{filter:brightness(1.15)}
+@media(max-width:600px){.nb .sm{font-size:0}}
+.nbl{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:10px;font-size:13px;color:var(--mu)}
+.nbl span{display:inline-flex;align-items:center;gap:7px}.nbl i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:12px}
+.two h4{margin:0 0 8px;font-size:15px;font-weight:600}
+@media(max-width:960px){.two{grid-template-columns:1fr}}
+.chn{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+@media(max-width:960px){.chn{grid-template-columns:1fr}}
+.ch{display:grid;gap:10px;align-content:start;border-top:3px solid var(--k)}
+.ch .k{font:600 16px var(--fh)}
+.ch .who{color:var(--mu);font-size:13.5px}
+.flow{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:f}
+.flow li{position:relative;padding:7px 10px 7px 34px;font-size:14px;background:#0E141A;border:1px solid var(--ln);border-radius:8px;counter-increment:f}
+.flow li+li{margin-top:16px}
+.flow li::before{content:counter(f);position:absolute;left:9px;top:7px;width:18px;height:18px;border-radius:50%;background:var(--k);color:#071014;font:600 11.5px/18px var(--fm);text-align:center}
+.flow li+li::after{content:"";position:absolute;left:17px;top:-16px;width:2px;height:16px;background:var(--k);opacity:.6}
+.nts{margin:2px 0 0;padding-left:1.1em;display:grid;gap:5px;color:#C9D3DB;font-size:14px}
+</style>
+<section class="band" id="chain" data-lk>
+ <div class="wrap">
+  <h2>Supply chain: AI chips now change every year, output is set by packaging and memory, and three channels carry chips to buyers</h2>
+  <p class="lead">Core technology, release cadence, output, unit sales, suppliers and sales channels, as of early December 2026. Figures from company filings and calls unless marked <span class="asm">est.</span> (analyst estimate) or <span class="asm">reported</span> (press reports citing supply-chain sources).</p>
+
+  <div class="sub"><h3>Core technology and release cadence</h3>
+   <p class="note">Every major AI chip line now ships a new generation each year. Process nodes still move every two to three years, so each annual chip leans on new memory (HBM4, then HBM4E) and larger packages rather than on a new transistor.</p>
+   <div class="legend"><span><i class="lg-s"></i>Shipping</span><span><i class="lg-r"></i>Ramping in 2026</span><span><i class="lg-a"></i>Announced</span></div>
+   <div class="cad" role="table" aria-label="Release cadence by company and year, 2025 to 2028">
+<div class="cad-h" role="row"><span role="columnheader">Line</span><span role="columnheader">2025</span><span role="columnheader">2026</span><span role="columnheader">2027</span><span role="columnheader">2028</span></div>
+<div class="cad-r" role="row"><div class="cad-l" role="rowheader"><b>NVIDIA</b><small>Data-centre GPU</small></div>
+<div class="cad-c st-s" role="cell" tabindex="0" data-tip="<b>NVIDIA · 2025</b><br>Blackwell Ultra (B300)<br>HBM3E · NVL72 racks<br><i>Shipping</i>"><span class="y">2025</span><span class="b">Shipping</span><b>Blackwell Ultra (B300)</b><small>HBM3E · NVL72 racks</small></div>
+<div class="cad-c st-r" role="cell" tabindex="0" data-tip="<b>NVIDIA · 2026</b><br>Vera Rubin<br>TSMC 3 nm · HBM4 · volume from Q3<br><i>Ramping in 2026</i>"><span class="y">2026</span><span class="b">Ramping in 2026</span><b>Vera Rubin</b><small>TSMC 3 nm · HBM4 · volume from Q3</small></div>
+<div class="cad-c st-a" role="cell" tabindex="0" data-tip="<b>NVIDIA · 2027</b><br>Rubin Ultra<br>Four compute chiplets · 1 TB HBM4E<br><i>Announced</i>"><span class="y">2027</span><span class="b">Announced</span><b>Rubin Ultra</b><small>Four compute chiplets · 1 TB HBM4E</small></div>
+<div class="cad-c st-a" role="cell" tabindex="0" data-tip="<b>NVIDIA · 2028</b><br>Feynman<br>Die stacking · custom HBM · Rosa CPU<br><i>Announced</i>"><span class="y">2028</span><span class="b">Announced</span><b>Feynman</b><small>Die stacking · custom HBM · Rosa CPU</small></div>
+</div>
+<div class="cad-r" role="row"><div class="cad-l" role="rowheader"><b>AMD</b><small>Instinct GPU</small></div>
+<div class="cad-c st-s" role="cell" tabindex="0" data-tip="<b>AMD · 2025</b><br>MI355X<br>HBM3E<br><i>Shipping</i>"><span class="y">2025</span><span class="b">Shipping</span><b>MI355X</b><small>HBM3E</small></div>
+<div class="cad-c st-r" role="cell" tabindex="0" data-tip="<b>AMD · 2026</b><br>MI450 / MI455X<br>Helios rack · HBM4 · in production<br><i>Ramping in 2026</i>"><span class="y">2026</span><span class="b">Ramping in 2026</span><b>MI450 / MI455X</b><small>Helios rack · HBM4 · in production</small></div>
+<div class="cad-c st-a" role="cell" tabindex="0" data-tip="<b>AMD · 2027</b><br>MI500<br>CDNA 6 · 2 nm · HBM4E<br><i>Announced</i>"><span class="y">2027</span><span class="b">Announced</span><b>MI500</b><small>CDNA 6 · 2 nm · HBM4E</small></div>
+<div class="cad-c st-a" role="cell" tabindex="0" data-tip="<b>AMD · 2028</b><br>MI600<br>Helios 600 rack<br><i>Announced</i>"><span class="y">2028</span><span class="b">Announced</span><b>MI600</b><small>Helios 600 rack</small></div>
+</div>
+<div class="cad-r" role="row"><div class="cad-l" role="rowheader"><b>Google</b><small>TPU (custom ASIC)</small></div>
+<div class="cad-c st-s" role="cell" tabindex="0" data-tip="<b>Google · 2025</b><br>Ironwood (TPU 7)<br>Co-designed with Broadcom<br><i>Shipping</i>"><span class="y">2025</span><span class="b">Shipping</span><b>Ironwood (TPU 7)</b><small>Co-designed with Broadcom</small></div>
+<div class="cad-c st-r" role="cell" tabindex="0" data-tip="<b>Google · 2026</b><br>TPU 8t and TPU 8i<br>Training chip with Broadcom, inference chip with MediaTek<br><i>Ramping in 2026</i>"><span class="y">2026</span><span class="b">Ramping in 2026</span><b>TPU 8t and TPU 8i</b><small>Training chip with Broadcom, inference chip with MediaTek</small></div>
+<div class="cad-c st-a" role="cell" tabindex="0" data-tip="<b>Google · 2027</b><br>TPU v8e<br>Analyst expects Intel EMIB packaging, H2 2027<br><i>Announced</i>"><span class="y">2027</span><span class="b">Announced</span><b>TPU v8e</b><small>Analyst expects Intel EMIB packaging, H2 2027</small></div>
+<div class="cad-c st-a" role="cell" tabindex="0" data-tip="<b>Google · 2028</b><br>TPU 9<br>12–15M units planned (Fubon est.)<br><i>Announced</i>"><span class="y">2028</span><span class="b">Announced</span><b>TPU 9</b><small>12–15M units planned (Fubon est.)</small></div>
+</div>
+<div class="cad-r" role="row"><div class="cad-l" role="rowheader"><b>AWS</b><small>Trainium (custom ASIC)</small></div>
+<div class="cad-c st-s" role="cell" tabindex="0" data-tip="<b>AWS · 2025</b><br>Trainium3<br>General availability Dec 2025<br><i>Shipping</i>"><span class="y">2025</span><span class="b">Shipping</span><b>Trainium3</b><small>General availability Dec 2025</small></div>
+<div class="cad-c st-r" role="cell" tabindex="0" data-tip="<b>AWS · 2026</b><br>Trainium3SR<br>SRAM inference chip · limited preview<br><i>Ramping in 2026</i>"><span class="y">2026</span><span class="b">Ramping in 2026</span><b>Trainium3SR</b><small>SRAM inference chip · limited preview</small></div>
+<div class="cad-c st-a" role="cell" tabindex="0" data-tip="<b>AWS · 2027</b><br>Trainium4<br>H2 2027 · 10× Trainium3 compute (AWS)<br><i>Announced</i>"><span class="y">2027</span><span class="b">Announced</span><b>Trainium4</b><small>H2 2027 · 10× Trainium3 compute (AWS)</small></div>
+<div class="cad-c cad-x" role="cell"><span class="y">2028</span>No new part announced</div>
+</div>
+<div class="cad-r" role="row"><div class="cad-l" role="rowheader"><b>TSMC</b><small>Logic process</small></div>
+<div class="cad-c st-s" role="cell" tabindex="0" data-tip="<b>TSMC · 2025</b><br>N2<br>Volume from Q4 2025 · first nanosheet node<br><i>Shipping</i>"><span class="y">2025</span><span class="b">Shipping</span><b>N2</b><small>Volume from Q4 2025 · first nanosheet node</small></div>
+<div class="cad-c st-r" role="cell" tabindex="0" data-tip="<b>TSMC · 2026</b><br>N2 and N2P<br>N2 at 8% of wafer revenue in Q3<br><i>Ramping in 2026</i>"><span class="y">2026</span><span class="b">Ramping in 2026</span><b>N2 and N2P</b><small>N2 at 8% of wafer revenue in Q3</small></div>
+<div class="cad-c st-a" role="cell" tabindex="0" data-tip="<b>TSMC · 2027</b><br>A16<br>Backside power · mainly AI chips<br><i>Announced</i>"><span class="y">2027</span><span class="b">Announced</span><b>A16</b><small>Backside power · mainly AI chips</small></div>
+<div class="cad-c st-a" role="cell" tabindex="0" data-tip="<b>TSMC · 2028</b><br>A14 and N2U<br>Most customers go N2P → N2U → A14<br><i>Announced</i>"><span class="y">2028</span><span class="b">Announced</span><b>A14 and N2U</b><small>Most customers go N2P → N2U → A14</small></div>
+</div>
+<div class="cad-r" role="row"><div class="cad-l" role="rowheader"><b>Intel Foundry</b><small>Logic process</small></div>
+<div class="cad-c st-s" role="cell" tabindex="0" data-tip="<b>Intel Foundry · 2025</b><br>18A<br>Panther Lake in volume<br><i>Shipping</i>"><span class="y">2025</span><span class="b">Shipping</span><b>18A</b><small>Panther Lake in volume</small></div>
+<div class="cad-c st-r" role="cell" tabindex="0" data-tip="<b>Intel Foundry · 2026</b><br>18A-P<br>Internal products by year-end · High-NA layers in use<br><i>Ramping in 2026</i>"><span class="y">2026</span><span class="b">Ramping in 2026</span><b>18A-P</b><small>Internal products by year-end · High-NA layers in use</small></div>
+<div class="cad-c st-a" role="cell" tabindex="0" data-tip="<b>Intel Foundry · 2027</b><br>14A risk production<br>Second half of 2027<br><i>Announced</i>"><span class="y">2027</span><span class="b">Announced</span><b>14A risk production</b><small>Second half of 2027</small></div>
+<div class="cad-c st-a" role="cell" tabindex="0" data-tip="<b>Intel Foundry · 2028</b><br>14A volume<br>High-volume ramp committed for 2028<br><i>Announced</i>"><span class="y">2028</span><span class="b">Announced</span><b>14A volume</b><small>High-volume ramp committed for 2028</small></div>
+</div>
+<div class="cad-r" role="row"><div class="cad-l" role="rowheader"><b>HBM memory</b><small>SK hynix, Samsung, Micron</small></div>
+<div class="cad-c st-s" role="cell" tabindex="0" data-tip="<b>HBM memory · 2025</b><br>HBM3E 12-high<br>Main AI memory of 2025<br><i>Shipping</i>"><span class="y">2025</span><span class="b">Shipping</span><b>HBM3E 12-high</b><small>Main AI memory of 2025</small></div>
+<div class="cad-c st-r" role="cell" tabindex="0" data-tip="<b>HBM memory · 2026</b><br>HBM4<br>Samsung from Feb · SK hynix from Q3 · Micron ramping<br><i>Ramping in 2026</i>"><span class="y">2026</span><span class="b">Ramping in 2026</span><b>HBM4</b><small>Samsung from Feb · SK hynix from Q3 · Micron ramping</small></div>
+<div class="cad-c st-a" role="cell" tabindex="0" data-tip="<b>HBM memory · 2027</b><br>HBM4E<br>Rubin Ultra and MI500<br><i>Announced</i>"><span class="y">2027</span><span class="b">Announced</span><b>HBM4E</b><small>Rubin Ultra and MI500</small></div>
+<div class="cad-c st-a" role="cell" tabindex="0" data-tip="<b>HBM memory · 2028</b><br>Custom HBM<br>Logic base die per customer (Feynman)<br><i>Announced</i>"><span class="y">2028</span><span class="b">Announced</span><b>Custom HBM</b><small>Logic base die per customer (Feynman)</small></div>
+</div>
+<div class="cad-r" role="row"><div class="cad-l" role="rowheader"><b>ASML</b><small>Lithography</small></div>
+<div class="cad-c st-s" role="cell" tabindex="0" data-tip="<b>ASML · 2025</b><br>Low-NA EUV (NXE)<br>Sole EUV supplier<br><i>Shipping</i>"><span class="y">2025</span><span class="b">Shipping</span><b>Low-NA EUV (NXE)</b><small>Sole EUV supplier</small></div>
+<div class="cad-c st-r" role="cell" tabindex="0" data-tip="<b>ASML · 2026</b><br>High-NA EUV (EXE:5200B)<br>10 tools at 4 customers · first high-volume logic<br><i>Ramping in 2026</i>"><span class="y">2026</span><span class="b">Ramping in 2026</span><b>High-NA EUV (EXE:5200B)</b><small>10 tools at 4 customers · first high-volume logic</small></div>
+<div class="cad-c st-a" role="cell" tabindex="0" data-tip="<b>ASML · 2027</b><br>Low-NA EUV +30%<br>Planned capacity increase for 2027<br><i>Announced</i>"><span class="y">2027</span><span class="b">Announced</span><b>Low-NA EUV +30%</b><small>Planned capacity increase for 2027</small></div>
+<div class="cad-c st-a" role="cell" tabindex="0" data-tip="<b>ASML · 2028</b><br>A further +30%<br>Under study for 2028<br><i>Announced</i>"><span class="y">2028</span><span class="b">Announced</span><b>A further +30%</b><small>Under study for 2028</small></div>
+</div>
+</div>
+  </div>
+
+  <div class="sub"><h3>Iteration speed</h3>
+   <div class="spd"><div class="panel"><div class="v">~1 month</div><p>Hyperscalers put Vera Rubin into production in about a month, half the time Grace Blackwell took.</p></div><div class="panel"><div class="v">$20B vs $11B</div><p>Vera Rubin&#x27;s first production quarter against Blackwell&#x27;s launch quarter, roughly 1.8×.</p></div><div class="panel"><div class="v">3% → 8%</div><p>TSMC 2 nm went from 3% to 8% of wafer revenue in one quarter, its fastest node ramp.</p></div><div class="panel"><div class="v">1 year earlier</div><p>Intel moved 14A risk production forward to the second half of 2027, with volume in 2028.</p></div></div>
+  </div>
+
+  <div class="sub"><h3>Where TSMC's wafer revenue comes from, Q3 2026</h3>
+   <p class="note">79% of wafer revenue now comes from 7 nm and below. High-performance computing is 68% of TSMC revenue and smartphones 21%, down from 30% a year earlier.</p>
+   <div class="nb" role="img" aria-label="TSMC Q3 2026 wafer revenue by node: 2 nm 8%, 3 nm 33%, 5 nm 28%, 7 nm 10%, 16 nm and older 21%"><span tabindex="0" class="sm" style="width:8%;background:var(--c1)" data-tip="<b>TSMC Q3 2026</b><br>2 nm: 8% of wafer revenue">2 nm · 8%</span><span tabindex="0" style="width:33%;background:var(--c2)" data-tip="<b>TSMC Q3 2026</b><br>3 nm: 33% of wafer revenue">3 nm · 33%</span><span tabindex="0" style="width:28%;background:var(--c3)" data-tip="<b>TSMC Q3 2026</b><br>5 nm: 28% of wafer revenue">5 nm · 28%</span><span tabindex="0" class="sm" style="width:10%;background:var(--c4)" data-tip="<b>TSMC Q3 2026</b><br>7 nm: 10% of wafer revenue">7 nm · 10%</span><span tabindex="0" class="sm" style="width:21%;background:#5B6975" data-tip="<b>TSMC Q3 2026</b><br>16 nm and older: 21% of wafer revenue">16 nm+ · 21%</span></div><div class="nbl"><span><i style="background:var(--c1)"></i>2 nm · 8%</span><span><i style="background:var(--c2)"></i>3 nm · 33%</span><span><i style="background:var(--c3)"></i>5 nm · 28%</span><span><i style="background:var(--c4)"></i>7 nm · 10%</span><span><i style="background:#5B6975"></i>16 nm and older · 21%</span></div>
+  </div>
+
+  <div class="sub"><h3>Output and unit sales</h3>
+   <p class="note">Leading-edge wafers, CoWoS packaging and HBM set how many AI chips can be built. Memory going to AI is also shrinking phone and PC volumes, which IDC expects to fall by double digits in both 2026 and 2027.</p>
+   <div class="two">
+    <div><h4>Capacity and output</h4><div class="tw"><div class="scroll"><table class="stack"><caption class="vh">Capacity and output</caption><thead><tr><th>Item</th><th>2026 level</th><th>Next step</th></tr></thead><tbody><tr><td data-l="Item">TSMC 2 nm</td><td data-l="2026 level">90,000 wafers a month at end-2026 <span class=asm>reported</span></td><td data-l="Next step">110,000 by mid-2027</td></tr><tr><td data-l="Item">TSMC 3 nm</td><td data-l="2026 level">Over 180,000 wafers a month <span class=asm>reported</span></td><td data-l="Next step">210,000 by mid-2027</td></tr><tr><td data-l="Item">TSMC CoWoS packaging</td><td data-l="2026 level">120,000–140,000 wafers a month <span class=asm>est.</span></td><td data-l="Next step">About 170,000 in 2027, double by 2028</td></tr><tr><td data-l="Item">All 2.5D packaging, with OSATs</td><td data-l="2026 level">Close to 200,000 wafers a month <span class=asm>est.</span></td><td data-l="Next step">Shortfall narrows from ~20% to ~10% by end-2026</td></tr><tr><td data-l="Item">ASML low-NA EUV</td><td data-l="2026 level">Capacity of about 65 systems</td><td data-l="Next step">+30% planned for 2027, another +30% studied for 2028</td></tr><tr><td data-l="Item">ASML systems sold</td><td data-l="2026 level">113 new and 8 used in Q3 (86 new in Q2)</td><td data-l="Next step">2026 sales guided to €44–45B</td></tr><tr><td data-l="Item">High-end IC substrates</td><td data-l="2026 level">$19.5B of output, +32%</td><td data-l="Next step">Low-CTE glass cloth still tight</td></tr><tr><td data-l="Item">DRAM bits</td><td data-l="2026 level">Supply-constrained</td><td data-l="Next step">Industry bit growth in the low 20s % in 2027 and 2028 (Micron)</td></tr></tbody></table></div></div></div>
+    <div><h4>Units shipped and sold</h4><div class="tw"><div class="scroll"><table class="stack"><caption class="vh">Units shipped and sold</caption><thead><tr><th>Item</th><th>2026</th><th>Outlook</th></tr></thead><tbody><tr><td data-l="Item">NVIDIA data-centre AI GPUs</td><td data-l="2026">About 8.2M in 2026 <span class=asm>est.</span></td><td data-l="Outlook">About 12.4M in 2028</td></tr><tr><td data-l="Item">NVIDIA Blackwell packages</td><td data-l="2026">About 3.2M shipped by end-2025 <span class=asm>est.</span></td><td data-l="Outlook">Rubin took nearly $20B in its first quarter</td></tr><tr><td data-l="Item">Google TPUs</td><td data-l="2026">Ironwood shipping in volume</td><td data-l="Outlook">Over 3M reportedly ordered from Intel for 2028 · 12–15M TPU 9 planned (Fubon est.)</td></tr><tr><td data-l="Item">AWS Trainium</td><td data-l="2026">Over 1M chips deployed by Dec 2025</td><td data-l="Outlook">Amazon chip revenue run rate above $25B (Q2 2026)</td></tr><tr><td data-l="Item">AI servers</td><td data-l="2026">+28% in 2026 · ASIC-based 27.8%</td><td data-l="Outlook">ASIC share at its highest since 2023</td></tr><tr><td data-l="Item">Server CPUs</td><td data-l="2026">+31% in 2026</td><td data-l="Outlook">Over +40% in 2027 · Arm near 30%</td></tr><tr><td data-l="Item">Smartphones</td><td data-l="2026">1.09B in 2026, −14.0%</td><td data-l="Outlook">953M in 2027, lowest since 2012</td></tr><tr><td data-l="Item">PCs</td><td data-l="2026">255M in 2026, −13.9%</td><td data-l="Outlook">227M in 2027, lowest since 2005</td></tr></tbody></table></div></div></div>
+   </div>
+  </div>
+
+  <div class="sub"><h3>Suppliers to one flagship AI accelerator</h3>
+   <p class="note">Each input to a Rubin-class package has one to three qualified suppliers. The narrowest links (ABF film, T-glass, EUV) have a single dominant supplier.</p>
+   <div class="tw"><div class="scroll"><table class="stack"><caption class="vh">Suppliers to one flagship AI accelerator</caption><thead><tr><th>Input</th><th>Main suppliers</th><th>Concentration</th><th>What is changing</th></tr></thead><tbody><tr><td data-l="Input"><b>Logic die</b></td><td data-l="Main suppliers">TSMC</td><td data-l="Concentration">Effectively sole source at 3–4 nm for AI GPUs</td><td data-l="What is changing">Intel 18A emerging, with a reported 3M+ Google TPU order</td></tr><tr><td data-l="Input"><b>HBM stacks</b></td><td data-l="Main suppliers">SK hynix, Samsung, Micron</td><td data-l="Concentration">SK hynix 58%, Micron 21% in Q1 2026 (Counterpoint)</td><td data-l="What is changing">Bernstein puts Samsung ahead in Q3 HBM revenue, $8.7B vs $7.6B</td></tr><tr><td data-l="Input"><b>2.5D packaging</b></td><td data-l="Main suppliers">TSMC (CoWoS), ASE / SPIL, Amkor</td><td data-l="Concentration">TSMC holds most capacity, OSATs add 50–60K wafers a month</td><td data-l="What is changing">Shortfall easing into 2027</td></tr><tr><td data-l="Input"><b>ABF build-up film</b></td><td data-l="Main suppliers">Ajinomoto</td><td data-l="Concentration">About 95% of CPU and GPU-grade film</td><td data-l="What is changing">Qualifying a second film supplier takes 18–24 months</td></tr><tr><td data-l="Input"><b>Package substrate</b></td><td data-l="Main suppliers">Ibiden, Unimicron, Kinsus, Shinko, SEMCO, Nan Ya PCB</td><td data-l="Concentration">Ibiden about 35%, Shinko about 18% of high-end FC-BGA</td><td data-l="What is changing">Unimicron and Kinsus expected to win more Rubin orders in 2027</td></tr><tr><td data-l="Input"><b>Low-CTE glass cloth</b></td><td data-l="Main suppliers">Nittobo</td><td data-l="Concentration">About 90% of T-glass</td><td data-l="What is changing">Named by TPCA as the tightest substrate material</td></tr><tr><td data-l="Input"><b>Final test</b></td><td data-l="Main suppliers">Advantest, KYEC</td><td data-l="Concentration">Advantest holds about 66% of SoC test</td><td data-l="What is changing">Tester count rising from ~3,000 to ~5,000</td></tr><tr><td data-l="Input"><b>Rack assembly</b></td><td data-l="Main suppliers">Foxconn, Quanta, Wistron, Inventec, Pegatron</td><td data-l="Concentration">Foxconn about 40% of AI servers (company estimate)</td><td data-l="What is changing">Five leading ODMs above NT$2T revenue in Q1 2026</td></tr></tbody></table></div></div>
+  </div>
+
+  <div class="sub"><h3>Channels: how chips reach buyers</h3>
+   <p class="note">Three routes to market, each with a different place where the margin sits.</p>
+   <div class="chn"><div class="panel ch" style="--k:var(--c1)"><span class="k">Merchant GPU</span><p class="who">NVIDIA, AMD</p><ol class="flow"><li>Chip designer</li><li>TSMC wafer and CoWoS</li><li>ODM builds the rack (Foxconn, Quanta, Wistron)</li><li>Cloud, AI cloud or model maker</li><li>End users rent capacity</li></ol><ul class="nts"><li>NVIDIA sells to direct customers (ODMs, OEMs, distributors, clouds) who resell to indirect customers.</li><li>Three direct customers took 21%, 17% and 16% of NVIDIA revenue in Q1 FY2027, one took 16% in Q2.</li><li>Margin sits with the chip designer: NVIDIA gross margin near 75%.</li></ul></div><div class="panel ch" style="--k:var(--c3)"><span class="k">Custom ASIC</span><p class="who">Google, AWS, Meta, OpenAI with Broadcom, Marvell, MediaTek</p><ol class="flow"><li>Cloud defines the chip</li><li>Design partner (Broadcom, Marvell, MediaTek)</li><li>TSMC or Intel makes it</li><li>Cloud&#x27;s own data centres</li><li>Sold as cloud capacity or to labs</li></ol><ul class="nts"><li>Broadcom and Marvell hold about 95% of custom AI chip co-design.</li><li>Broadcom ships TPU packages to Google and began shipping TPUs for Anthropic in Q3 2026.</li><li>AWS sells Trainium as cloud capacity, inside a chip business above a $25B run rate.</li></ul></div><div class="panel ch" style="--k:var(--c4)"><span class="k">Broad market</span><p class="who">MCUs, analog, power, sensors (Texas Instruments, Infineon, NXP, STMicroelectronics)</p><ol class="flow"><li>Chip maker</li><li>Distributor (Arrow, Avnet, WPG)</li><li>Thousands of OEMs</li><li>Industrial, auto, consumer</li></ol><ul class="nts"><li>Distributors carry design support, credit and inventory for long-tail customers.</li><li>Arrow Q3 2026 sales $10.72B (+39%), components $7.94B (+43%). Avnet $10.72B (+82%, 14 weeks).</li><li>A volume business: Arrow&#x27;s gross margin is about 10.8%.</li></ul></div></div>
+  </div>
+ </div>
+</section>
+<script>
+(()=>{const t=document.getElementById("tip");if(!t)return;
+const show=(x,y,h)=>{t.innerHTML=h;t.style.display="block";t.style.left=Math.min(x+14,innerWidth-300)+"px";t.style.top=Math.min(y+14,innerHeight-140)+"px"};
+document.querySelectorAll("#chain [data-tip]").forEach(el=>{el.addEventListener("mousemove",e=>show(e.clientX,e.clientY,el.dataset.tip));el.addEventListener("mouseleave",()=>t.style.display="none");el.addEventListener("focus",()=>{const r=el.getBoundingClientRect();show(r.left,r.bottom,el.dataset.tip)});el.addEventListener("blur",()=>t.style.display="none")})})();
+</script>
+
 <section class="band" id="path" data-lk>
  <div class="wrap">
   <h2>Path for a new entrant: go fabless into a niche first. Build packaging or fabs only once volume exists</h2>
@@ -284,7 +429,11 @@ details.as summary{cursor:pointer;color:var(--te);min-height:32px}
    <li><a href="https://siliconanalysts.com/mpw-access-planning-guide/">Silicon Analysts: mask and wafer cost by node</a> · <a href="https://siliconanalysts.com/analysis/fabless-startup-tapeout-cost-guide">MPW costs</a> · <a href="https://siliconanalysts.com/guide/foundry-engagement">fab cycle times</a> · <a href="https://semianalysis.substack.com/p/the-dark-side-of-the-semiconductor">SemiAnalysis: mask sets near $40M at 3 nm</a> · <a href="https://www.tomshardware.com/tech-industry/tsmcs-2nm-will-reportedly-receive-a-price-hike-once-again-usd30-000-per-wafer">2 nm $30K wafer</a></li>
    <li><a href="https://www.digitimes.com/tag/28nm/0013127.html">DIGITIMES: Nexchip $5.1B Hefei fab</a> · <a href="https://www.trendforce.com/news/2026/03/13/news-chinas-no-3-foundry-nexchip-to-hike-prices-10">55,000 wafers a month, 40/28 nm</a> · <a href="https://techinsights.com/ja/node/59045">TechInsights: mature-node utilisation</a></li>
    <li><a href="https://www.counterpointresearch.com/en/insights/dram-super-cycle-nears-dollar-200b">Counterpoint: DRAM super cycle</a> · <a href="https://tech-insider.org/tsmc-2nm-wafer-price-2026/">TSMC 2 nm booked to 2028</a></li>
-  </ol>
+     <li>Supply chain section: <a href="https://futurumgroup.com/?p=98250">Futurum: Vera Rubin ramp</a> · <a href="https://fourweekmba.com/ai-rubin-made-nearly-20b-in-its-first-quarter-1-8x-blackwell/">Rubin vs Blackwell first quarter</a> · <a href="https://www.tomshardware.com/pc-components/gpus/nvidia-updates-data-center-roadmap-with-rosa-cpu-and-stacked-feynman-gpus-optical-nvlink-groq-lpus-with-nvfp4-and-nvlink-also-on-deck">NVIDIA roadmap (GTC 2026)</a> · <a href="https://newsroom.amd.com/news/aai-2026-full-stack-compute-agentic-ai/">AMD roadmap to 2030</a> · <a href="https://www.tomshardware.com/uk/tech-industry/semiconductors/google-splits-its-tpu-into-two-chips-for-the-first-time-with-training-and-inference-variants">Google TPU 8t and 8i</a> · <a href="https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip">AWS Trainium3SR and Trainium4</a> · <a href="https://www.tomshardware.com/tech-industry/semiconductors/tsmc-unveils-process-technology-roadmap-through-2029-a12-a13-n2u-announced-a16-slips-to-2027">TSMC roadmap to 2029</a> · <a href="https://www.trendforce.com/news/?p=67301">A16 mainly for AI chips</a> · <a href="https://www.trendforce.com/news/?p=61447">Intel 14A timeline</a> · <a href="https://www.roic.ai/quote/INTC/transcripts/2026-year/3-quarter">Intel Q3 2026 call</a></li>
+   <li>Capacity and output: <a href="https://www.trendforce.com/news/2026-09-14/news-tsmc-reportedly-targets-22-2nm-16-3nm-capacity-boost-by-mid-2027-cowos-to-double-by-2028/">TSMC 2 nm and 3 nm capacity</a> · <a href="https://www.trendforce.com/news/2026/06/15/news-tsmc-cowos-supply-demand-gap-reportedly-seen-narrowing-from-20-to-10-by-end-2026-as-capacity-expands">CoWoS capacity and gap</a> · <a href="https://www.trendforce.com/news/?p=56168">CoWoS ~170K in 2027</a> · <a href="https://unite.ai/asml-warns-2027-2028-chip-tool-output-will-fall-short-of-ai-demand">ASML EUV capacity plan</a> · <a href="https://www.taiwannews.com.tw/news/6457753">ASML Q3 2026 systems sold</a> · <a href="https://ec.ltn.com.tw/article/breakingnews/5559179">High-NA fleet</a> · <a href="https://iconnect007.com/article/151541/ai-drives-high-end-ic-substrate-growth-to-us1951b-in-2026/151538/pcb">TPCA substrate output</a> · <a href="https://www.trendforce.com/news/?p=64703">Micron DRAM bit outlook</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000726/a3q26e_withguidancexfinal.htm">TSMC Q3 node mix</a> · <a href="https://iphonewired.com/industry/1200143/">TSMC platform mix</a></li>
+   <li>Units: <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/google-could-build-more-ai-accelerators-than-nvidia-sells-in-2028-analyst-claims-could-push-the-company-to-use-intel-foundry-to-meet-its-goals">Fubon: NVIDIA GPUs and TPU 9</a> · <a href="https://www.tomshardware.com/tech-industry/semiconductors/the-state-of-abf-substrates-in-data-center-silicon-in-2026-solving-the-supply-crunch-and-material-wall-beneath-every-ai-accelerator">Blackwell packages and ABF</a> · <a href="https://www.trendforce.com/news/2026/06/09/news-intel-foundry-gains-momentum-as-google-reportedly-orders-3m-tpus-nvidia-evaluates-18a-for-multi-die-gpu-design/">Google TPU order at Intel</a> · <a href="https://analyticsindiamag.com/ai-news-updates/aws-launches-trainium3-ultraservers-gives-a-peek-into-trainium4/">Trainium deployed</a> · <a href="https://www.aboutamazon.com/news/aws/amazon-ai-chips-business-history">Amazon chip run rate</a> · <a href="https://www.trendforce.com/presscenter/news/20260120-12887.html">TrendForce AI servers</a> · <a href="https://iconnect007.com/article/152110/server-cpu-shipments-to-grow-over-40-in-2027-as-arm-gains-share/152107/">TrendForce server CPUs</a> · <a href="https://www.idc.com/?p=124305">IDC phones and PCs, Dec 2026</a></li>
+   <li>Suppliers and channels: <a href="https://www.zacks.com/stock/news/2959977/micron-boosts-hbm4-ramp-up-will-it-help-mu-lead-the-ai-memory-race">Counterpoint HBM share Q1 2026</a> · <a href="https://www.koreaherald.com/article/10915040">Bernstein Q3 HBM revenue</a> · <a href="https://www.wing.vc/content/the-abf-substrate-bottleneck">Wing VC: ABF and FC-BGA shares</a> · <a href="https://www.trendforce.com/news/?p=67341">Ibiden expansion, Rubin substrate orders</a> · <a href="https://news.tvbs.com.tw/english/3177408">Taiwan ODMs and Foxconn share</a> · <a href="https://blogs.nvidia.com/blog/taiwan-ecosystem-ai-infrastructure">NVIDIA Taiwan supply chain</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000075/nvda-20260726.htm">NVIDIA 10-Q Q2 FY2027</a> · <a href="https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000052/nvda-20260426.htm">NVIDIA 10-Q Q1 FY2027</a> · <a href="https://www.tomshardware.com/tech-industry/semiconductors/custom-ai-asics-examined-from-broadcom-to-mtia">Custom ASIC co-design share</a> · <a href="https://epoch.ai/data-insights/tpu-production-doubling">Epoch AI: TPU shipments</a> · <a href="https://quartr.com/events/arrow-electronics-inc-arw-q3-2026_3sIkg1E1">Arrow Q3 2026</a> · <a href="https://mx.linkedin.com/in/angel-olague-43395b145">Arrow and Avnet filings summary</a> · T-glass and final test figures: <a href="../#bottlenecks">Silicon Atlas bottlenecks, with sources</a></li>
+</ol>
  </div>
 </section>
 </main>
@@ -310,6 +459,7 @@ window.CO_URL={
 "Novatek":"https://www.novatek.com.tw/en-global","UNISOC":"https://www.unisoc.com/en/","Ambarella":"https://www.ambarella.com/","Mobileye":"https://www.mobileye.com/","Skyworks":"https://www.skyworksinc.com/","Qorvo":"https://www.qorvo.com/","Wolfspeed":"https://www.wolfspeed.com/","Rambus":"https://www.rambus.com/","Andes Technology":"https://www.andestech.com/en/","Empyrean":"https://www.empyrean.com.cn/en/","Lightmatter":"https://lightmatter.co/",
 "SambaNova":"https://sambanova.ai/","d-Matrix":"https://www.d-matrix.ai/","Axelera AI":"https://axelera.ai/","Hailo":"https://hailo.ai/","EnCharge AI":"https://www.enchargeai.com/","Positron":"https://www.positron.ai/","Xsight Labs":"https://xsightlabs.com/","Eliyan":"https://eliyan.com/","Cornelis Networks":"https://www.cornelisnetworks.com/","Nittobo":"https://www.nittobo.co.jp/eng/","Zeiss SMT":"https://www.zeiss.com/semiconductor-manufacturing-technology/","Ansys":"https://www.ansys.com/","Anthropic":"https://www.anthropic.com/","HiSilicon":"https://www.hisilicon.com/en/","UNISOC":"https://www.unisoc.com/en/","Intel Foundry":"https://www.intel.com/content/www/us/en/foundry/overview.html"};
 /* names that are also ordinary words or too generic to link inside running text */
+Object.assign(window.CO_URL,{"Wistron":"https://www.wistron.com/en","Inventec":"https://www.inventec.com/","Pegatron":"https://www.pegatroncorp.com/","Kinsus":"https://www.kinsus.com.tw/en/","Shinko":"https://www.shinko.co.jp/english/","SEMCO":"https://www.samsungsem.com/global/","Nan Ya PCB":"https://www.nanyapcb.com.tw/","Ajinomoto":"https://www.ajinomoto.com/","Arrow":"https://www.arrow.com/","Avnet":"https://www.avnet.com/","WPG":"https://www.wpgholdings.com/","KYEC":"https://www.kyec.com.tw/","SPIL":"https://www.spil.com.tw/"});
 window.CO_NOAUTO=new Set([]);
 (function(){
  const names=Object.keys(CO_URL).filter(n=>!CO_NOAUTO.has(n)).sort((a,b)=>b.length-a.length);
