@@ -82,6 +82,8 @@ nav.bar a[aria-current="true"]{color:var(--te);border-bottom-color:var(--te)}
   <a href="#inside">Inside the chip</a>
   <a href="#overview">Market</a>
   <a href="#map">Market map</a>
+  <a href="#bottlenecks">Bottlenecks</a>
+  <a href="#layers">Layer maps</a>
   <a href="#challenges">Hard problems</a>
   <a href="#arch">Chips &amp; prices</a>
   <a href="#journey">Sand to system</a>
@@ -140,7 +142,7 @@ nav.bar a[aria-current="true"]{color:var(--te);border-bottom-color:var(--te)}
     <div id="xInfo" aria-live="polite"></div>
    </aside>
   </div>
-  <p class="src" style="margin-top:12px">Geometry is schematic and not to scale; temperatures and currents in the Heat and Power views are illustrative. Specifications are linked in Sources.</p>
+  <p class="src" style="margin-top:12px">Geometry is schematic and not to scale. Temperatures and currents in the Heat and Power views are illustrative. Specifications are linked in Sources.</p>
  </div>
 </section>
 
@@ -161,10 +163,10 @@ nav.bar a[aria-current="true"]{color:var(--te);border-bottom-color:var(--te)}
  <div class="wrap">
   <h2>AI turned semiconductors into a $1.8 trillion market in 2026, and memory is doing most of the lifting</h2>
   <div class="kpis">
-   <div class="kpi"><div class="v">$1.8T</div><div class="k">Global chip sales forecast for 2026, up 127% on 2025; WSTS expects about $2.6T in 2027</div><div class="src">WSTS Autumn forecast · 1 Dec 2026</div></div>
+   <div class="kpi"><div class="v">$1.8T</div><div class="k">Global chip sales forecast for 2026, up 127% on 2025. WSTS expects about $2.6T in 2027</div><div class="src">WSTS Autumn forecast · 1 Dec 2026</div></div>
    <div class="kpi"><div class="v">~$200B</div><div class="k">DRAM revenue in Q3 2026 alone, almost 5× a year earlier, driven by price rather than volume</div><div class="src">Counterpoint · 5 Nov 2026</div></div>
-   <div class="kpi"><div class="v">2 nm</div><div class="k">TSMC N2, its first gate-all-around node, in volume since Q4 2025; A16 with backside power now set for 2027</div><div class="src">TSMC · Tom's Hardware · 2026</div></div>
-   <div class="kpi"><div class="v">10</div><div class="k">High-NA EUV scanners running at 4 customers; EXE:5200B hits 135 wafers per hour in acceptance tests</div><div class="src">ASML at SEMICON Taiwan · Sep 2026</div></div>
+   <div class="kpi"><div class="v">2 nm</div><div class="k">TSMC N2, its first gate-all-around node, in volume since Q4 2025. A16 with backside power now set for 2027</div><div class="src">TSMC · Tom's Hardware · 2026</div></div>
+   <div class="kpi"><div class="v">10</div><div class="k">High-NA EUV scanners running at 4 customers. EXE:5200B hits 135 wafers per hour in acceptance tests</div><div class="src">ASML at SEMICON Taiwan · Sep 2026</div></div>
   </div>
   <div class="short">
    <div class="prose">
@@ -203,23 +205,138 @@ nav.bar a[aria-current="true"]{color:var(--te);border-bottom-color:var(--te)}
 <section class="band" id="map">
  <div class="wrap">
   <h2>The market map: memory and AI compute account for most of 2026's growth</h2>
-  <p class="lead" style="margin-top:14px">Left: the 2026 market by product category. Right: the largest listed chip companies by layer of the supply chain, with tile area set by latest-quarter revenue and colour by year-on-year growth. Hover or focus a tile for figures; select a company to open its website.</p>
+  <p class="lead" style="margin-top:14px">Left: the 2026 market by product category. Right: the largest listed chip companies by layer of the supply chain, with tile area set by latest-quarter revenue and colour by year-on-year growth. Hover or focus a tile for figures. Select a company to open its website.</p>
   <div class="mm-g">
    <div>
     <h3 style="margin-bottom:10px">2026 market by product ($1.8T)</h3>
     <div class="tm" id="segMap" style="aspect-ratio:1/1.15"></div>
-    <p class="src" style="margin-top:8px">WSTS Autumn 2026 forecast. Micro and analog from 2026 growth rates applied to 2025 actuals; memory and logic back-calculated from WSTS's 2027 forecast ($1.5T+ memory, ~$700B logic, +50% and +49%). Others is the residual.</p>
+    <p class="src" style="margin-top:8px">WSTS Autumn 2026 forecast. Micro and analog from 2026 growth rates applied to 2025 actuals. Memory and logic back-calculated from WSTS's 2027 forecast ($1.5T+ memory, ~$700B logic, +50% and +49%). Others is the residual.</p>
    </div>
    <div>
     <h3 style="margin-bottom:10px">Company heatmap: latest-quarter revenue and growth</h3>
     <div class="tm" id="coMap"></div>
     <div class="lg" id="coLeg"></div>
-    <p class="src" style="margin-top:8px">Latest reported quarter, ended June–October 2026, from company releases. Non-USD figures converted at the rates the companies or their reporters used (KRW ≈ 1,335/$, EUR ≈ $1.15, NT$ ≈ 32/$, JPY ≈ 158/$, Renesas's own planning rate). Tokyo Electron's July–September quarter is its first-half total less its first quarter. Intel shown as one company; Samsung is its Device Solutions (chip) division, whose year-ago figure is not on this page.</p>
+    <div class="lmRow"><span>Open a layer map:</span><button class="lmc" data-layer="eq">Equipment</button><button class="lmc" data-layer="fab">Foundry</button><button class="lmc" data-layer="mem">Memory</button><button class="lmc" data-layer="pkg">Packaging &amp; test</button><button class="lmc" data-layer="acc">AI accelerators</button><button class="lmc" data-layer="soc">Mobile SoCs</button><button class="lmc" data-layer="ana">Analog &amp; power</button><button class="lmc" data-layer="ic">Interconnect</button><button class="lmc" data-layer="eda">EDA &amp; IP</button></div>
+    <p class="src" style="margin-top:8px">Latest reported quarter, ended June–October 2026, from company releases. Non-USD figures converted at the rates the companies or their reporters used (KRW ≈ 1,335/$, EUR ≈ $1.15, NT$ ≈ 32/$, JPY ≈ 158/$, Renesas's own planning rate). Tokyo Electron's July–September quarter is its first-half total less its first quarter. Intel shown as one company. Samsung is its Device Solutions (chip) division, whose year-ago figure is not on this page.</p>
    </div>
   </div>
  </div>
 </section>
 
+
+<style>
+.bnx{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;margin-top:28px;align-items:start}
+.tl2{background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:18px 18px 12px}
+.tl2 .ax,.tl2 .r{display:grid;grid-template-columns:150px minmax(0,1fr);gap:12px;align-items:center}
+.tl2 .ax .t{position:relative;height:18px;font-size:12px;color:var(--mu)}
+.tl2 .ax .t span{position:absolute;transform:translateX(-50%)}
+.tl2 .r{padding:7px 0;border-top:1px solid var(--ln);cursor:pointer}
+.tl2 .r:hover .n,.tl2 .r:focus .n{color:var(--te)}
+.tl2 .r .n{font-size:14px;font-weight:600;line-height:1.25}
+.tl2 .r .n small{display:block;font-weight:400;font-size:12px;color:var(--mu)}
+.tl2 .tr{position:relative;height:22px;background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),#1d2731 calc(20% - 1px) 20%)}
+.tl2 .bar{position:absolute;top:4px;height:14px;border-radius:0 4px 4px 0}
+.tl2 .bar.open::after{content:"";position:absolute;right:-8px;top:0;border-left:8px solid currentColor;border-top:7px solid transparent;border-bottom:7px solid transparent}
+.tl2 .now{position:absolute;top:-4px;bottom:-4px;width:2px;background:#E8EEF2;opacity:.5}
+.sev{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:600;padding:2px 9px;border-radius:999px;border:1px solid currentColor;white-space:nowrap}
+.sev::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.s3{color:#FF7A6E}.s2{color:#E8915A}.s1{color:#D8A43A}
+.bnl{display:flex;flex-wrap:wrap;gap:14px;margin-top:10px;font-size:12.5px;color:var(--mu)}
+.bnc{display:grid;gap:12px}
+.bnc .panel{padding:16px 18px;display:grid;gap:8px;scroll-margin-top:90px}
+.bnc .panel.hl{border-color:var(--te)}
+.bnc .hd{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.bnc h3{font-size:16px}
+.bnc .big{font:600 22px/1.15 var(--fm);color:var(--ink)}
+.bnc .big small{display:block;font:400 13px/1.4 var(--fb);color:var(--mu);margin-top:2px}
+.bnc ul{margin:0;padding-left:1.1em;color:#C9D3DB;font-size:14.5px;display:grid;gap:4px}
+.bnc .who{font-size:13px;color:var(--mu)}
+@media (max-width:980px){.bnx{grid-template-columns:1fr}.tl2 .ax,.tl2 .r{grid-template-columns:118px minmax(0,1fr)}}
+</style>
+<section class="band" id="bottlenecks">
+ <div class="wrap">
+  <h2>Bottlenecks: memory, packaging, lithography and power, not chip design, now set the pace of AI hardware</h2>
+  <p class="lead" style="margin-top:14px">Every layer of the chain is running near capacity, but seven constraints decide how many accelerators can actually ship and run. The chart shows how long each is expected to last, based on what suppliers and analysts said in the second half of 2026. Select a row for the evidence.</p>
+  <div class="bnx">
+   <div>
+    <div class="tl2" id="bnT" data-lk></div>
+    <div class="bnl"><span class="sev s3">Critical</span><span class="sev s2">Severe</span><span class="sev s1">Tight</span><span>Bar ends where suppliers or analysts expect relief. Arrow means beyond 2030.</span></div>
+   </div>
+   <div class="bnc" id="bnC" data-lk></div>
+  </div>
+  <p class="src" style="margin-top:14px">Severity is an editorial assessment from the supplier statements and analyst figures cited in each card. Relief dates are the latest public guidance, not forecasts of our own.</p>
+ </div>
+</section>
+
+<style>
+.lyG{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:26px}
+.lyC{all:unset;box-sizing:border-box;cursor:pointer;display:grid;gap:6px;align-content:start;background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:16px 18px;transition:border-color .15s,transform .15s}
+.lyC:hover,.lyC:focus-visible{border-color:var(--te);transform:translateY(-1px)}
+.lyC:focus-visible{outline:2px solid var(--te);outline-offset:2px}
+.lyC .h{font-size:16px;font-weight:600;color:var(--ink)}
+.lyC .m{font-size:14px;color:#C9D3DB}
+.lyC .m b{font-size:20px;color:var(--ink);font-weight:600;margin-left:4px}
+.lyC .s{font-size:12.5px;color:var(--mu)}
+.lyC .g{font-size:12.5px;color:var(--mu);display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--ln);padding-top:8px;margin-top:2px}
+.lyC .g em{font-style:normal;color:var(--te);white-space:nowrap}
+.lmb,.lmc{font:inherit;font-size:12.5px;color:var(--te);background:none;border:1px solid rgba(61,214,200,.4);border-radius:999px;padding:2px 10px;cursor:pointer}
+.lmb:hover,.lmc:hover{background:rgba(61,214,200,.1)}
+.lmRow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:13px;color:var(--mu)}
+.lm{position:fixed;inset:0;z-index:50;background:rgba(5,8,11,.78);backdrop-filter:blur(3px);display:flex;justify-content:center;align-items:flex-start;padding:28px 16px;overflow:auto}
+.lm[hidden]{display:none}
+.lmB{width:min(1180px,100%);background:#0D1217;border:1px solid var(--ln);border-radius:16px;padding:24px 26px 20px;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.lmH{display:flex;justify-content:space-between;gap:20px;align-items:flex-start}
+.lmH h2{font-size:clamp(24px,3vw,32px)}
+.lmH p{color:#C9D3DB;margin:8px 0 0;max-width:820px}
+.lmH .eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--te);font-weight:600}
+.lmX{font:inherit;font-size:18px;line-height:1;color:var(--ink);background:#18222B;border:1px solid var(--ln);border-radius:10px;width:40px;height:40px;cursor:pointer;flex:none}
+.lmX:hover{border-color:var(--te)}
+.lmG{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);gap:22px;margin-top:20px}
+.lmG2{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;margin-top:18px}
+.lmB h4{font-size:14px;font-weight:600;margin:0 0 10px;color:var(--ink)}
+.lmL{display:grid;gap:18px;align-content:start}
+.lmS{background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:14px 16px}
+.sb{display:grid;grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 4.6em;gap:10px;align-items:center;font-size:13.5px;padding:3px 0}
+.sb .l{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#C9D3DB}
+.sb .t{height:12px;background:#151D25;border-radius:0 3px 3px 0}
+.sb .t span{display:block;height:100%;background:#1690A8;border-radius:0 3px 3px 0}
+.sb .v{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.lmR{background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:14px 16px}
+.lmK{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--mu);margin-bottom:4px}
+.lmK i{display:inline-block;width:14px;height:4px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.lmK i.w{background:linear-gradient(90deg,#93A1AD 0 30%,transparent 30% 40%,#93A1AD 40% 100%);height:3px}
+.lmN{width:100%;height:auto;display:block}
+.lmN .ring{fill:none;stroke:#1d2731;stroke-dasharray:3 5}
+.lmN .ed{opacity:.72;transition:opacity .15s}
+.lmN .nd circle{fill:#22303B;stroke:#93A1AD;stroke-width:1.2}
+.lmN .nd.f circle{fill:#13363A;stroke:#3DD6C8;stroke-width:2}
+.lmN .nd text{fill:#C9D3DB;font-size:12px;font-family:var(--fb);paint-order:stroke;stroke:#10161C;stroke-width:4px;stroke-linejoin:round}
+.lmN .nd.f text{fill:#E8EEF2;font-weight:600;font-size:12.5px}
+.lmN .nd{cursor:default;outline:none}
+.lmN .nd:focus circle{stroke:#fff;stroke-width:2.5}
+.lmN.dim .ed{opacity:.08}.lmN.dim .ed.on{opacity:1}
+.lmN.dim .nd{opacity:.3}.lmN.dim .nd.on{opacity:1}
+.lmT td{vertical-align:top}
+.lmT td.nm{white-space:nowrap;font-weight:600}
+.lmT td.pv{font-weight:600;min-width:8em}
+.lmT{width:100%}
+.lmT td.sc{color:var(--mu);font-size:13px}
+.lmD{margin-top:16px}
+.lmD summary{cursor:pointer;color:var(--te);font-size:14px}
+.lmD table{margin-top:8px}
+.lmNav{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;border-top:1px solid var(--ln);padding-top:14px}
+.lmNav button{font:inherit;font-size:13px;color:#C9D3DB;background:#141B22;border:1px solid var(--ln);border-radius:999px;padding:5px 12px;cursor:pointer}
+.lmNav button[aria-current="true"]{color:#06141A;background:var(--te);border-color:var(--te)}
+@media (max-width:980px){.lyG{grid-template-columns:repeat(2,minmax(0,1fr))}.lmG,.lmG2{grid-template-columns:1fr}}
+@media (max-width:600px){.lyG{grid-template-columns:1fr}.lmB{padding:18px 14px}.sb{grid-template-columns:minmax(0,7.5em) minmax(0,1fr) 4.4em}.lmT td.pv{white-space:normal}}
+</style>
+<section class="band" id="layers">
+ <div class="wrap">
+  <h2>Layer maps: who holds the market, who supplies whom, and what it costs</h2>
+  <p class="lead" style="margin-top:14px">Open any layer for its market share, the business footprint of its leaders, a network of their main suppliers, customers and partners with the strength of each tie, and the prices and capacity figures that matter.</p>
+  <div class="lyG" id="lyG"></div>
+ </div>
+</section>
 
 <style>
 .cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:30px}
@@ -248,7 +365,7 @@ nav.bar a[aria-current="true"]{color:var(--te);border-bottom-color:var(--te)}
     <div class="big" style="color:#FF8A7A">2.3 kW</div>
     <p class="bl">Reported top power for one Rubin GPU package, up from 1.0–1.4 kW for Blackwell</p>
     <h4>Why it is hard</h4>
-    <ul><li>Heat concentrates in a few square centimetres; power density now routinely exceeds 1 W/mm²</li><li>HBM next to the hot dies runs near ~100 °C at full power in simulation</li><li>Stacking dies in 3D traps heat in lower tiers, far from the cold plate</li></ul>
+    <ul><li>Heat concentrates in a few square centimetres. Power density now routinely exceeds 1 W/mm²</li><li>HBM next to the hot dies runs near ~100 °C at full power in simulation</li><li>Stacking dies in 3D traps heat in lower tiers, far from the cold plate</li></ul>
     <h4>What the industry does</h4>
     <ul><li>Direct liquid cooling: about 33% adoption in 2025, projected 53% in 2026</li><li>Microchannels and two-phase cooling built into the package</li></ul>
    </article>
@@ -268,7 +385,7 @@ nav.bar a[aria-current="true"]{color:var(--te);border-bottom-color:var(--te)}
     <div class="big" style="color:var(--uv)">419</div>
     <p class="bl">Unexpected interruptions in 54 days of Llama 3 training on 16,384 GPUs, about one every three hours</p>
     <h4>Why it is hard</h4>
-    <ul><li>About 78% of those interruptions were hardware-related; GPUs ~30%, HBM ~17%</li><li>Silent data corruption returns wrong numbers with no error; Google saw it every week or two in Gemini training</li><li>Thermal cycling fatigues bumps, TSVs and bonds over years of service</li></ul>
+    <ul><li>About 78% of those interruptions were hardware-related. GPUs ~30%, HBM ~17%</li><li>Silent data corruption returns wrong numbers with no error. Google saw it every week or two in Gemini training</li><li>Thermal cycling fatigues bumps, TSVs and bonds over years of service</li></ul>
     <h4>What the industry does</h4>
     <ul><li>ECC, memory page retirement, in-field self-test and fleet screening</li></ul>
    </article>
@@ -301,9 +418,9 @@ nav.bar a[aria-current="true"]{color:var(--te);border-bottom-color:var(--te)}
 <section class="band" id="arch">
  <div class="wrap">
   <h2>Mainstream chips, their architecture and what they sell for</h2>
-  <p class="lead" style="margin-top:14px">Most AI chips are never list-priced; figures below are official list prices where they exist and analyst estimates otherwise. What these chips cost to build, who profits along the chain, and a business-model calculator are in the companion page, <a href="economics/">Chip Economics</a>.</p>
+  <p class="lead" style="margin-top:14px">Most AI chips are never list-priced. Figures below are official list prices where they exist and analyst estimates otherwise. What these chips cost to build, who profits along the chain, and a business-model calculator are in the companion page, <a href="economics/">Chip Economics</a>.</p>
   <div class="tw ar"><table class="stack"><thead><tr><th>Chip</th><th>Architecture</th><th>Process</th><th>Memory</th><th>Power</th><th>Price</th></tr></thead><tbody id="archRows" data-lk></tbody></table></div>
-  <p class="src" style="margin-top:12px">"Est." marks analyst estimates; "list" marks the maker's own 1,000-unit price. Google TPUs are cloud-only and not sold as chips.</p>
+  <p class="src" style="margin-top:12px">"Est." marks analyst estimates and "list" marks the maker's own 1,000-unit price. Google TPUs are cloud-only and not sold as chips.</p>
  </div>
 </section>
 
@@ -340,7 +457,7 @@ nav.bar a[aria-current="true"]{color:var(--te);border-bottom-color:var(--te)}
 <section class="band" id="journey">
  <div class="wrap">
   <h2>Sand to system: twelve steps, three months or more in the fab, years in the making</h2>
-  <p class="lead" style="margin-top:14px">Follow one AI accelerator from its first specification to a running rack. Each step plays as an animation; pick any step to jump, or let it run.</p>
+  <p class="lead" style="margin-top:14px">Follow one AI accelerator from its first specification to a running rack. Each step plays as an animation. Pick any step to jump, or let it run.</p>
   <div class="jr">
    <div>
     <div class="screen" id="scr"><canvas id="jCv" role="img" aria-label="Animation of the current manufacturing step"></canvas></div>
@@ -423,9 +540,9 @@ td.nm a.co::after{content:" ↗";font-size:.8em;color:var(--mu)}
 <section class="band" id="players">
  <div class="wrap">
   <h2>Who builds each layer</h2>
-  <p class="lead" style="margin-top:14px">108 companies across ten layers of the stack, from toolmakers to start-ups. Company names open their official websites; revenue is the latest reported quarter, as in the market map.</p>
+  <p class="lead" style="margin-top:14px">108 companies across ten layers of the stack, from toolmakers to start-ups. Company names open their official websites. Revenue is the latest reported quarter, as in the market map.</p>
   <div class="flt" id="lf" role="group" aria-label="Filter by layer"></div>
-  <div class="flt"><input id="q" type="search" placeholder="Search company or technology" aria-label="Search companies"><span class="cnt" id="cnt"></span></div>
+  <div class="flt"><input id="q" type="search" placeholder="Search company or technology" aria-label="Search companies"><span class="cnt" id="cnt"></span><span id="lfMap"></span></div>
   <div class="tw pl"><table class="stack"><thead><tr><th>Company</th><th>Layer</th><th>HQ</th><th>Latest quarter revenue</th><th>Role</th></tr></thead><tbody id="rows"></tbody></table></div>
  </div>
 </section>
@@ -455,18 +572,18 @@ td.nm a.co::after{content:" ↗";font-size:.8em;color:var(--mu)}
 <section class="band" id="capital">
  <div class="wrap">
   <h2>Capital flows over the past year: cloud capex pays the chip vendors, who pay the foundries, who pay the toolmakers</h2>
-  <p class="lead" style="margin-top:14px">One quarter of the money chain, Q3 2026, on a common scale. Each column lists the largest flows at that stage; the stages overlap and are not additive, because capex also buys buildings, power and networking, and chip vendors sell to many buyers.</p>
+  <p class="lead" style="margin-top:14px">One quarter of the money chain, Q3 2026, on a common scale. Each column lists the largest flows at that stage. The stages overlap and are not additive, because capex also buys buildings, power and networking, and chip vendors sell to many buyers.</p>
   <div class="flow" id="flow" data-lk></div>
-  <p class="src" style="margin-top:12px">Quarterly figures, Q3 2026 or the nearest fiscal quarter. Hyperscaler capex: Microsoft, Alphabet, Amazon and Meta combined ($208.7B). Company figures from earnings releases; ASML converted at EUR ≈ $1.15.</p>
+  <p class="src" style="margin-top:12px">Quarterly figures, Q3 2026 or the nearest fiscal quarter. Hyperscaler capex: Microsoft, Alphabet, Amazon and Meta combined ($208.7B). Company figures from earnings releases. ASML converted at EUR ≈ $1.15.</p>
 
   <div class="cap2">
    <div class="panel" style="display:grid;gap:12px">
     <h3>2026 investment commitments</h3>
     <div class="tw" data-lk><table class="stack dl"><thead><tr><th>Who</th><th>What</th><th class="n" style="text-align:right">2026</th></tr></thead><tbody>
      <tr><td>Microsoft, Alphabet, Amazon, Meta</td><td>Combined capital spending, up 77% on 2025's $410B</td><td class="v">~$725B</td></tr>
-     <tr><td>TSMC</td><td>Capex raised from $52–56B; 70–80% for advanced nodes</td><td class="v">$60–64B</td></tr>
-     <tr><td>Leading Asian chipmakers</td><td>Foundry and memory capex across Korea, Taiwan, Japan, China, +25%</td><td class="v">&gt;$136B</td></tr>
-     <tr><td>SK hynix</td><td>Capex up ~60% year on year; added capacity mainly for HBM</td><td class="v">~$35B</td></tr>
+     <tr><td>TSMC</td><td>Raised from $52–56B, with 70–80% for advanced nodes</td><td class="v">$60–64B</td></tr>
+     <tr><td>Leading Asian chipmakers</td><td>Nikkei and TrendForce estimate from March, up 25% on 2025, before later increases</td><td class="v">&gt;$136B</td></tr>
+     <tr><td>SK hynix</td><td>Capex in the high-₩40 trillion range, mainly for HBM</td><td class="v">~$35B</td></tr>
      <tr><td>Intel</td><td>Capex raised above the initial plan on customer demand</td><td class="v">&gt;$20B</td></tr>
      <tr><td>Wafer fab equipment (industry)</td><td>Lam Research's estimate of 2026 tool spending</td><td class="v">~mid-$150B</td></tr>
     </tbody></table></div>
@@ -480,7 +597,7 @@ td.nm a.co::after{content:" ↗";font-size:.8em;color:var(--mu)}
 
   <h3 style="margin-top:30px">Largest deals and listings, December 2025 to December 2026</h3>
   <div class="tw" style="margin-top:12px"><table class="stack dl"><thead><tr><th>Date</th><th>Deal</th><th>Type</th><th style="text-align:right">Value</th></tr></thead><tbody id="dealRows" data-lk></tbody></table></div>
-  <p class="src" style="margin-top:10px">Values as reported at announcement. OpenAI's supply agreements with NVIDIA, Broadcom and AMD were signed in September–October 2025 and begin delivering in the second half of 2026; they are listed for context.</p>
+  <p class="src" style="margin-top:10px">Values as reported at announcement. OpenAI's supply agreements with NVIDIA, Broadcom and AMD were signed in September–October 2025 and begin delivering in the second half of 2026. They are listed for context.</p>
  </div>
 </section>
 
@@ -504,17 +621,17 @@ td.nm a.co::after{content:" ↗";font-size:.8em;color:var(--mu)}
     <h3 style="margin-bottom:10px">Policy milestones</h3>
     <ol class="tl" data-lk>
      <li><div class="d">Aug 2022</div><div><b>US CHIPS and Science Act</b><span>About $52.7B for US chip manufacturing, research and workforce, including $39B in manufacturing incentives.</span></div></li>
-     <li><div class="d">Oct 2022</div><div><b>US export controls on advanced computing</b><span>Limits on shipping leading AI chips and chipmaking tools to China; tightened again in October 2023.</span></div></li>
+     <li><div class="d">Oct 2022</div><div><b>US export controls on advanced computing</b><span>Limits on shipping leading AI chips and chipmaking tools to China. Tightened again in October 2023.</span></div></li>
      <li><div class="d">Sep 2023</div><div><b>EU Chips Act in force</b><span>Framework to raise Europe's share of global production and fund pilot lines.</span></div></li>
-     <li><div class="d">Dec 2024</div><div><b>HBM added to US controls</b><span>High-bandwidth memory and more fab equipment brought under export rules; 140 entities added.</span></div></li>
-     <li><div class="d">Aug 2025</div><div><b>US government takes ~10% of Intel</b><span>$8.9B for 433.3 million shares at $20.47; NVIDIA followed with a $5B stake in September.</span></div></li>
+     <li><div class="d">Dec 2024</div><div><b>HBM added to US controls</b><span>High-bandwidth memory and more fab equipment brought under export rules. 140 entities added.</span></div></li>
+     <li><div class="d">Aug 2025</div><div><b>US government takes ~10% of Intel</b><span>$8.9B for 433.3 million shares at $20.47. NVIDIA followed with a $5B stake in September.</span></div></li>
      <li><div class="d">Sep 2026</div><div><b>US government takes GlobalFoundries shares</b><span>GF issued 9.9 million ordinary shares to the US government during the quarter.</span></div></li>
     </ol>
    </div>
    <div class="next" data-lk>
     <h3>What to watch in 2027</h3>
     <ul>
-     <li>TSMC's A16 node, with backside power delivery for AI processors, ramps in 2027; its 2 nm capacity is reported booked into 2028.</li>
+     <li>TSMC's A16 node, with backside power delivery for AI processors, ramps in 2027. Its 2 nm capacity is reported booked into 2028.</li>
      <li>Memory stays tight: SK hynix says capacity is booked into 2029 and the shortage could last to 2030.</li>
      <li>ASML expects its planned 2027–28 tool supply to fall short of customer demand.</li>
      <li>Google's TPU 8t and 8i arrive on TSMC 2 nm in late 2027.</li>
@@ -585,6 +702,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
  </div>
 </section>
 </main>
+<div class="lm" id="lm" hidden><div class="lmB" id="lmB" role="dialog" aria-modal="true" aria-labelledby="lmT"></div></div>
 <div class="tip" id="tip" role="tooltip"></div>
 <footer><div class="wrap"><span>Silicon Atlas · part of <a href="https://jiaqian-janelle.github.io/">jiaqian-janelle.github.io</a> · companion to the US Physical AI Atlas and <a href="economics/">Chip Economics</a></span><span>Data as of 7 December 2026</span></div></footer>
 
@@ -605,7 +723,7 @@ window.CO_URL={
 "Meta MTIA":"https://ai.meta.com/","Microsoft Maia":"https://www.microsoft.com/","Cambricon":"https://www.cambricon.com/","Kokusai Electric":"https://www.kokusai-electric.com/en/","Screen Holdings":"https://www.screen.co.jp/en/","ASM International":"https://www.asm.com/","Lasertec":"https://www.lasertec.co.jp/en/","SUMCO":"https://www.sumcosi.com/english/","Entegris":"https://www.entegris.com/","JSR":"https://www.jsr.co.jp/jsr/en/","Naura":"https://www.naura.com/","AMEC":"https://www.amec-inc.com/","Zeiss SMT":"https://www.zeiss.com/semiconductor-manufacturing-technology/","Disco":"https://www.disco.co.jp/eg/","BE Semiconductor (Besi)":"https://www.besi.com/","Onto Innovation":"https://ontoinnovation.com/",
 "Tower Semiconductor":"https://towersemi.com/","PSMC":"https://www.powerchip.com/en-global","Vanguard (VIS)":"https://www.vis.com.tw/en/","JCET":"https://www.jcetglobal.com/en/","Powertech (PTI)":"https://www.pti.com.tw/en/","Ibiden":"https://www.ibiden.com/","Unimicron":"https://www.unimicron.com/","Ampere":"https://amperecomputing.com/",
 "Novatek":"https://www.novatek.com.tw/en-global","UNISOC":"https://www.unisoc.com/en/","Ambarella":"https://www.ambarella.com/","Mobileye":"https://www.mobileye.com/","Skyworks":"https://www.skyworksinc.com/","Qorvo":"https://www.qorvo.com/","Wolfspeed":"https://www.wolfspeed.com/","Rambus":"https://www.rambus.com/","Andes Technology":"https://www.andestech.com/en/","Empyrean":"https://www.empyrean.com.cn/en/","Lightmatter":"https://lightmatter.co/",
-"SambaNova":"https://sambanova.ai/","d-Matrix":"https://www.d-matrix.ai/","Axelera AI":"https://axelera.ai/","Hailo":"https://hailo.ai/","EnCharge AI":"https://www.enchargeai.com/","Positron":"https://www.positron.ai/","Xsight Labs":"https://xsightlabs.com/","Eliyan":"https://eliyan.com/","Cornelis Networks":"https://www.cornelisnetworks.com/"};
+"SambaNova":"https://sambanova.ai/","d-Matrix":"https://www.d-matrix.ai/","Axelera AI":"https://axelera.ai/","Hailo":"https://hailo.ai/","EnCharge AI":"https://www.enchargeai.com/","Positron":"https://www.positron.ai/","Xsight Labs":"https://xsightlabs.com/","Eliyan":"https://eliyan.com/","Cornelis Networks":"https://www.cornelisnetworks.com/","Nittobo":"https://www.nittobo.co.jp/eng/","Zeiss SMT":"https://www.zeiss.com/semiconductor-manufacturing-technology/","Ansys":"https://www.ansys.com/","Anthropic":"https://www.anthropic.com/","HiSilicon":"https://www.hisilicon.com/en/","UNISOC":"https://www.unisoc.com/en/","Intel Foundry":"https://www.intel.com/content/www/us/en/foundry/overview.html"};
 /* names that are also ordinary words or too generic to link inside running text */
 window.CO_NOAUTO=new Set([]);
 (function(){
@@ -907,15 +1025,15 @@ const STAGES=[
  {act:0,n:"Specification & architecture",s:"Spec",d:sSpec,what:"Decide what the chip must do, then split it into blocks. Architects model target workloads and trade off performance, power, area and cost before a line of hardware is written.",core:["PPA + cost targets","Performance modelling","Memory hierarchy","Chiplet partitioning"],nums:[["Max single-die field (0.33 NA)","26 × 33 mm"],["Blackwell transistors (2 dies)","208 billion"]],fr:"<b>Design starts at the rack.</b> Compute, memory and network are now planned together, and chiplets let one product exceed a single reticle."},
  {act:0,n:"RTL design",s:"RTL",d:sRTL,what:"Engineers describe the hardware's behaviour cycle by cycle in a hardware description language such as SystemVerilog, reusing licensed IP blocks for CPUs, memory controllers and SerDes.",core:["SystemVerilog / VHDL","IP reuse (Arm, RISC-V)","Clock & power domains","High-level synthesis"],nums:[["Design cost, large 2 nm chip","~$725M"],["of which software","~$314M"]],fr:"<b>AI assistants</b> now draft and check RTL inside commercial EDA flows, and open RISC-V cores lower the cost of custom silicon."},
  {act:0,n:"Verification",s:"Verify",d:sVer,what:"Prove the design does what the specification says before committing millions to masks. Software and verification are the two largest items in a leading-edge chip's design budget.",core:["UVM constrained-random tests","Formal property checking","Hardware emulation","Coverage closure"],nums:[["Verification cost, large 2 nm chip","~$154M"],["Design cost at 28 nm, for scale","~$48M"]],fr:"<b>AI-assisted test generation and debug</b> target the long tail of coverage closure, the slowest part of verification."},
- {act:0,n:"Synthesis, place & route",s:"Place & route",d:sPnR,what:"Logic synthesis turns RTL into a netlist of standard cells; physical design places those cells in rows, builds a balanced clock tree and routes wires across many metal layers.",core:["Logic synthesis","Floorplanning & placement","Clock-tree synthesis","Detailed routing"],nums:[["Metal layers at leading nodes","15+"],["Transistors in a Rubin GPU","336 billion"]],fr:"<b>Reinforcement-learning optimisers</b> (Synopsys DSO.ai, Cadence Cerebrus) search floorplan and flow settings that used to be tuned by hand."},
+ {act:0,n:"Synthesis, place & route",s:"Place & route",d:sPnR,what:"Logic synthesis turns RTL into a netlist of standard cells. Physical design places those cells in rows, builds a balanced clock tree and routes wires across many metal layers.",core:["Logic synthesis","Floorplanning & placement","Clock-tree synthesis","Detailed routing"],nums:[["Metal layers at leading nodes","15+"],["Transistors in a Rubin GPU","336 billion"]],fr:"<b>Reinforcement-learning optimisers</b> (Synopsys DSO.ai, Cadence Cerebrus) search floorplan and flow settings that used to be tuned by hand."},
  {act:0,n:"Signoff & tape-out",s:"Signoff",d:sSign,what:"The final layout must meet timing at every voltage and temperature corner, survive IR drop and electromigration, and pass the foundry's design rules. The result is sent to the mask shop.",core:["Static timing analysis","IR drop / EM","DRC & LVS","Mask data prep"],nums:[["Output format","GDSII / OASIS"],["Mask set at 3 nm","$10–20M+"]],fr:"<b>Curvilinear masks</b> written by multi-beam tools improve printability of the smallest features."},
  {act:1,n:"Silicon wafer",s:"Wafer",d:sWafer,what:"Polysilicon is melted and a single crystal is pulled from the melt (Czochralski method). The ingot is sliced, lapped and polished into mirror-flat wafers.",core:["Czochralski crystal growth","11N-purity silicon","Slicing & CMP polishing","Epitaxial wafers"],nums:[["Wafer diameter","300 mm"],["Thickness","775 µm"],["Silicon melting point","1414 °C"]],fr:"<b>Five suppliers</b> (Shin-Etsu, SUMCO, GlobalWafers, Siltronic, SK Siltron) make most of the world's 300 mm wafers."},
  {act:1,n:"Lithography",s:"Litho",d:sEUV,what:"Patterns from the mask are projected onto light-sensitive resist. EUV light at 13.5 nm comes from tin droplets hit by a laser, bounced off ultra-smooth Mo/Si mirrors because no lens transmits it.",core:["EUV (0.33 NA)","High-NA EUV (0.55 NA)","Multi-patterning","Computational lithography"],nums:[["EUV wavelength","13.5 nm"],["High-NA systems in use","10 at 4 customers"],["EXE:5200B throughput","135 wafers/h"]],fr:"<b>High-NA EUV</b> has been used in high-volume logic for the first time (ASML, Sep 2026). TSMC is staying on 0.33 NA for A16 and A14."},
  {act:1,n:"Transistor: etch & deposition",s:"Transistor",d:sGAA,what:"Hundreds of deposition, etch and implant steps build the transistors. At 2 nm the channel is a stack of thin silicon sheets that the gate surrounds on all four sides.",core:["Si/SiGe epitaxy","Selective etch","Atomic layer deposition","High-k metal gate"],nums:[["N2 vs N3E speed (same power)","+10–15%"],["N2 vs N3E power (same speed)","−25–30%"]],fr:"<b>GAA nanosheets</b> are in volume at TSMC N2 since Q4 2025. CFET, stacking n- and p-type transistors, is the next research step."},
- {act:1,n:"Interconnect & backside power",s:"Wiring",d:sBEOL,what:"Copper wiring is built layer by layer above the transistors (back-end-of-line). New nodes move power delivery to the back of the wafer, freeing the front for signals.",core:["Cu dual damascene","Low-k dielectrics","Backside power delivery","Ru / Mo for tight pitches"],nums:[["A16 vs N2P speed","+8–10%"],["A16 vs N2P power","−15–20%"],["A16 volume","2027"]],fr:"<b>Backside power</b>: Intel 18A PowerVia is in production; TSMC A16 Super Power Rail slipped to 2027 and targets AI processors."},
+ {act:1,n:"Interconnect & backside power",s:"Wiring",d:sBEOL,what:"Copper wiring is built layer by layer above the transistors (back-end-of-line). New nodes move power delivery to the back of the wafer, freeing the front for signals.",core:["Cu dual damascene","Low-k dielectrics","Backside power delivery","Ru / Mo for tight pitches"],nums:[["A16 vs N2P speed","+8–10%"],["A16 vs N2P power","−15–20%"],["A16 volume","2027"]],fr:"<b>Backside power</b>: Intel 18A PowerVia is in production. TSMC A16 Super Power Rail slipped to 2027 and targets AI processors."},
  {act:1,n:"Wafer test",s:"Wafer test",d:sProbe,what:"Probe cards touch every die on the finished wafer to test function, leakage and speed. Failing dies are binned and mapped before the wafer is cut.",core:["Probe cards","Parametric & functional test","Binning","Yield learning"],nums:[["Fab cycle time at 5 nm","~3 months"],["Lithography layers, leading edge","60+"]],fr:"<b>Known-good-die</b> testing matters more than ever: one bad chiplet or HBM layer can scrap a whole multi-die package."},
  {act:2,n:"Advanced packaging",s:"Packaging",d:sPkg,what:"Wafers are diced. Compute dies and HBM stacks are mounted side by side on a silicon interposer (or bridges), then on an organic substrate, so they behave like one very large chip.",core:["CoWoS-S / -L","Hybrid bonding (SoIC)","HBM4 TSV stacks","UCIe chiplet links"],nums:[["HBM4 interface width","2048 bits"],["DRAM dies per stack","12–16"]],fr:"<b>Packaging capacity gates AI supply.</b> Next: sub-10 µm hybrid bonding, logic-on-logic 3D stacks and glass or panel-size substrates."},
- {act:2,n:"System & rack",s:"System",d:sSys,what:"Packages go onto boards, boards into trays, trays into racks wired as one scale-up domain. Liquid cooling and high-voltage power are part of the design, not afterthoughts.",core:["Scale-up fabric (NVLink)","Liquid cooling","800 V DC power","Co-packaged optics"],nums:[["GPUs per NVLink rack (GB200 NVL72)","72"],["Rack power","100+ kW"]],fr:"<b>The rack is the product.</b> Vendors now design and sell whole racks; optics move into switches to connect racks at lower power."}
+ {act:2,n:"System & rack",s:"System",d:sSys,what:"Packages go onto boards, boards into trays, trays into racks wired as one scale-up domain. Liquid cooling and high-voltage power are part of the design, not afterthoughts.",core:["Scale-up fabric (NVLink)","Liquid cooling","800 V DC power","Co-packaged optics"],nums:[["GPUs per NVLink rack (GB200 NVL72)","72"],["Rack power","100+ kW"]],fr:"<b>The rack is the product.</b> Vendors now design and sell whole racks. Optics move into switches to connect racks at lower power."}
 ];
 const ACTS=["Design","Fabrication","Packaging & system"];
 
@@ -1099,23 +1217,23 @@ $("#tdpBars").innerHTML=T.map(([n,a,b])=>`<div class="br"><span class="l">${n}</
 
 /* ---------------- Architecture & price table ---------------- */
 {const G=[["Data-centre AI accelerators",[
- ["NVIDIA Rubin","2 reticle-size compute dies, 336B transistors; NVLink 6","TSMC 3 nm","288 GB HBM4 · 22 TB/s","~1.8–2.3 kW (reported)","~$55,000","est., Morgan Stanley, in VR200 racks"],
+ ["NVIDIA Rubin","2 reticle-size compute dies, 336B transistors · NVLink 6","TSMC 3 nm","288 GB HBM4 · 22 TB/s","~1.8–2.3 kW (reported)","~$55,000","est., Morgan Stanley, in VR200 racks"],
  ["NVIDIA B200 (Blackwell)","2 dies, 208B transistors, one GPU to software","TSMC 4NP","192 GB HBM3E","1.0 kW","$30,000–40,000","CEO guidance at launch"],
- ["AMD Instinct MI355X","8 XCD compute dies 3D-bonded on 2 I/O dies, 185B transistors","N3P + N6","288 GB HBM3E · 8 TB/s","1.4 kW","~$25,000–30,000","analyst est.; AMD lists no price"],
- ["AMD Instinct MI455X","CDNA 5, 320B transistors; 72 per Helios rack","2 nm + 3 nm","432 GB HBM4 · 23.3 TB/s","not disclosed","not disclosed",""],
- ["Google TPU Ironwood (v7)","Systolic-array ASIC; 9,216-chip pods","not disclosed","192 GB HBM","not disclosed","cloud only","4.6 PFLOPS per chip"],
+ ["AMD Instinct MI355X","8 XCD compute dies 3D-bonded on 2 I/O dies, 185B transistors","N3P + N6","288 GB HBM3E · 8 TB/s","1.4 kW","~$25,000–30,000","analyst est., AMD lists no price"],
+ ["AMD Instinct MI455X","CDNA 5, 320B transistors · 72 per Helios rack","2 nm + 3 nm","432 GB HBM4 · 23.3 TB/s","not disclosed","not disclosed",""],
+ ["Google TPU Ironwood (v7)","Systolic-array ASIC · 9,216-chip pods","not disclosed","192 GB HBM","not disclosed","cloud only","4.6 PFLOPS per chip"],
  ["Google TPU 8t / 8i","Split training / inference designs (Broadcom / MediaTek)","TSMC 2 nm","—","—","cloud only","late 2027"],
- ["AWS Trainium3","NeuronCore-v4 chiplets; 144 chips per Trn3 UltraServer; 2.52 PFLOPS FP8","TSMC 3 nm","144 GB HBM3E · 4.9 TB/s","not disclosed","cloud only",""],
- ["Huawei Ascend 950PR","Two compute dies plus I/O chiplets; Huawei's own HBM; 1 PFLOPS FP8","SMIC N+3 (reported)","128 GB in-house HBM · ~1.6 TB/s","not disclosed","not disclosed","Atlas 350 card"],
+ ["AWS Trainium3","NeuronCore-v4 chiplets · 144 chips per Trn3 UltraServer · 2.52 PFLOPS FP8","TSMC 3 nm","144 GB HBM3E · 4.9 TB/s","not disclosed","cloud only",""],
+ ["Huawei Ascend 950PR","Two compute dies plus I/O chiplets · Huawei's own HBM · 1 PFLOPS FP8","SMIC N+3 (reported)","128 GB in-house HBM · ~1.6 TB/s","not disclosed","not disclosed","Atlas 350 card"],
  ["Cerebras WSE-3","Wafer-scale processor, 4 trillion transistors, 900,000 cores","TSMC 5 nm","44 GB on-chip SRAM","not disclosed","systems and cloud",""]]],
  ["Memory",[
  ["HBM4 stack (SK hynix, Samsung, Micron)","12-high DRAM stack on a logic base die, 2048-bit interface","1b/1c DRAM + logic base die","36 GB per stack","—","~$31–32 per GB","est., Fubon Research"]]],
  ["Server CPUs",[
  ["AMD EPYC 9996 (Venice)","256 Zen 6 cores, chiplets, 1 GB cache","2 nm-class","DDR5 / MRDIMM","600 W","$14,904","list, 1,000 units"],
- ["NVIDIA Vera CPU","88 custom Arm cores; pairs with 2 Rubin GPUs","—","1.5 TB LPDDR5X","—","~$5,000","est., Morgan Stanley"]]],
+ ["NVIDIA Vera CPU","88 custom Arm cores · pairs with 2 Rubin GPUs","—","1.5 TB LPDDR5X","—","~$5,000","est., Morgan Stanley"]]],
  ["Edge AI and robotics",[
- ["NVIDIA Jetson T5000 (Thor)","14 Neoverse-V3AE cores + Blackwell GPU; 2,070 FP4 TFLOPS","not disclosed","128 GB LPDDR5X","up to 130 W","$2,999","list, 1,000 units"],
- ["NVIDIA Jetson T4000","12 cores; 1,200 FP4 TFLOPS","not disclosed","64 GB LPDDR5X","up to 70 W","$1,999","list"]]]];
+ ["NVIDIA Jetson T5000 (Thor)","14 Neoverse-V3AE cores + Blackwell GPU · 2,070 FP4 TFLOPS","not disclosed","128 GB LPDDR5X","up to 130 W","$2,999","list, 1,000 units"],
+ ["NVIDIA Jetson T4000","12 cores · 1,200 FP4 TFLOPS","not disclosed","64 GB LPDDR5X","up to 70 W","$1,999","list"]]]];
 $("#archRows").innerHTML=G.map(([g,rows])=>`<tr class="g"><td colspan="6">${g}</td></tr>`+rows.map(r=>`<tr><td class="nm">${r[0]}</td><td class="a">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td class="p">${r[5]}${r[6]?`<span class="k">${r[6]}</span>`:""}</td></tr>`).join("")).join("")}
 
 
@@ -1153,8 +1271,8 @@ const CO=[
  {k:"Memory",items:[["Samsung (chips)",110.2,null],["SK hynix",78.4,328],["Micron",54.2,379],["Kioxia",15.8,453],["Sandisk",11.0,378],["Nanya",4.19,612]]},
  {k:"Foundry & IDM",items:[["TSMC",46.7,41],["Intel",16.5,21],["SMIC",3.19,34],["UMC",2.32,26],["GlobalFoundries",1.90,13],["Hua Hong",0.987,20]]},
  {k:"Equipment",items:[["ASML",13.4,55],["Applied Materials",10.4,53],["Lam Research",8.22,54],["Tokyo Electron",5.92,48],["KLA",4.14,29]]},
- {k:"Analog, MCU & power",items:[["Texas Instruments",6.06,28],["Infineon",4.80,13],["Analog Devices",4.02,40],["NXP",3.79,19],["STMicroelectronics",3.76,18],["Renesas",2.75,30],["onsemi",1.72,11],["Microchip",1.62,42],["Monolithic Power",1.20,63]]},
- {k:"Packaging & test",items:[["ASE",7.63,36],["Advantest",3.02,82],["Amkor",1.99,0],["Teradyne",1.31,70]]},
+ {k:"Analog, MCU & power",items:[["Texas Instruments",6.06,28],["Infineon",5.41,19],["Analog Devices",4.37,42],["NXP",3.79,19],["STMicroelectronics",3.76,18],["Renesas",2.75,30],["onsemi",1.72,11],["Microchip",1.62,42],["Monolithic Power",1.20,63]]},
+ {k:"Packaging & test",items:[["ASE",7.64,35],["Advantest",3.02,82],["Amkor",1.99,0],["Teradyne",1.31,70]]},
  {k:"EDA & IP",items:[["Synopsys",2.48,42],["Cadence",1.63,22],["Arm",1.44,27]]}
 ].map(g=>({k:g.k,items:g.items.map(([n,v,gr])=>({n,v,g:gr}))}));
 window.HEAT={};CO.forEach(g=>g.items.forEach(t=>HEAT[t.n]=t));
@@ -1180,13 +1298,139 @@ const DEALS=[
  ["Jan 2026","IonQ to acquire SkyWater Technology (US foundry)","Acquisition","~$1.8B"],
  ["Feb 2026","Texas Instruments to acquire Silicon Labs","Acquisition","$7.5B"],
  ["Feb 2026","Cerebras Series H at a $23B valuation","Venture","$1.0B"],
- ["Q1 2026","Rapidus strategic investment for its 2 nm fab, plus ¥150B government subsidy in Q2","Strategic / state","~$1.7B + ~$0.9B"],
- ["Q1–Q2 2026","Etched, Ayar Labs and MatX each raise mega-rounds","Venture","$500M each"],
+ ["Feb–Jun 2026","Rapidus raises ¥267.6B from the Japanese government and 32 companies, then a further ¥150B state investment","Strategic / state","~$1.7B + ~$0.95B"],
+ ["Q1 2026","Etched, MatX and Ayar Labs each raise about $500M","Venture","~$500M each"],
  ["May 2026","Cerebras Nasdaq IPO, largest US tech IPO since 2019","IPO","$5.55B raised"],
- ["Jun 2026","onsemi to acquire Synaptics, all stock","Acquisition","~$7B"],
+ ["Jun 2026","onsemi agrees to buy Synaptics, restructured as an all-cash deal in October","Acquisition","~$5.7B"],
  ["Sep 2026","GlobalFoundries issues shares to the US government","State equity","9.9M shares"],
  ["Sep–Oct 2025","OpenAI supply agreements: NVIDIA 10 GW (up to $100B investment), Broadcom 10 GW, AMD 6 GW (warrant for up to 10% of AMD)","Supply + equity","26+ GW"]];
 document.getElementById("dealRows").innerHTML=DEALS.map(d=>`<tr><td class="d">${d[0]}</td><td>${d[1]}</td><td><span class="ty">${d[2]}</span></td><td class="v">${d[3]}</td></tr>`).join("");
+}
+
+/* ---------------- BOTTLENECKS ---------------- */
+{
+const BN=[
+ {k:"mem",n:"HBM and DRAM",sub:"Memory supply",sev:3,end:2030.0,open:false,big:"Booked through 2029",bigS:"SK hynix: DRAM and HBM volumes effectively sold out, shortage could run to 2030",pts:["TrendForce expects blended HBM prices to rise 121% in 2027","HBM4 costs NVIDIA about $31–32 per GB, roughly double HBM3E (Fubon Research)","GPU and ASIC makers are weighing less HBM per device because supply is short"],who:"Controlled by SK hynix, Samsung and Micron",layer:"mem"},
+ {k:"pwr",n:"Power and grid",sub:"Data-centre electricity",sev:3,end:2031,open:true,big:"+19% vs +2%",bigS:"Annual growth of US data-centre power demand against grid capacity",pts:["Close to half of planned US data-centre builds in 2026 were projected to be delayed or cancelled (Bloomberg)","Transformers, switchgear and gas turbines are booked years ahead. GE Vernova's turbine backlog reached 100 GW","Chips that are built cannot earn revenue until a powered hall is ready"],who:"Utilities, grid operators and turbine makers",layer:null},
+ {k:"euv",n:"EUV lithography",sub:"Scanner supply",sev:2,end:2029.0,open:false,big:"Short in 2027 and 2028",bigS:"ASML: planned 30% capacity increases in both years will not meet orders",pts:["Customers are already discussing deliveries in 2029 and 2030","About 65 low-NA EUV systems planned for 2026, at roughly $200M each","The first phase of ASML's Eindhoven expansion is not due until 2029"],who:"Sole supplier: ASML, with optics from Zeiss",layer:"eq"},
+ {k:"wfr",n:"Leading-edge wafers",sub:"TSMC N3 and N2",sev:2,end:2028.5,open:false,big:"Booked into 2028",bigS:"TSMC's advanced capacity is reported fully booked, with Apple holding over half of early 2 nm",pts:["2 nm capacity to rise from about 90,000 to 110,000 wafers a month by mid-2027","3 nm from over 180,000 to 210,000 wafers a month over the same period","TSMC plans wafer price rises of 3–6% from January 2027"],who:"TSMC holds 72.5% of foundry revenue (TrendForce, Q2 2026)",layer:"fab"},
+ {k:"cow",n:"Advanced packaging",sub:"CoWoS and 2.5D",sev:2,end:2028.0,open:false,big:"Gap ~20% → ~10%",bigS:"Supply shortfall expected to halve by end-2026 as capacity is added",pts:["TSMC CoWoS capacity about 130,000 wafers a month at end-2026, targeted at 260,000 by end-2028","Price increases of 10–20% under discussion. Equipment lead times stretched to 6–8 months","GlobalFoundries signed a $2B deal to supply silicon interposers for CoWoS from the US"],who:"TSMC, with ASE/SPIL and Amkor as second sources",layer:"pkg"},
+ {k:"tst",n:"Final test",sub:"Tester capacity",sev:1,end:2027.9,open:false,big:"Rubin test time 7× Hopper",bigS:"Nomura estimate. Blackwell already takes 4× as long as Hopper",pts:["Advantest expects end-customer demand to exceed supply through 2027","Advantest is raising annual SoC tester capacity from 3,000 to at least 5,000 units by March 2027","Advantest and Teradyne together hold roughly 90% of the tester market"],who:"Advantest (66% of SoC testers) and Teradyne",layer:"pkg"},
+ {k:"tgl",n:"Substrate glass cloth",sub:"T-glass in IC substrates",sev:1,end:2027.75,open:false,big:"~90% from one supplier",bigS:"Nittobo makes almost all low-expansion glass cloth used in AI chip substrates",pts:["Nittobo triples T-glass capacity, with output starting in early 2027","Apple and other device makers expect the shortage to last into the second half of 2027","Nan Ya Plastics aims to reach about 20% of Nittobo's output by 2027"],who:"Nittobo, with Asahi Kasei and Nan Ya as smaller sources",layer:"pkg"}];
+const X0=2026,X1=2031,xp=y=>(Math.min(y,X1)-X0)/(X1-X0)*100,NOW=2026.93;
+const SEVN=["","Tight","Severe","Critical"],SEVC=["","#D8A43A","#E8915A","#FF7A6E"];
+const T=document.getElementById("bnT"),C=document.getElementById("bnC");
+T.innerHTML=`<div class="ax"><span></span><div class="t">${[2026,2027,2028,2029,2030,2031].map(y=>`<span style="left:${xp(y)}%">${y==2031?"2031+":y}</span>`).join("")}</div></div>`+
+ BN.map(b=>`<div class="r" tabindex="0" role="button" data-k="${b.k}" aria-label="${b.n}, ${SEVN[b.sev]}, relief expected ${b.open?"after 2030":Math.floor(b.end)}"><div class="n">${b.n}<small>${b.sub}</small></div><div class="tr"><span class="now" style="left:${xp(NOW)}%"></span><span class="bar${b.open?" open":""}" style="left:${xp(NOW)}%;width:${xp(b.end)-xp(NOW)}%;background:${SEVC[b.sev]};color:${SEVC[b.sev]}"></span></div></div>`).join("");
+C.innerHTML=BN.map(b=>`<div class="panel" id="bn-${b.k}"><div class="hd"><h3>${b.n}</h3><span class="sev s${b.sev}">${SEVN[b.sev]}</span></div><div class="big">${b.big}<small>${b.bigS}</small></div><ul>${b.pts.map(p=>`<li>${p}</li>`).join("")}</ul><div class="who">${b.who}${b.layer?` · <button class="lmb" data-layer="${b.layer}">Open layer map</button>`:""}</div></div>`).join("");
+const go=k=>{const el=document.getElementById("bn-"+k);C.querySelectorAll(".panel").forEach(p=>p.classList.toggle("hl",p==el));el.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth",block:"nearest"})};
+T.addEventListener("click",e=>{const r=e.target.closest(".r");if(r)go(r.dataset.k)});
+T.addEventListener("keydown",e=>{if((e.key=="Enter"||e.key==" ")&&e.target.closest(".r")){e.preventDefault();go(e.target.closest(".r").dataset.k)}});
+}
+
+/* ---------------- LAYER MAPS ---------------- */
+{
+const D={
+eq:{n:"Equipment & lithography",lead:"Five toolmakers supply most of the wafer-fab equipment market, which Lam Research puts at the mid-$150B range in 2026 and over $200B in 2027. ASML is the only source of EUV scanners.",
+ share:[{t:"Latest-quarter revenue of the largest toolmakers",u:"$B",rows:[["ASML",13.4],["Applied Materials",10.4],["Lam Research",8.22],["Tokyo Electron",5.92],["KLA",4.14],["Advantest",3.02],["Teradyne",1.31]],src:"Company results for the quarter ended September or October 2026. ASML at EUR ≈ $1.15, Tokyo Electron and Advantest at JPY ≈ 158/$."}],
+ biz:[["ASML","EUV and DUV lithography. Sold 113 new systems in Q3 2026 and plans about 65 low-NA EUV units for the year."],["Applied Materials","Deposition, etch, implant and inspection. Expects advanced-packaging revenue to grow about 90% in 2026."],["Lam Research","Etch and deposition for 3D NAND, DRAM and gate-all-around logic. China was 35% of its September-quarter revenue."],["Tokyo Electron","Coater/developers used alongside EUV scanners, plus etch and deposition. Forecasts ¥3.7T of sales in the year to March 2027."],["KLA","Inspection and metrology. Process control grows with every new node, HBM generation and packaging step."]],
+ focus:["ASML","Applied Materials","Lam Research","Tokyo Electron","KLA"],
+ E:[["Zeiss SMT","ASML","s",3,"Sole supplier of EUV optics"],["ASML","TSMC","s",3,"EUV and High-NA EUV scanners"],["ASML","Samsung","s",3,"EUV for logic and DRAM"],["ASML","Intel","s",3,"High-NA EUV, joint readiness work announced Q3 2026"],["ASML","SK hynix","s",2,"EUV for DRAM"],["ASML","Micron","s",2,"EUV for DRAM"],["Tokyo Electron","TSMC","s",2,"EUV coater/developers"],["Applied Materials","TSMC","s",2,"Deposition and etch"],["Applied Materials","Intel","p",2,"New facilities and joint process R&D, Q3 2026"],["Lam Research","Intel","p",2,"New facilities and joint process R&D, Q3 2026"],["Lam Research","Samsung","s",2,"Etch and deposition for NAND and DRAM"],["Lam Research","SK hynix","s",2,"Etch and deposition for NAND and DRAM"],["KLA","TSMC","s",2,"Inspection and metrology"]],
+ P:[["Low-NA EUV scanner","~$200M each","Reuters"],["ASML low-NA EUV output, 2026","~65 systems","ASML via The Next Web"],["Wafer-fab equipment market","Mid-$150B in 2026, over $200B in 2027","Lam Research"],["Packaging-tool lead times","6–8 months, up from 3–6","Commercial Times"]]},
+fab:{n:"Foundry",lead:"TSMC took a record 72.5% of foundry revenue in Q2 2026. Its 3 nm and 2 nm lines are booked into 2028, which is pushing some advanced orders toward Samsung and mature-node work toward SMIC and UMC.",
+ share:[{t:"Foundry revenue share, Q2 2026",u:"%",rows:[["TSMC",72.5],["Samsung Foundry",5.9],["SMIC",5.4],["UMC",3.9],["Others",12.3]],src:"TrendForce, top-10 foundries, $53.49B combined revenue."}],
+ biz:[["TSMC","Q3 2026 revenue $46.7B, with 3 nm at 33% and 2 nm at 8% of wafer revenue. Fabs in Taiwan, Arizona, Japan and Germany. Arizona commitment raised to $265B."],["Samsung Foundry","SF2 gate-all-around. 2 nm yield reported around 60%. Won new 2 nm orders from HPC customers in Q3 2026."],["SMIC","Q3 revenue $3.19B at 97.3% utilisation, about 1.1M 8-inch-equivalent wafers a month. 90.8% of revenue from China."],["UMC","22/28 nm specialty processes. 92% utilisation and record wafer shipments in Q3 2026."],["Intel Foundry","18A in production and 14A design kit released in October 2026. Q3 revenue $6.7B including internal sales, operating loss $1.85B."],["GlobalFoundries","Specialty nodes and silicon photonics. Selected to run two new Malta fabs under a US–Japan programme of up to $21B."]],
+ focus:["TSMC","Samsung Foundry","SMIC","UMC","Intel Foundry","GlobalFoundries"],
+ E:[["TSMC","NVIDIA","s",3,"Blackwell and Rubin wafers and CoWoS"],["TSMC","Apple","s",3,"Reported to hold over half of early 2 nm capacity"],["TSMC","AMD","s",3,"Instinct and EPYC on 2 nm and 3 nm"],["TSMC","Broadcom","s",3,"Custom accelerators for hyperscalers"],["TSMC","Qualcomm","s",2,"Snapdragon on 2 nm"],["TSMC","MediaTek","s",2,"Dimensity flagships on 2 nm"],["TSMC","AWS","s",2,"Trainium3 on N3"],["GlobalFoundries","TSMC","p",2,"$2B deal to supply silicon interposers for CoWoS"],["SMIC","Huawei","s",2,"Ascend 950 reported on SMIC N+3"],["NVIDIA","Intel Foundry","c",2,"$5B stake in Intel, Sep 2025"],["US government","Intel Foundry","c",2,"About 10% of Intel, Aug 2025"],["US government","GlobalFoundries","c",1,"9.9M shares issued in Q3 2026"],["ASML","TSMC","s",3,"EUV scanners"]],
+ P:[["2 nm wafer","~$30,000","IBS estimate"],["3 nm wafer","~$18,000–20,000","Creative Strategies, industry reports"],["28 nm wafer","~$3,000","Silicon Analysts"],["TSMC wafer prices","+3–6% from January 2027","Liberty Times via TrendForce"],["2 nm fab, 50,000 wafers a month","~$28B","IBS"]]},
+mem:{n:"Memory",lead:"DRAM revenue reached $192.6B in Q3 2026. Samsung leads DRAM overall, SK hynix leads HBM, and Kioxia and Sandisk share Japanese NAND fabs. Every major supplier reports capacity booked years ahead.",
+ share:[{t:"DRAM revenue share, Q3 2026",u:"%",rows:[["Samsung",37.8],["SK hynix",28.7],["Micron",20.6],["Others incl. CXMT",12.9]],src:"TrendForce, $192.6B industry revenue."},{t:"HBM revenue share, Q2 2026",u:"%",rows:[["SK hynix",50],["Samsung",33],["Micron",18]],src:"Counterpoint Research. Rounding."},{t:"NAND revenue share, Q3 2026",u:"%",rows:[["Samsung",27.9],["SK hynix",17.6],["Kioxia",15],["Micron",14.5],["Sandisk",11],["Others",14]],src:"TrendForce. SK hynix group share derived from its $17.7B revenue."}],
+ biz:[["SK hynix","Q3 revenue ₩104.6T at an 80% operating margin. 14 long-term supply customers. HBM4 base die made by TSMC. Building Yongin Y2 and Cheongju M17 for ₩54T."],["Samsung","Device Solutions revenue ₩147.1T in Q3. Largest DRAM maker, gaining HBM4 share with a base die on its own 4 nm logic process."],["Micron","Fiscal Q4 revenue $54.2B, DRAM 73% of it. Cloud memory unit $16.3B. Guides fiscal Q1 2027 to $61.5B."],["Kioxia","Q3 revenue ¥2.48T at an 80% operating margin. Shares NAND fabs in Japan with Sandisk."],["Sandisk","Fiscal Q1 2027 revenue $11.0B, data centre 44% of it. Half of fiscal 2027 bits covered by long-term agreements."],["CXMT","China's DRAM leader, about 10% of DRAM revenue in Q2 2026."]],
+ focus:["SK hynix","Samsung","Micron","Kioxia","Sandisk","CXMT"],
+ E:[["SK hynix","NVIDIA","s",3,"Lead HBM supplier"],["Samsung","NVIDIA","s",2,"HBM4 for Vera Rubin"],["Micron","NVIDIA","s",2,"HBM"],["Micron","AMD","s",2,"HBM3E 12-high in the MI350 series"],["Samsung","AWS","s",1,"HBM3E in Trainium2"],["TSMC","SK hynix","p",3,"Makes the HBM4 logic base die"],["SK hynix","Kioxia","c",2,"Investor in Kioxia"],["Kioxia","Sandisk","p",3,"Joint NAND fabs in Japan"]],
+ P:[["HBM4 in an NVIDIA GPU","~$31–32 per GB","Fubon Research"],["HBM4 for other GPU and ASIC makers","~$35–36 per GB","Fubon Research"],["HBM4 contract price","~$2 per Gb in H2 2026, $4–5 per Gb in 2027","DigiTimes"],["Blended HBM price, 2027","+121% year on year","TrendForce"]]},
+pkg:{n:"Packaging & test",lead:"Advanced packaging and final test are now as tight as wafers. TSMC dominates CoWoS, ASE and Amkor take the overflow, and two tester makers hold about 90% of the test market.",
+ share:[{t:"Top-10 outsourced packaging and test revenue, 2024",u:"$B",rows:[["ASE",18.54],["Amkor",6.32],["JCET",5.0],["HT-Tech",2.01],["ChipMOS",0.71],["Other top-10",8.98]],src:"TrendForce, $41.56B combined. Excludes TSMC's own CoWoS."},{t:"SoC tester market share, 2025",u:"%",rows:[["Advantest",66],["Others incl. Teradyne",34]],src:"Wing VC analysis."}],
+ biz:[["TSMC","About 130,000 CoWoS wafers a month by end-2026, targeted to double by 2028. Weighing CoWoS price rises of up to 20%."],["ASE","Q3 assembly and test revenue NT$151.5B, up 51%. Spent $2.1B on equipment in the quarter."],["Amkor","Q3 revenue $1.99B. Record computing revenue from high-density fan-out CPU programmes. Building in Arizona."],["Advantest","V93000 is the qualified SoC tester at NVIDIA, AMD and merchant ASIC makers. Q2 FY2026 operating margin 55.9%."],["Teradyne","UltraFLEX leads in Apple silicon and mobile. Q3 revenue $1.31B, more than 60% from AI."],["Nittobo","About 90% of the low-expansion glass cloth inside IC substrates."]],
+ focus:["TSMC","ASE","Amkor","Advantest","Teradyne"],
+ E:[["TSMC","NVIDIA","s",3,"CoWoS packaging"],["ASE","NVIDIA","s",2,"SPIL named in NVIDIA's supply expansion, Q3 FY2027"],["Amkor","NVIDIA","s",2,"Named in NVIDIA's supply expansion"],["Ibiden","NVIDIA","s",2,"ABF substrates"],["Unimicron","NVIDIA","s",1,"ABF substrates"],["Advantest","NVIDIA","s",3,"SoC test"],["Advantest","AMD","s",2,"SoC test"],["Advantest","Broadcom","s",2,"SoC test for custom ASICs"],["Teradyne","Apple","s",2,"SoC test"],["Nittobo","Ibiden","s",3,"T-glass cloth"],["Nittobo","Unimicron","s",2,"T-glass cloth"],["GlobalFoundries","TSMC","s",2,"Silicon interposers for CoWoS"]],
+ P:[["CoWoS price change","+10–20% under discussion","Commercial Times via TrendForce"],["TSMC CoWoS capacity","~130k wafers a month at end-2026, ~260k at end-2028","Economic Daily News"],["Final test time","Blackwell 4×, Rubin 7× Hopper","Nomura"],["Advantest SoC tester capacity","3,000 → 5,000+ units a year by March 2027","Advantest via Bloomberg"]]},
+acc:{n:"AI accelerators & CPUs",lead:"NVIDIA's data-centre revenue is about three times that of the next four vendors combined. Custom chips from Broadcom, Google, AWS and MediaTek are the fastest-growing alternative, and OpenAI has signed supply deals with four of them.",
+ share:[{t:"Data-centre chip revenue, latest quarter",u:"$B",rows:[["NVIDIA",107.6],["Broadcom",16.7],["AMD",8.5],["Intel",7.3],["Marvell",2.65]],src:"NVIDIA data centre includes networking and systems. Broadcom is AI semiconductors only. AMD and Intel include server CPUs. Marvell is its data-centre segment."}],
+ biz:[["NVIDIA","Q3 FY2027 data-centre revenue $107.6B, up 110%. Vera Rubin NVL72 shipping. Supply commitments of $390B, mostly memory."],["AMD","Data-centre revenue $8.5B, up 97%. MI450 series and Helios racks ramping, Q4 guide about $17B."],["Broadcom","AI semiconductors $16.7B, up 221%. Custom XPUs are 73% of AI revenue. Says it has secured supply for about $115B of AI revenue in FY2027."],["Google TPU","Ironwood generally available. TPU 8t and 8i due late 2027 on TSMC 2 nm."],["AWS (Annapurna)","Trainium3 on TSMC 3 nm, 144 chips per UltraServer. In-house chip business above a $20B annual run rate."],["Huawei (Ascend)","Ascend 950PR launched in Q1 2026 with in-house HBM. 950DT due in Q4 2026."],["Cerebras","Raised $5.55B in its May 2026 IPO. OpenAI deal worth over $20B for 750 MW."]],
+ focus:["NVIDIA","AMD","Broadcom","Google TPU","AWS (Annapurna)","Huawei (Ascend)","Cerebras"],
+ E:[["NVIDIA","OpenAI","s",3,"10 GW, with NVIDIA investing up to $100B"],["Broadcom","OpenAI","s",2,"10 GW of custom accelerators"],["AMD","OpenAI","s",2,"6 GW, warrant for up to 10% of AMD"],["Cerebras","OpenAI","s",2,"750 MW, over $20B"],["Broadcom","Google TPU","p",3,"TPU design and supply"],["MediaTek","Google TPU","p",2,"TPU design partner"],["Broadcom","Anthropic","s",2,"Custom compute"],["NVIDIA","Anthropic","s",2,"Grace Blackwell and Vera Rubin capacity"],["AWS (Annapurna)","Anthropic","s",2,"Multi-gigawatt Trainium expansion"],["NVIDIA","Groq","c",2,"~$20B licence and talent deal"],["NVIDIA","Intel","c",2,"$5B stake"],["TSMC","NVIDIA","s",3,"Wafers and CoWoS"],["SK hynix","NVIDIA","s",3,"HBM"],["SMIC","Huawei (Ascend)","s",2,"Wafers, reported"]],
+ P:[["NVIDIA Rubin GPU","~$55,000","Morgan Stanley estimate"],["NVIDIA B200","$30,000–40,000","CEO guidance at launch"],["AMD MI355X","~$25,000–30,000","Analyst estimates"],["NVIDIA Vera CPU","~$5,000","Morgan Stanley estimate"],["NVIDIA Jetson T5000","$2,999","List, 1,000 units"],["Rubin build cost","~$9,247 per GPU, HBM4 $4,943 of it","UBS"]]},
+soc:{n:"Mobile, PC & edge SoCs",lead:"Smartphone chip shipments fell sharply in 2026 as memory costs pushed up phone prices. MediaTek still ships the most, Apple gained on iPhone 17 Pro demand, and both MediaTek and Qualcomm are moving into data-centre chips.",
+ share:[{t:"Smartphone AP-SoC shipment share, Q2 2026",u:"%",rows:[["MediaTek",31],["Qualcomm",23],["Apple",19],["UNISOC",13],["Samsung",9],["HiSilicon",5],["Others",1]],src:"Counterpoint Research. Global smartphone shipments fell 21% year on year in the quarter."}],
+ biz:[["MediaTek","Q3 revenue NT$168.1B. Smart Edge platforms 58% of revenue. First AI accelerator ASIC shipped in September, about $2.5B of accelerator revenue expected in Q4."],["Qualcomm","Fiscal Q4 revenue $10.3B. Handsets −26%, automotive +89%. Targets $5B of data-centre revenue in fiscal 2027."],["Apple","Designs A- and M-series chips for its own devices on TSMC's newest nodes. Moving modems in house, cutting Qualcomm revenue."],["UNISOC","Entry-level phone and IoT chips, 13% of shipments."],["Samsung","Exynos 2600 used in base Galaxy S26 models in some regions."],["HiSilicon","Kirin chips for Huawei phones, 5% of shipments."]],
+ focus:["MediaTek","Qualcomm","Apple","UNISOC","Samsung","HiSilicon"],
+ E:[["TSMC","Apple","s",3,"A- and M-series wafers"],["TSMC","MediaTek","s",3,"Dimensity on 2 nm"],["TSMC","Qualcomm","s",2,"Snapdragon wafers"],["Samsung Foundry","Samsung","s",2,"Exynos wafers"],["SMIC","HiSilicon","s",2,"Kirin wafers, reported"],["Qualcomm","Apple","s",2,"Modems, revenue expected to fall about 50% in the December quarter"],["Qualcomm","Apple","p",2,"Licence agreement renewed"],["Qualcomm","Huawei","p",1,"Licence agreement renewed"],["Arm","Qualcomm","p",2,"Architecture licence"],["Arm","MediaTek","p",2,"CPU IP"],["Arm","Apple","p",2,"Architecture licence"]],
+ P:[["Merchant SoC prices","Not published","Sold under volume contracts"],["Qualcomm pricing","Increases under way to offset higher manufacturing costs","Qualcomm fiscal Q4 call"],["Smartphone shipments, Q2 2026","−21% year on year","Counterpoint Research"]]},
+ana:{n:"Analog, power & MCU",lead:"Analog and microcontroller makers are in a broad recovery, with demand above supply in several markets. AI data-centre power has become their fastest-growing line, and the sector is consolidating through acquisitions.",
+ share:[{t:"Latest-quarter revenue",u:"$B",rows:[["Texas Instruments",6.06],["Infineon",5.41],["Analog Devices",4.37],["NXP",3.79],["STMicroelectronics",3.76],["Renesas",2.75],["onsemi",1.72],["Microchip",1.62],["Monolithic Power",1.20]],src:"Company results, quarters ended September or October 2026. Infineon at EUR ≈ $1.15, Renesas at JPY ≈ 158/$."}],
+ biz:[["Texas Instruments","Q3 revenue $6.06B, analog +32%. Buying Silicon Labs for $7.5B and moving its production into TI's own fabs."],["Infineon","FY2026 revenue €16.4B. Expects close to €4B from data-centre power supplies in FY2027."],["Analog Devices","FY2026 revenue $15.2B, up 38%. Data-centre revenue more than doubled."],["NXP","Q3 revenue $3.79B. Automotive above $2B for the first time. Sold its MEMS sensor business."],["STMicroelectronics","Q3 revenue $3.76B. Took over NXP's MEMS sensors. Says demand exceeds supply in several markets."],["onsemi","Silicon-carbide power and image sensors. Buying Synaptics for about $5.7B in cash and Ferric for AI power delivery."],["Monolithic Power","Quarterly revenue above $1B for the first time. Enterprise data revenue $507M."]],
+ focus:["Texas Instruments","Infineon","Analog Devices","NXP","STMicroelectronics","onsemi","Monolithic Power"],
+ E:[["Texas Instruments","Silicon Labs","c",3,"$7.5B acquisition, closing H1 2027"],["onsemi","Synaptics","c",2,"~$5.7B cash acquisition"],["onsemi","Ferric","c",1,"Acquisition for AI processor power"],["STMicroelectronics","NXP","c",2,"Bought NXP's MEMS sensor business"],["NXP","Vanguard (VIS)","p",2,"VSMC joint fab in Singapore"],["Infineon","NVIDIA","p",1,"800 V DC power for AI racks"]],
+ P:[["Catalogue parts","Not published for volume buyers","Sold through distributors and contracts"],["Price trend","Firm to rising","ST and Microchip report demand above supply"]]},
+ic:{n:"Interconnect & optics",lead:"Moving data between accelerators is now a business in its own right. Broadcom leads in switching and custom chips, while Marvell, Astera Labs and Credo are growing fastest on optics, retimers and cables.",
+ share:[{t:"Latest-quarter semiconductor revenue",u:"$B",rows:[["Broadcom",20.8],["Marvell",3.16],["Astera Labs",0.585],["Credo",0.540]],src:"Broadcom semiconductor solutions includes custom XPUs. Company results."}],
+ biz:[["Broadcom","AI networking revenue up more than 2.5× year on year. Tomahawk Ethernet switches and co-packaged optics."],["Marvell","Fiscal Q3 revenue $3.16B, data centre 84% of it. 1.6T optical DSPs in volume. Custom silicon expected above $12B in fiscal 2029."],["Astera Labs","Revenue $585M, up 154%. Scorpio fabric switches are now its largest product line."],["Credo","Revenue $540M, up 102%. One customer is about half of revenue. ZeroFlap optics ramping."],["Ayar Labs","Raised $500M at about $3.75B, backed by NVIDIA, AMD and MediaTek."]],
+ focus:["Broadcom","Marvell","Astera Labs","Credo","Ayar Labs"],
+ E:[["Broadcom","Google TPU","s",3,"TPUs and AI networking"],["Broadcom","OpenAI","s",2,"Custom accelerators"],["Broadcom","Anthropic","s",2,"Custom compute"],["Astera Labs","NVIDIA","p",2,"Platform coordination"],["Astera Labs","AMD","p",1,"Platform coordination"],["NVIDIA","Ayar Labs","c",2,"Investor"],["AMD","Ayar Labs","c",1,"Investor"],["MediaTek","Ayar Labs","c",1,"Investor"],["Credo","Positron","s",1,"Lead customer for a new product line"]],
+ P:[["Retimers, switches, cables","Not published","Sold under volume contracts"],["Broadcom AI revenue outlook","~$115B in FY2027","Broadcom"]]},
+eda:{n:"EDA & IP",lead:"Every advanced chip passes through tools from Synopsys, Cadence or Siemens and most carry Arm or RISC-V cores. Design cost, not tools, is the barrier: about $725M for a large 2 nm chip.",
+ share:[{t:"Latest-quarter revenue",u:"$B",rows:[["Synopsys",2.48],["Cadence",1.63],["Arm",1.44]],src:"Company results. Siemens EDA does not report separately."}],
+ biz:[["Synopsys","Owns Ansys since July 2025. FY2026 revenue guide $9.69–9.74B, about $2.98B from Ansys."],["Cadence","Record backlog $8.2B. 2026 revenue growth about 21%, IP up 24%."],["Siemens EDA","Calibre physical verification is the common signoff tool at leading foundries."],["Arm","Q2 FY2027 revenue $1.44B. Partners shipped over 10 billion Arm chips in the quarter. Expects up to $2B from its own AGI CPU in FY2027–28."]],
+ focus:["Synopsys","Cadence","Siemens EDA","Arm"],
+ E:[["Synopsys","Ansys","c",3,"Acquired July 2025"],["Synopsys","TSMC","p",3,"Certified design flows"],["Cadence","TSMC","p",3,"Certified design flows"],["Siemens EDA","TSMC","p",2,"Signoff"],["Arm","Qualcomm","p",2,"Architecture licence"],["Arm","MediaTek","p",2,"CPU IP"],["Arm","Apple","p",2,"Architecture licence"],["Arm","NVIDIA","p",2,"Grace and Vera CPU cores"],["Arm","Google TPU","p",2,"Axion CPUs host TPU systems"]],
+ P:[["Large 2 nm chip design","~$725M","IBS"],["EDA and IP licences","Not published","Multi-year subscriptions"]]}
+};
+window.LAYER_D=D;
+const TYPES={s:["Supply","#1aa595"],c:["Capital, M&A","#e76624"],p:["Partnership, licence","#338ced"]},SW=[0,1.3,2.6,4.2],SL=["","Secondary","Major","Critical"];
+const lm=document.getElementById("lm"),body=document.getElementById("lmB"),tip=document.getElementById("tip");
+let last=null;
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");
+const nm=n=>window.coLink?coLink(n):n;
+const fv=v=>v>=10?v.toFixed(1):String(+v.toFixed(v<1?3:2));
+function bars(sh){const mx=Math.max(...sh.rows.map(r=>r[1]));return `<div class="lmS"><h4>${sh.t}</h4>${sh.rows.map(([n,v])=>`<div class="sb"><span class="l">${nm(n)}</span><span class="t"><span style="width:${v/mx*100}%"></span></span><span class="v">${sh.u=="%"?v+"%":"$"+fv(v)+"B"}</span></div>`).join("")}<p class="src">${sh.src}</p></div>`}
+function net(L){
+ const W=680,H=480,cx=340,cy=238,R1=118,R2=205,R2x=240;
+ const others=[...new Set(L.E.flatMap(e=>[e[0],e[1]]))].filter(n=>!L.focus.includes(n));
+ const pos={};L.focus.forEach((n,i)=>{const a=-Math.PI/2+i/L.focus.length*2*Math.PI;pos[n]=[cx+R1*Math.cos(a),cy+R1*Math.sin(a),a]});
+ const pref=n=>{const ang=L.E.filter(e=>e[0]==n||e[1]==n).map(e=>pos[e[0]==n?e[1]:e[0]]).filter(Boolean).map(p=>p[2]);if(!ang.length)return 0;const x=ang.reduce((s,a)=>s+Math.cos(a),0),y=ang.reduce((s,a)=>s+Math.sin(a),0);return Math.atan2(y,x)};
+ const os=others.map(n=>[n,pref(n)]).sort((a,b)=>a[1]-b[1]);
+ const k=os.length,ad=(x,y)=>{let d=Math.abs(x-y)%(2*Math.PI);return d>Math.PI?2*Math.PI-d:d};
+ let best=0,bc=1e9;for(let t=0;t<72;t++){const ph=t/72*2*Math.PI;const c=os.reduce((s,[n,p],j)=>s+ad(ph+j/k*2*Math.PI,p),0);if(c<bc){bc=c;best=ph}}
+ os.forEach(([n],j)=>{const aa=best+j/k*2*Math.PI;pos[n]=[cx+R2x*Math.cos(aa),cy+R2*0.95*Math.sin(aa),aa]});
+ const edges=L.E.map((e,i)=>{const[a,b,t,s,note]=e,[x1,y1]=pos[a],[x2,y2]=pos[b];const dx=x2-x1,dy=y2-y1,d=Math.hypot(dx,dy)||1,ox=-dy/d*12,oy=dx/d*12;const sh=L.E.filter(f=>(f[0]==b&&f[1]==a)||(f[0]==a&&f[1]==b)).length>1&&t=="p"?1:0;const mx=(x1+x2)/2+ox*(sh?2:1),my=(y1+y2)/2+oy*(sh?2:1);
+  return `<path class="ed" data-a="${esc(a)}" data-b="${esc(b)}" data-i="${i}" d="M${x1.toFixed(1)},${y1.toFixed(1)} Q${mx.toFixed(1)},${my.toFixed(1)} ${x2.toFixed(1)},${y2.toFixed(1)}" stroke="${TYPES[t][1]}" stroke-width="${SW[s]}" fill="none" ${t=="s"?`marker-end="url(#ar-${t})"`:""}/>`}).join("");
+ const nodes=Object.entries(pos).map(([n,[x,y,a]])=>{const f=L.focus.includes(n);const r=f?9:6;const c=Math.cos(a),si=Math.sin(a);const lx=x+c*(r+6),ly=y+si*(r+6)+4+(Math.abs(c)<0.35?(si>0?8:-4):0);const anc=c>0.35?"start":c<-0.35?"end":"middle";
+  return `<g class="nd${f?" f":""}" tabindex="0" data-n="${esc(n)}" role="img" aria-label="${esc(n)}"><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${r}"/><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="${anc}">${esc(n)}</text></g>`}).join("");
+ return `<svg viewBox="0 0 ${W} ${H}" class="lmN" role="group" aria-label="Relationship network"><defs>${Object.entries(TYPES).map(([k,[,c]])=>`<marker id="ar-${k}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${c}"/></marker>`).join("")}</defs><circle cx="${cx}" cy="${cy}" r="${R1}" class="ring"/>${edges}${nodes}</svg>`}
+function open(k,from){const L=D[k];if(!L)return;last=from||document.activeElement;
+ body.innerHTML=`<header class="lmH"><div><div class="eyebrow">Layer map</div><h2 id="lmT">${L.n}</h2><p>${L.lead}</p></div><button class="lmX" id="lmX" aria-label="Close layer map">✕</button></header>
+ <div class="lmG"><div class="lmL">${L.share.map(bars).join("")}</div>
+ <div class="lmR"><h4>Who works with whom</h4><div class="lmK">${Object.values(TYPES).map(([t,c])=>`<span><i style="background:${c}"></i>${t}</span>`).join("")}<span><i class="w"></i>Line width: critical, major, secondary</span></div>${net(L)}<p class="src">Inner ring: companies in this layer. Outer ring: their main suppliers, customers and partners. Arrows point from supplier to customer. Strength is an editorial assessment from public disclosures. Hover or focus a company to isolate its links.</p></div></div>
+ <div class="lmG2"><div><h4>Business footprint</h4><table class="stack lmT"><tbody>${L.biz.map(([c,t])=>`<tr><td class="nm">${nm(c)}</td><td>${t}</td></tr>`).join("")}</tbody></table></div>
+ <div><h4>Prices and capacity</h4><table class="stack lmT"><thead><tr><th>Item</th><th>Price or level</th><th>Source</th></tr></thead><tbody>${L.P.map(([a,b,c])=>`<tr><td>${a}</td><td class="pv">${b}</td><td class="sc">${c}</td></tr>`).join("")}</tbody></table></div></div>
+ <details class="lmD"><summary>All relationships as a table (${L.E.length})</summary><table class="stack lmT"><thead><tr><th>From</th><th>To</th><th>Type</th><th>Strength</th><th>Detail</th></tr></thead><tbody>${L.E.map(([a,b,t,s,n])=>`<tr><td>${nm(a)}</td><td>${nm(b)}</td><td>${TYPES[t][0]}</td><td>${SL[s]}</td><td>${n}</td></tr>`).join("")}</tbody></table></details>
+ <nav class="lmNav" aria-label="Other layers">${Object.entries(D).map(([kk,v])=>`<button data-layer="${kk}" aria-current="${kk==k}">${v.n}</button>`).join("")}</nav>`;
+ lm.hidden=false;document.body.style.overflow="hidden";body.scrollTop=0;document.getElementById("lmX").focus();
+ const svg=body.querySelector(".lmN");
+ const hl=n=>{svg.classList.toggle("dim",!!n);svg.querySelectorAll(".ed").forEach(p=>p.classList.toggle("on",!!n&&(p.dataset.a==n||p.dataset.b==n)));svg.querySelectorAll(".nd").forEach(g=>g.classList.toggle("on",!!n&&(g.dataset.n==n||L.E.some(e=>(e[0]==n&&e[1]==g.dataset.n)||(e[1]==n&&e[0]==g.dataset.n)))))};
+ const tipFor=n=>`<b>${esc(n)}</b><br>`+L.E.filter(e=>e[0]==n||e[1]==n).map(e=>`${e[0]==n?"→ "+esc(e[1]):"← "+esc(e[0])}: ${e[4]} <span style="color:var(--mu)">(${SL[e[3]].toLowerCase()})</span>`).join("<br>");
+ const show=(ev,h)=>{tip.innerHTML=h;tip.style.display="block";tip.style.left=Math.min(ev.clientX+14,innerWidth-300)+"px";tip.style.top=Math.min(ev.clientY+14,innerHeight-160)+"px"};
+ svg.querySelectorAll(".nd").forEach(g=>{const n=g.dataset.n;g.addEventListener("mouseenter",e=>{hl(n);show(e,tipFor(n))});g.addEventListener("mousemove",e=>show(e,tipFor(n)));g.addEventListener("mouseleave",()=>{hl(null);tip.style.display="none"});g.addEventListener("focus",()=>{hl(n);const r=g.getBoundingClientRect();show({clientX:r.right,clientY:r.bottom},tipFor(n))});g.addEventListener("blur",()=>{hl(null);tip.style.display="none"})});
+ svg.querySelectorAll(".ed").forEach(p=>{const e=L.E[+p.dataset.i];p.addEventListener("mousemove",ev=>show(ev,`<b>${esc(e[0])} → ${esc(e[1])}</b><br>${TYPES[e[2]][0]} · ${SL[e[3]]}<br>${e[4]}`));p.addEventListener("mouseleave",()=>tip.style.display="none")});
+}
+function close(){lm.hidden=true;document.body.style.overflow="";tip.style.display="none";if(last&&last.focus)last.focus()}
+window.openLayer=open;
+document.addEventListener("click",e=>{const b=e.target.closest("[data-layer]");if(b){e.preventDefault();open(b.dataset.layer,b);return}if(!lm.hidden&&(e.target==lm||e.target.closest("#lmX")))close()});
+document.addEventListener("keydown",e=>{if(lm.hidden)return;if(e.key=="Escape")close();if(e.key=="Tab"){const f=[...lm.querySelectorAll("a,button,[tabindex='0'],summary")].filter(x=>x.offsetParent!==null);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement==a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement==z){e.preventDefault();a.focus()}}});
+/* cards */
+const card=document.getElementById("lyG");
+if(card)card.innerHTML=Object.entries(D).map(([k,L])=>{const s=L.share[0],top=s.rows[0];return `<button class="lyC" data-layer="${k}"><span class="h">${L.n}</span><span class="m">${top[0]} <b>${s.u=="%"?top[1]+"%":"$"+fv(top[1])+"B"}</b></span><span class="s">${s.t}</span><span class="g">${L.E.length} relationships · ${L.P.length} price points <em>Open map →</em></span></button>`}).join("");
 }
 
 /* ---------------- STACK ---------------- */
@@ -1196,10 +1440,10 @@ const STK=[
  {k:"ic",n:"Interconnect & photonics",c:K.uv,heat:["warm","Heating up"],what:"Links between dies, chips and racks: die-to-die interfaces, scale-up fabrics and scale-out Ethernet. Copper is hitting reach and power limits, so optics moves closer to the chip.",core:["UCIe die-to-die","NVLink / UALink","Ultra Ethernet","Co-packaged optics","224G SerDes"],fr:"Co-packaged-optics switches from NVIDIA and Broadcom put the optical engine beside the switch chip, cutting power spent on pluggable transceivers.",who:"NVIDIA · Broadcom · Marvell · Credo · Ayar Labs · Lightmatter"},
  {k:"pkg",n:"Advanced packaging",c:K.cu,heat:["warm","Bottleneck"],what:"Combining compute chiplets, HBM and I/O dies into one package so a product can exceed a single reticle. Capacity here gates how many AI accelerators ship.",core:["2.5D interposers (CoWoS)","Hybrid bonding (SoIC, Foveros Direct)","Chiplets & UCIe","Glass-core substrates"],fr:"Next steps: bonding pitches below 10 µm without solder, logic-on-logic 3D stacking, and glass or panel-size substrates for packages several reticles large.",who:"TSMC · ASE / SPIL · Amkor · Intel · Samsung · JCET"},
  {k:"mem",n:"Memory",c:"#F2B088",heat:["hot","Super-cycle"],what:"DRAM, NAND and the HBM stacks that feed AI accelerators. For most AI workloads, memory bandwidth rather than raw compute sets the speed limit.",core:["HBM4 · 2048-bit","TSV stacks, 12–16 high","1c-class DRAM","300+ layer 3D NAND","CXL pooling"],fr:"Q3 2026 DRAM revenue reached nearly $200B, almost 5× a year earlier, on price rather than volume (Counterpoint). Samsung's HBM sales are estimated to have passed SK hynix in Q3 on HBM4 for NVIDIA's Vera Rubin (Bernstein).",who:"Samsung · SK hynix · Micron · CXMT · Kioxia · YMTC"},
- {k:"proc",n:"Transistor & process",c:"#7FE3D8",heat:["hot","Very hot"],what:"Front-end manufacturing that builds billions of transistors per die. The leading edge has moved from FinFET to gate-all-around nanosheets; power delivery is moving to the back of the wafer.",core:["GAA nanosheets","Backside power","Design-technology co-optimisation","CFET (research)"],fr:"TSMC N2 has been in volume since Q4 2025 (10–15% faster at the same power, or 25–30% less power, than N3E). A16 with Super Power Rail is now slated for 2027.",who:"TSMC · Intel Foundry · Samsung Foundry · Rapidus · SMIC"},
+ {k:"proc",n:"Transistor & process",c:"#7FE3D8",heat:["hot","Very hot"],what:"Front-end manufacturing that builds billions of transistors per die. The leading edge has moved from FinFET to gate-all-around nanosheets. Power delivery is moving to the back of the wafer.",core:["GAA nanosheets","Backside power","Design-technology co-optimisation","CFET (research)"],fr:"TSMC N2 has been in volume since Q4 2025 (10–15% faster at the same power, or 25–30% less power, than N3E). A16 with Super Power Rail is now slated for 2027.",who:"TSMC · Intel Foundry · Samsung Foundry · Rapidus · SMIC"},
  {k:"eq",n:"Materials & equipment",c:"#B7C3CD",heat:["warm","Capacity-bound"],what:"The tools and materials every fab depends on: lithography, deposition, etch, metrology, wafers, resists and gases. A handful of suppliers hold near-monopolies in their niches.",core:["EUV & High-NA EUV","Atomic layer deposition / etch","Inspection & metrology","Resists, masks, pellicles"],fr:"High-NA EUV is entering volume logic: 10 systems at 4 customers, and the EXE:5200B reaches 135 wafers per hour in acceptance tests (ASML, Sep 2026).",who:"ASML · Applied Materials · Lam Research · Tokyo Electron · KLA · Shin-Etsu · SUMCO"}
 ];
-const EDA={k:"eda",n:"Design software & IP · cross-cutting",c:"#C9D3DB",heat:["cool","Steady"],what:"EDA tools and licensed IP used at every step from specification to signoff. A small oligopoly whose tools every chip passes through.",core:["Synthesis & physical design","Signoff & multiphysics","Emulation","Processor & interface IP"],fr:"Synopsys completed its acquisition of Ansys in July 2025, bringing multiphysics simulation into the EDA flow; AI optimisation and agent-style design assistants are spreading across vendors.",who:"Synopsys · Cadence · Siemens EDA · Arm · SiFive · Alphawave"};
+const EDA={k:"eda",n:"Design software & IP · cross-cutting",c:"#C9D3DB",heat:["cool","Steady"],what:"EDA tools and licensed IP used at every step from specification to signoff. A small oligopoly whose tools every chip passes through.",core:["Synthesis & physical design","Signoff & multiphysics","Emulation","Processor & interface IP"],fr:"Synopsys completed its acquisition of Ansys in July 2025, bringing multiphysics simulation into the EDA flow. AI optimisation and agent-style design assistants are spreading across vendors.",who:"Synopsys · Cadence · Siemens EDA · Arm · SiFive · Alphawave"};
 const pyr=$("#pyr"),det=$("#det");
 pyr.innerHTML=STK.map((l,i)=>`<button class="slab" data-k="${l.k}" style="--w:${58+i*7}%;--c:${l.c}" aria-pressed="false"><span class="nm">${l.n}</span><span class="chip ${l.heat[0]}">${l.heat[1]}</span></button>`).join("")+`<div class="ax"><span>↑ closer to the user</span><span>foundation ↓</span></div><button class="slab x" data-k="eda" style="--c:${EDA.c}" aria-pressed="false"><span class="nm">${EDA.n}</span><span class="chip ${EDA.heat[0]}">${EDA.heat[1]}</span></button>`;
 function pick(k){const l=k=="eda"?EDA:STK.find(x=>x.k==k);pyr.querySelectorAll(".slab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k==k));
@@ -1210,8 +1454,8 @@ pick("mem");
 /* ---------------- TRENDS ---------------- */
 const TR=[
  ["Memory","Memory is the new bottleneck, and the new profit pool","Bandwidth, not compute, limits most AI workloads, and memory makers now capture the largest share of the boom.",["WSTS: 2026 market forecast raised to $1.8T (+127%), led by memory","Q3 2026 DRAM revenue near $200B, almost 5× a year earlier (Counterpoint)","Samsung's Q3 HBM revenue estimated at $8.7B vs SK hynix $7.6B on HBM4 for Vera Rubin (Bernstein estimate)"]],
- ["Process","Gate-all-around arrives; power moves to the back","The transistor changed shape for the first time since FinFET.",["TSMC N2 (GAA nanosheet) in volume since Q4 2025","A16 with Super Power Rail slipped to 2027 and targets AI processors","Most customers are expected to go N2 → A14 (2028), skipping A16"]],
- ["Equipment","High-NA EUV crosses into volume","The next lithography generation is leaving the lab.",["10 High-NA systems running at 4 customers; 3 more shipping (ASML, Sep 2026)","EXE:5200B reaches 135 wafers per hour; fleet availability 84% and rising","First use in high-volume logic; TSMC stays on 0.33 NA for A16 and A14"]],
+ ["Process","Gate-all-around arrives · power moves to the back","The transistor changed shape for the first time since FinFET.",["TSMC N2 (GAA nanosheet) in volume since Q4 2025","A16 with Super Power Rail slipped to 2027 and targets AI processors","Most customers are expected to go N2 → A14 (2028), skipping A16"]],
+ ["Equipment","High-NA EUV crosses into volume","The next lithography generation is leaving the lab.",["10 High-NA systems running at 4 customers · 3 more shipping (ASML, Sep 2026)","EXE:5200B reaches 135 wafers per hour · fleet availability 84% and rising","First use in high-volume logic · TSMC stays on 0.33 NA for A16 and A14"]],
  ["Packaging","Packaging is where performance is now won","When one die can't grow, many dies act as one.",["2.5D interposers with bridges connect compute dies and HBM","Hybrid bonding removes solder for much denser die-to-die links","Glass-core and panel-level substrates are next for very large packages"]],
  ["Interconnect","Photons move into the switch","Electrical links run out of reach and power budget at rack scale.",["Co-packaged optics put the optical engine next to the switch ASIC","Scale-up fabrics (NVLink, UALink) and Ultra Ethernet set the rack architecture","Optical I/O chiplets are the next step toward the accelerator itself"]],
  ["Architecture","Custom silicon grows beside the GPU","Every hyperscaler now designs its own AI chip.",["Google TPU, AWS Trainium, Meta MTIA, Microsoft Maia","Broadcom, Marvell and others act as design and packaging partners","Low-precision formats (FP8, FP4) drive efficiency on both GPUs and ASICs"]],
@@ -1222,13 +1466,13 @@ $("#tgrid").innerHTML=TR.map(([ly,t,tk,pts])=>`<article class="tc"><div class="l
 
 /* ---------------- PLAYERS ---------------- */
 const LY={eq:"Equipment & materials",fab:"Foundry",mem:"Memory",pkg:"Packaging & test",acc:"AI accelerators & CPUs",soc:"Mobile, PC & edge SoCs",ana:"Analog, power & MCU",ic:"Interconnect & optics",eda:"EDA & IP",su:"Start-ups"};
-const PCO=[["ASML", "eq", "Veldhoven, NL", "Sole supplier of EUV and High-NA EUV scanners", "ASML"], ["Applied Materials", "eq", "Santa Clara, US", "Deposition, etch, implant and process control", "Applied Materials"], ["Lam Research", "eq", "Fremont, US", "Etch and deposition, key for gate-all-around and 3D NAND", "Lam Research"], ["Tokyo Electron", "eq", "Tokyo, JP", "Coater/developers, etch and deposition", "Tokyo Electron"], ["KLA", "eq", "Milpitas, US", "Inspection and metrology", "KLA"], ["ASM International", "eq", "Almere, NL", "Atomic layer deposition and epitaxy", ""], ["Screen Holdings", "eq", "Kyoto, JP", "Wafer cleaning equipment", ""], ["Kokusai Electric", "eq", "Tokyo, JP", "Batch deposition and treatment furnaces", ""], ["Lasertec", "eq", "Yokohama, JP", "EUV mask inspection", ""], ["Disco", "eq", "Tokyo, JP", "Dicing, grinding and polishing tools", ""], ["BE Semiconductor (Besi)", "eq", "Duiven, NL", "Hybrid-bonding and die-attach tools", ""], ["Onto Innovation", "eq", "Wilmington, US", "Metrology and lithography for advanced packaging", ""], ["Zeiss SMT", "eq", "Oberkochen, DE", "Optics for ASML's EUV scanners", ""], ["Naura", "eq", "Beijing, CN", "China's largest etch and deposition toolmaker", ""], ["AMEC", "eq", "Shanghai, CN", "Plasma etch and MOCVD tools", ""], ["Shin-Etsu Chemical", "eq", "Tokyo, JP", "300 mm silicon wafers and photoresists", ""], ["SUMCO", "eq", "Tokyo, JP", "300 mm silicon wafers", ""], ["Entegris", "eq", "Billerica, US", "Specialty chemicals, filters and wafer handling", ""], ["JSR", "eq", "Tokyo, JP", "Photoresists, including metal-oxide resists for EUV", ""], ["TSMC", "fab", "Hsinchu, TW", "N2 in volume; A16 in 2027; CoWoS and SoIC packaging", "TSMC"], ["Intel Foundry", "fab", "Santa Clara, US", "18A with PowerVia backside power; 14A with High-NA", "Intel"], ["Samsung Foundry", "fab", "Hwaseong, KR", "SF2 gate-all-around process", ""], ["GlobalFoundries", "fab", "Malta, US", "Specialty nodes, FD-SOI and silicon photonics", "GlobalFoundries"], ["UMC", "fab", "Hsinchu, TW", "22/28 nm and mature-node specialty processes", "UMC"], ["SMIC", "fab", "Shanghai, CN", "China's most advanced logic foundry", "SMIC"], ["Hua Hong", "fab", "Shanghai, CN", "Specialty and power processes; China's second-largest foundry", "Hua Hong"], ["Rapidus", "fab", "Tokyo / Hokkaido, JP", "Japan's 2 nm foundry start-up", ""], ["Tower Semiconductor", "fab", "Migdal HaEmek, IL", "Analog, RF and silicon-photonics foundry", ""], ["PSMC", "fab", "Hsinchu, TW", "Memory and mature-logic foundry", ""], ["Vanguard (VIS)", "fab", "Hsinchu, TW", "Mature-node foundry; joint fab with NXP in Singapore", ""], ["SkyWater Technology", "fab", "Bloomington, US", "US trusted foundry; being acquired by IonQ", ""], ["SK hynix", "mem", "Icheon, KR", "HBM leader; DRAM and HBM booked through 2029", "SK hynix"], ["Samsung Memory", "mem", "Hwaseong, KR", "Largest DRAM maker; HBM4 for Vera Rubin", "Samsung (chips)"], ["Micron", "mem", "Boise, US", "DRAM, NAND and HBM4", "Micron"], ["Kioxia", "mem", "Tokyo, JP", "NAND flash, partnered with Sandisk", "Kioxia"], ["Sandisk", "mem", "Milpitas, US", "NAND flash and SSDs", "Sandisk"], ["Nanya", "mem", "New Taipei, TW", "Specialty and commodity DRAM", "Nanya"], ["Winbond", "mem", "Taichung, TW", "Specialty DRAM and NOR flash", ""], ["CXMT", "mem", "Hefei, CN", "China's leading DRAM maker", ""], ["YMTC", "mem", "Wuhan, CN", "China's leading 3D NAND maker", ""], ["ASE", "pkg", "Kaohsiung, TW", "Largest outsourced assembly and test (with SPIL)", "ASE"], ["Amkor", "pkg", "Tempe, US", "Advanced packaging, building in Arizona", "Amkor"], ["JCET", "pkg", "Jiangyin, CN", "China's largest outsourced packaging house", ""], ["Powertech (PTI)", "pkg", "Hsinchu, TW", "Memory packaging and test", ""], ["Advantest", "pkg", "Tokyo, JP", "SoC and memory test systems", "Advantest"], ["Teradyne", "pkg", "North Reading, US", "Semiconductor test systems and robotics", "Teradyne"], ["Ibiden", "pkg", "Ogaki, JP", "ABF substrates for AI processors", ""], ["Unimicron", "pkg", "Taoyuan, TW", "ABF substrates and PCBs", ""], ["NVIDIA", "acc", "Santa Clara, US", "GPUs, NVLink and rack-scale systems", "NVIDIA"], ["AMD", "acc", "Santa Clara, US", "Instinct accelerators and EPYC CPUs", "AMD"], ["Intel", "acc", "Santa Clara, US", "Xeon CPUs and Gaudi accelerators", "Intel"], ["Google TPU", "acc", "Mountain View, US", "TPU accelerators, cloud only", ""], ["AWS (Annapurna)", "acc", "Seattle, US", "Trainium and Graviton chips", ""], ["Huawei (Ascend)", "acc", "Shenzhen, CN", "Ascend AI accelerators with in-house HBM", ""], ["Cambricon", "acc", "Beijing, CN", "AI accelerators for Chinese data centres", ""], ["Cerebras", "acc", "Sunnyvale, US", "Wafer-scale processors; Nasdaq-listed since May 2026", ""], ["Groq", "acc", "Mountain View, US", "LPU inference chips; technology licensed to NVIDIA", ""], ["Ampere", "acc", "Santa Clara, US", "Arm-based server CPUs", ""], ["Qualcomm", "soc", "San Diego, US", "Snapdragon mobile, PC and automotive SoCs", "Qualcomm"], ["MediaTek", "soc", "Hsinchu, TW", "Dimensity mobile SoCs; ASIC design partner", "MediaTek"], ["Apple", "soc", "Cupertino, US", "A- and M-series SoCs for its own devices", ""], ["Realtek", "soc", "Hsinchu, TW", "Networking, audio and PC peripheral chips", "Realtek"], ["Novatek", "soc", "Hsinchu, TW", "Display drivers and timing controllers", ""], ["UNISOC", "soc", "Shanghai, CN", "Low-cost mobile and IoT SoCs", ""], ["Ambarella", "soc", "Santa Clara, US", "Vision SoCs for cameras and robotics", ""], ["Mobileye", "soc", "Jerusalem, IL", "EyeQ driver-assistance SoCs", ""], ["Texas Instruments", "ana", "Dallas, US", "Analog and embedded processing; acquiring Silicon Labs", "Texas Instruments"], ["Infineon", "ana", "Munich, DE", "Power semiconductors and automotive MCUs", "Infineon"], ["Analog Devices", "ana", "Wilmington, US", "Data converters, sensors and power management", "Analog Devices"], ["NXP", "ana", "Eindhoven, NL", "Automotive processors, MCUs and secure chips", "NXP"], ["STMicroelectronics", "ana", "Geneva, CH", "MCUs, power and sensors", "STMicroelectronics"], ["Renesas", "ana", "Tokyo, JP", "Automotive and industrial MCUs", "Renesas"], ["onsemi", "ana", "Scottsdale, US", "Silicon-carbide power and image sensors", "onsemi"], ["Microchip", "ana", "Chandler, US", "Microcontrollers, FPGAs and analog", "Microchip"], ["Monolithic Power", "ana", "Schaffhausen, CH", "Power modules for AI servers", "Monolithic Power"], ["Lattice", "ana", "Hillsboro, US", "Low-power FPGAs", ""], ["Skyworks", "ana", "Irvine, US", "RF front-end modules", ""], ["Qorvo", "ana", "Greensboro, US", "RF and power solutions", ""], ["Wolfspeed", "ana", "Durham, US", "Silicon-carbide wafers and power devices", ""], ["Silicon Labs", "ana", "Austin, US", "Low-power wireless SoCs", ""], ["Broadcom", "ic", "Palo Alto, US", "Custom AI ASICs, Ethernet switches, co-packaged optics", "Broadcom"], ["Marvell", "ic", "Santa Clara, US", "Custom silicon and optical DSPs", "Marvell"], ["Astera Labs", "ic", "San Jose, US", "PCIe/CXL retimers and Scorpio fabric switches", "Astera Labs"], ["Credo", "ic", "San Jose, US", "Active electrical cables and SerDes", "Credo"], ["Coherent", "ic", "Saxonburg, US", "Optical transceivers and lasers", ""], ["Lumentum", "ic", "San Jose, US", "Lasers and optical components", ""], ["Ayar Labs", "ic", "San Jose, US", "Optical I/O chiplets", ""], ["Lightmatter", "ic", "Boston, US", "Photonic interconnect", ""], ["Cornelis Networks", "ic", "Wayne, US", "Scale-out networking for AI and HPC", ""], ["Xsight Labs", "ic", "Kiryat Gat, IL", "Ethernet switch and DPU silicon", ""], ["Eliyan", "ic", "Santa Clara, US", "Die-to-die chiplet interconnect", ""], ["Synopsys", "eda", "Sunnyvale, US", "EDA and IP; owns Ansys since Jul 2025", "Synopsys"], ["Cadence", "eda", "San Jose, US", "EDA, emulation and IP", "Cadence"], ["Siemens EDA", "eda", "Wilsonville, US", "Calibre signoff and verification", ""], ["Arm", "eda", "Cambridge, UK", "CPU architecture and Neoverse IP; now also sells chips", "Arm"], ["SiFive", "eda", "San Mateo, US", "RISC-V processor IP", ""], ["Andes Technology", "eda", "Hsinchu, TW", "RISC-V processor IP", ""], ["Rambus", "eda", "San Jose, US", "Memory interface chips and IP", ""], ["Empyrean", "eda", "Beijing, CN", "China's largest EDA vendor", ""], ["Etched", "su", "California, US", "Transformer-specific inference ASIC", ""], ["MatX", "su", "California, US", "Chips for large-model training and inference", ""], ["Tenstorrent", "su", "Toronto, CA", "RISC-V CPUs and AI accelerators", ""], ["SambaNova", "su", "Palo Alto, US", "Reconfigurable dataflow AI systems", ""], ["d-Matrix", "su", "Santa Clara, US", "In-memory compute for inference", ""], ["Positron", "su", "US", "Inference systems for large models", ""], ["EnCharge AI", "su", "Santa Clara, US", "Analog in-memory compute", ""], ["Axelera AI", "su", "Eindhoven, NL", "Edge AI inference chips", ""], ["Hailo", "su", "Tel Aviv, IL", "Edge AI processors", ""]];
+const PCO=[["ASML", "eq", "Veldhoven, NL", "Sole supplier of EUV and High-NA EUV scanners", "ASML"], ["Applied Materials", "eq", "Santa Clara, US", "Deposition, etch, implant and process control", "Applied Materials"], ["Lam Research", "eq", "Fremont, US", "Etch and deposition, key for gate-all-around and 3D NAND", "Lam Research"], ["Tokyo Electron", "eq", "Tokyo, JP", "Coater/developers, etch and deposition", "Tokyo Electron"], ["KLA", "eq", "Milpitas, US", "Inspection and metrology", "KLA"], ["ASM International", "eq", "Almere, NL", "Atomic layer deposition and epitaxy", ""], ["Screen Holdings", "eq", "Kyoto, JP", "Wafer cleaning equipment", ""], ["Kokusai Electric", "eq", "Tokyo, JP", "Batch deposition and treatment furnaces", ""], ["Lasertec", "eq", "Yokohama, JP", "EUV mask inspection", ""], ["Disco", "eq", "Tokyo, JP", "Dicing, grinding and polishing tools", ""], ["BE Semiconductor (Besi)", "eq", "Duiven, NL", "Hybrid-bonding and die-attach tools", ""], ["Onto Innovation", "eq", "Wilmington, US", "Metrology and lithography for advanced packaging", ""], ["Zeiss SMT", "eq", "Oberkochen, DE", "Optics for ASML's EUV scanners", ""], ["Naura", "eq", "Beijing, CN", "China's largest etch and deposition toolmaker", ""], ["AMEC", "eq", "Shanghai, CN", "Plasma etch and MOCVD tools", ""], ["Shin-Etsu Chemical", "eq", "Tokyo, JP", "300 mm silicon wafers and photoresists", ""], ["SUMCO", "eq", "Tokyo, JP", "300 mm silicon wafers", ""], ["Entegris", "eq", "Billerica, US", "Specialty chemicals, filters and wafer handling", ""], ["JSR", "eq", "Tokyo, JP", "Photoresists, including metal-oxide resists for EUV", ""], ["TSMC", "fab", "Hsinchu, TW", "N2 in volume · A16 in 2027 · CoWoS and SoIC packaging", "TSMC"], ["Intel Foundry", "fab", "Santa Clara, US", "18A with PowerVia backside power · 14A with High-NA", "Intel"], ["Samsung Foundry", "fab", "Hwaseong, KR", "SF2 gate-all-around process", ""], ["GlobalFoundries", "fab", "Malta, US", "Specialty nodes, FD-SOI and silicon photonics", "GlobalFoundries"], ["UMC", "fab", "Hsinchu, TW", "22/28 nm and mature-node specialty processes", "UMC"], ["SMIC", "fab", "Shanghai, CN", "China's most advanced logic foundry", "SMIC"], ["Hua Hong", "fab", "Shanghai, CN", "Specialty and power processes · China's second-largest foundry", "Hua Hong"], ["Rapidus", "fab", "Tokyo / Hokkaido, JP", "Japan's 2 nm foundry start-up", ""], ["Tower Semiconductor", "fab", "Migdal HaEmek, IL", "Analog, RF and silicon-photonics foundry", ""], ["PSMC", "fab", "Hsinchu, TW", "Memory and mature-logic foundry", ""], ["Vanguard (VIS)", "fab", "Hsinchu, TW", "Mature-node foundry · joint fab with NXP in Singapore", ""], ["SkyWater Technology", "fab", "Bloomington, US", "US trusted foundry · being acquired by IonQ", ""], ["SK hynix", "mem", "Icheon, KR", "HBM leader · DRAM and HBM booked through 2029", "SK hynix"], ["Samsung Memory", "mem", "Hwaseong, KR", "Largest DRAM maker · HBM4 for Vera Rubin", "Samsung (chips)"], ["Micron", "mem", "Boise, US", "DRAM, NAND and HBM4", "Micron"], ["Kioxia", "mem", "Tokyo, JP", "NAND flash, partnered with Sandisk", "Kioxia"], ["Sandisk", "mem", "Milpitas, US", "NAND flash and SSDs", "Sandisk"], ["Nanya", "mem", "New Taipei, TW", "Specialty and commodity DRAM", "Nanya"], ["Winbond", "mem", "Taichung, TW", "Specialty DRAM and NOR flash", ""], ["CXMT", "mem", "Hefei, CN", "China's leading DRAM maker", ""], ["YMTC", "mem", "Wuhan, CN", "China's leading 3D NAND maker", ""], ["ASE", "pkg", "Kaohsiung, TW", "Largest outsourced assembly and test (with SPIL)", "ASE"], ["Amkor", "pkg", "Tempe, US", "Advanced packaging, building in Arizona", "Amkor"], ["JCET", "pkg", "Jiangyin, CN", "China's largest outsourced packaging house", ""], ["Powertech (PTI)", "pkg", "Hsinchu, TW", "Memory packaging and test", ""], ["Advantest", "pkg", "Tokyo, JP", "SoC and memory test systems", "Advantest"], ["Teradyne", "pkg", "North Reading, US", "Semiconductor test systems and robotics", "Teradyne"], ["Ibiden", "pkg", "Ogaki, JP", "ABF substrates for AI processors", ""], ["Unimicron", "pkg", "Taoyuan, TW", "ABF substrates and PCBs", ""], ["NVIDIA", "acc", "Santa Clara, US", "GPUs, NVLink and rack-scale systems", "NVIDIA"], ["AMD", "acc", "Santa Clara, US", "Instinct accelerators and EPYC CPUs", "AMD"], ["Intel", "acc", "Santa Clara, US", "Xeon CPUs and Gaudi accelerators", "Intel"], ["Google TPU", "acc", "Mountain View, US", "TPU accelerators, cloud only", ""], ["AWS (Annapurna)", "acc", "Seattle, US", "Trainium and Graviton chips", ""], ["Huawei (Ascend)", "acc", "Shenzhen, CN", "Ascend AI accelerators with in-house HBM", ""], ["Cambricon", "acc", "Beijing, CN", "AI accelerators for Chinese data centres", ""], ["Cerebras", "acc", "Sunnyvale, US", "Wafer-scale processors · Nasdaq-listed since May 2026", ""], ["Groq", "acc", "Mountain View, US", "LPU inference chips · technology licensed to NVIDIA", ""], ["Ampere", "acc", "Santa Clara, US", "Arm-based server CPUs", ""], ["Qualcomm", "soc", "San Diego, US", "Snapdragon mobile, PC and automotive SoCs", "Qualcomm"], ["MediaTek", "soc", "Hsinchu, TW", "Dimensity mobile SoCs · ASIC design partner", "MediaTek"], ["Apple", "soc", "Cupertino, US", "A- and M-series SoCs for its own devices", ""], ["Realtek", "soc", "Hsinchu, TW", "Networking, audio and PC peripheral chips", "Realtek"], ["Novatek", "soc", "Hsinchu, TW", "Display drivers and timing controllers", ""], ["UNISOC", "soc", "Shanghai, CN", "Low-cost mobile and IoT SoCs", ""], ["Ambarella", "soc", "Santa Clara, US", "Vision SoCs for cameras and robotics", ""], ["Mobileye", "soc", "Jerusalem, IL", "EyeQ driver-assistance SoCs", ""], ["Texas Instruments", "ana", "Dallas, US", "Analog and embedded processing · acquiring Silicon Labs", "Texas Instruments"], ["Infineon", "ana", "Munich, DE", "Power semiconductors and automotive MCUs", "Infineon"], ["Analog Devices", "ana", "Wilmington, US", "Data converters, sensors and power management", "Analog Devices"], ["NXP", "ana", "Eindhoven, NL", "Automotive processors, MCUs and secure chips", "NXP"], ["STMicroelectronics", "ana", "Geneva, CH", "MCUs, power and sensors", "STMicroelectronics"], ["Renesas", "ana", "Tokyo, JP", "Automotive and industrial MCUs", "Renesas"], ["onsemi", "ana", "Scottsdale, US", "Silicon-carbide power and image sensors", "onsemi"], ["Microchip", "ana", "Chandler, US", "Microcontrollers, FPGAs and analog", "Microchip"], ["Monolithic Power", "ana", "Schaffhausen, CH", "Power modules for AI servers", "Monolithic Power"], ["Lattice", "ana", "Hillsboro, US", "Low-power FPGAs", ""], ["Skyworks", "ana", "Irvine, US", "RF front-end modules", ""], ["Qorvo", "ana", "Greensboro, US", "RF and power solutions", ""], ["Wolfspeed", "ana", "Durham, US", "Silicon-carbide wafers and power devices", ""], ["Silicon Labs", "ana", "Austin, US", "Low-power wireless SoCs", ""], ["Broadcom", "ic", "Palo Alto, US", "Custom AI ASICs, Ethernet switches, co-packaged optics", "Broadcom"], ["Marvell", "ic", "Santa Clara, US", "Custom silicon and optical DSPs", "Marvell"], ["Astera Labs", "ic", "San Jose, US", "PCIe/CXL retimers and Scorpio fabric switches", "Astera Labs"], ["Credo", "ic", "San Jose, US", "Active electrical cables and SerDes", "Credo"], ["Coherent", "ic", "Saxonburg, US", "Optical transceivers and lasers", ""], ["Lumentum", "ic", "San Jose, US", "Lasers and optical components", ""], ["Ayar Labs", "ic", "San Jose, US", "Optical I/O chiplets", ""], ["Lightmatter", "ic", "Boston, US", "Photonic interconnect", ""], ["Cornelis Networks", "ic", "Wayne, US", "Scale-out networking for AI and HPC", ""], ["Xsight Labs", "ic", "Kiryat Gat, IL", "Ethernet switch and DPU silicon", ""], ["Eliyan", "ic", "Santa Clara, US", "Die-to-die chiplet interconnect", ""], ["Synopsys", "eda", "Sunnyvale, US", "EDA and IP · owns Ansys since Jul 2025", "Synopsys"], ["Cadence", "eda", "San Jose, US", "EDA, emulation and IP", "Cadence"], ["Siemens EDA", "eda", "Wilsonville, US", "Calibre signoff and verification", ""], ["Arm", "eda", "Cambridge, UK", "CPU architecture and Neoverse IP · now also sells chips", "Arm"], ["SiFive", "eda", "San Mateo, US", "RISC-V processor IP", ""], ["Andes Technology", "eda", "Hsinchu, TW", "RISC-V processor IP", ""], ["Rambus", "eda", "San Jose, US", "Memory interface chips and IP", ""], ["Empyrean", "eda", "Beijing, CN", "China's largest EDA vendor", ""], ["Etched", "su", "California, US", "Transformer-specific inference ASIC", ""], ["MatX", "su", "California, US", "Chips for large-model training and inference", ""], ["Tenstorrent", "su", "Toronto, CA", "RISC-V CPUs and AI accelerators", ""], ["SambaNova", "su", "Palo Alto, US", "Reconfigurable dataflow AI systems", ""], ["d-Matrix", "su", "Santa Clara, US", "In-memory compute for inference", ""], ["Positron", "su", "US", "Inference systems for large models", ""], ["EnCharge AI", "su", "Santa Clara, US", "Analog in-memory compute", ""], ["Axelera AI", "su", "Eindhoven, NL", "Edge AI inference chips", ""], ["Hailo", "su", "Tel Aviv, IL", "Edge AI processors", ""]];
 let lf="all";
 $("#lf").innerHTML=[["all","All"],...Object.entries(LY)].map(([k,v])=>`<button data-k="${k}" aria-pressed="${k=="all"}">${v}</button>`).join("");
 const revOf=k=>{const t=k&&window.HEAT&&HEAT[k];return t?`$${t.v>=10?t.v.toFixed(1):t.v.toFixed(2)}B<small>${t.g==null?"YoY n/a":(t.g>0?"+":"")+t.g+"% YoY"}</small>`:"—"};
 function rows(){const q=$("#q").value.trim().toLowerCase();const r=PCO.filter(c=>(lf=="all"||c[1]==lf)&&(!q||(c.slice(0,4).join(" ")+" "+LY[c[1]]).toLowerCase().includes(q)));
  $("#rows").innerHTML=r.length?r.map(c=>`<tr><td class="nm">${coLink(c[0])}</td><td><span class="lt">${LY[c[1]]}</span></td><td>${c[2]}</td><td class="rv">${revOf(c[4])}</td><td class="ds">${c[3]}</td></tr>`).join(""):`<tr><td colspan="5" style="color:var(--mu)">No companies match. Try another layer or search term.</td></tr>`;
- $("#cnt").textContent=`${r.length} of ${PCO.length} companies`}
+ $("#cnt").textContent=`${r.length} of ${PCO.length} companies`;$("#lfMap").innerHTML=window.LAYER_D&&LAYER_D[lf]?`<button class="lmc" data-layer="${lf}">Open the ${LY[lf]} map</button>`:""}
 $("#lf").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lf=b.dataset.k;$("#lf").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b));rows()});
 $("#q").addEventListener("input",rows);rows();
 

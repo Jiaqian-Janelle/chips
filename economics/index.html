@@ -60,9 +60,9 @@ nav.bar a[aria-current="true"]{color:var(--te);border-bottom-color:var(--te)}
  <h1>Where the money is in chips: costs, profits and ways in</h1>
  <p class="lead">The business side of Silicon Atlas: which link of the chain makes money, how far a flagship chip's price sits above its build cost, what it costs to enter at each process node, and a calculator comparing three business models: fabless, fabless with in-house packaging, and owning a fab. Every value marked <span class="asm">assumption</span> can be changed in the calculator.</p>
  <div class="find">
-  <div class="panel"><div class="v">80%+</div><p><b>Memory is the most profitable link in 2026.</b> SK hynix posted an 80% operating margin in Q3 and Micron an 86.8% gross margin; HBM capacity is booked into 2029.</p></div>
-  <div class="panel"><div class="v">3–6×</div><p><b>Flagship AI chips sell for 3–6 times what they cost to build.</b> A B200 costs about $6,400 to make and sells for $30–40K; roughly half of the build cost is HBM.</p></div>
-  <div class="panel"><div class="v">−$1.9B</div><p><b>Even giants lose money running fabs.</b> Intel Foundry lost $1.9B in one quarter; Samsung's foundry and LSI units have lost money for years. One 2 nm fab costs about $28B.</p></div>
+  <div class="panel"><div class="v">80%+</div><p><b>Memory is the most profitable link in 2026.</b> SK hynix posted an 80% operating margin in Q3 and Micron an 86.8% gross margin. HBM capacity is booked into 2029.</p></div>
+  <div class="panel"><div class="v">3–6×</div><p><b>Flagship AI chips sell for 3–6 times what they cost to build.</b> A B200 costs about $6,400 to make and sells for $30–40K. Roughly half of the build cost is HBM.</p></div>
+  <div class="panel"><div class="v">−$1.9B</div><p><b>Even giants lose money running fabs.</b> Intel Foundry lost $1.9B in one quarter. Samsung's foundry and LSI units have lost money for years. One 2 nm fab costs about $28B.</p></div>
   <div class="panel"><div class="v">$725M</div><p><b>Design cost is the leading-edge barrier.</b> A large 2 nm chip costs about $725M to design, versus $40–51M at 28 nm, where a multi-project wafer (MPW) run costs $50–150K.</p></div>
  </div>
 </div></header>
@@ -97,18 +97,18 @@ th.n{text-align:right}
 </style>
 <section class="band" id="pools" style="border-top:0">
  <div class="wrap">
-  <h2>Profit pools: memory and GPU design take the largest share; the second-tier foundries and mature nodes lose money</h2>
+  <h2>Profit pools: memory and GPU design take the largest share. The second-tier foundries and mature nodes lose money</h2>
   <div class="grid2">
    <div class="panel">
     <h3>Operating margin, latest quarter</h3>
     <div class="chart" id="opm" data-lk></div>
-    <p class="src" style="margin-top:10px">Operating income ÷ revenue from each company's latest quarterly report (mostly GAAP; Broadcom is company-wide non-GAAP and includes software). Intel Foundry is segment-level.</p>
+    <p class="src" style="margin-top:10px">Operating income ÷ revenue from each company's latest quarterly report (mostly GAAP, with Broadcom shown company-wide on a non-GAAP basis including software). Intel Foundry is segment-level.</p>
    </div>
    <div class="tw scroll"><table class="stack"><thead><tr><th>Company · link</th><th class="n">Quarterly revenue</th><th class="n">Gross margin</th></tr></thead><tbody data-lk id="revT"></tbody></table></div>
   </div>
   <div class="panel" style="margin-top:18px;display:grid;gap:10px">
    <h3>How to read this</h3>
-   <p style="color:#C9D3DB">Today's split is not the norm. Memory is in a price-driven super-cycle; Counterpoint calls it a pricing cycle rather than a volume cycle, with bit shipments up only about 4% in the quarter. Memory has historically swung between large profits and losses. The high margins in GPU and ASIC design and at the leading foundry rest more on technology and ecosystem barriers, which tend to last longer. Packaging and test (ASE) earns the least but is improving quickly, with its advanced-packaging business now above a 30% gross margin.</p>
+   <p style="color:#C9D3DB">Today's split is not the norm. Memory is in a price-driven super-cycle. Counterpoint calls it a pricing cycle rather than a volume cycle, with bit shipments up only about 4% in the quarter. Memory has historically swung between large profits and losses. The high margins in GPU and ASIC design and at the leading foundry rest more on technology and ecosystem barriers, which tend to last longer. Packaging and test (ASE) earns the least but is improving quickly, with its advanced-packaging business now above a 30% gross margin.</p>
   </div>
  </div>
 </section>
@@ -131,12 +131,12 @@ th.n{text-align:right}
 <section class="band" id="teardown">
  <div class="wrap">
   <h2>One flagship AI chip: build cost is only 15–35% of the price, and HBM is about half of the build cost</h2>
-  <p class="lead">Each bar's full length is the selling price (midpoint of the estimated range). Coloured segments are third-party estimates of the manufacturing cost; the hatched segment is the vendor's gross margin. Hover for figures.</p>
+  <p class="lead">Each bar's full length is the selling price (midpoint of the estimated range). Coloured segments are third-party estimates of the manufacturing cost. The hatched segment is the vendor's gross margin. Hover for figures.</p>
   <div class="panel" style="margin-top:22px">
    <div class="stk" id="stk"></div>
    <div class="axis" style="margin-top:8px"><span></span><div><span>$0</span><span>$20K</span><span>$40K</span><span>$60K</span></div></div>
    <div class="leg"><span><i style="background:var(--c1)"></i>Logic die (wafer + yield)</span><span><i style="background:var(--c2)"></i>HBM memory</span><span><i style="background:var(--c3)"></i>Advanced packaging (CoWoS)</span><span><i style="background:var(--c4)"></i>Other (packaging yield loss, parts)</span><span><i style="background:repeating-linear-gradient(135deg,#26323D 0 3px,#1B242D 3px 6px)"></i>Vendor gross margin</span></div>
-   <p class="src" style="margin-top:12px">B200: Silicon Analysts / Epoch AI teardown (~$6,400); price is the midpoint of Jensen Huang's $30–40K. MI355X: Silicon Analysts' $8.5–10K build cost (HBM 55–60%, rest not broken out); price is the midpoint of $25–30K estimates. Rubin: UBS estimate of $9,247 per GPU (HBM4 $4,943, rest not broken out); price is Morgan Stanley's ~$55,000.</p>
+   <p class="src" style="margin-top:12px">B200: Silicon Analysts / Epoch AI teardown (~$6,400). Price is the midpoint of Jensen Huang's $30–40K. MI355X: Silicon Analysts' $8.5–10K build cost (HBM 55–60%, rest not broken out). Price is the midpoint of $25–30K estimates. Rubin: UBS estimate of $9,247 per GPU (HBM4 $4,943, rest not broken out). Price is Morgan Stanley's ~$55,000.</p>
   </div>
   <div class="panel" style="margin-top:14px;display:grid;gap:8px">
    <h3>What it means for a new entrant</h3>
@@ -148,9 +148,9 @@ th.n{text-align:right}
 <section class="band" id="entry">
  <div class="wrap">
   <h2>Cost of entry: each step to a newer node roughly doubles design and mask costs</h2>
-  <p class="lead">Design costs are IBS estimates for a large, complex chip including software and verification; start-ups building smaller chips usually spend far less. Wafer prices are volume prices and vary by customer and volume.</p>
+  <p class="lead">Design costs are IBS estimates for a large, complex chip including software and verification. Start-ups building smaller chips usually spend far less. Wafer prices are volume prices and vary by customer and volume.</p>
   <div class="tw scroll" style="margin-top:22px"><table class="stack"><thead><tr><th>Node</th><th class="n">Design cost</th><th class="n">Mask set</th><th class="n">300 mm wafer</th><th>One fab</th><th>Fab cycle time</th></tr></thead><tbody id="nodeT"></tbody></table></div>
-  <p class="src" style="margin-top:10px">Design: IBS via Tom's Hardware, CSIS and Semiconductor Engineering. Masks and wafers: Silicon Analysts 2026 price tracker, SemiAnalysis. 2 nm wafer: Tom's Hardware / TrendForce. Fabs: IBS (2 nm and 3 nm, 50,000 wafers a month); Nexchip's new Hefei 28/40 nm fab (55,000 wafers a month). Values marked <span class="asm">assumption</span> are interpolated.</p>
+  <p class="src" style="margin-top:10px">Design: IBS via Tom's Hardware, CSIS and Semiconductor Engineering. Masks and wafers: Silicon Analysts 2026 price tracker, SemiAnalysis. 2 nm wafer: Tom's Hardware / TrendForce. Fabs: IBS (2 nm and 3 nm, 50,000 wafers a month). Nexchip's new Hefei 28/40 nm fab (55,000 wafers a month). Values marked <span class="asm">assumption</span> are interpolated.</p>
  </div>
 </section>
 
@@ -179,7 +179,7 @@ details.as summary{cursor:pointer;color:var(--te);min-height:32px}
 <section class="band" id="calc">
  <div class="wrap">
   <h2>Business-model calculator: the same chip as fabless, with in-house packaging, or from your own fab</h2>
-  <p class="lead">Pick a preset or enter your own numbers. Yield uses the Poisson model Y = e<sup>−A·D0</sup>; dies per wafer use the standard formula. Results are gross-profit level only and leave out engineering, sales and other operating costs.</p>
+  <p class="lead">Pick a preset or enter your own numbers. Yield uses the Poisson model Y = e<sup>−A·D0</sup>. Dies per wafer use the standard formula. Results are gross-profit level only and leave out engineering, sales and other operating costs.</p>
   <div class="cg">
    <div class="panel in" id="inp">
     <div class="pre" id="pre" role="group" aria-label="Presets">
@@ -226,7 +226,7 @@ details.as summary{cursor:pointer;color:var(--te);min-height:32px}
    <div class="panel"><span class="tag t1">Very high · cycle peak</span><h3>Memory (DRAM, HBM, NAND)</h3><p class="num">Q3 2026 DRAM revenue ~$200B (Counterpoint)</p><p>Three incumbents (Samsung, SK hynix, Micron) plus China's CXMT. HBM needs through-silicon-via stacking and advanced packaging, a far higher bar than ordinary DRAM. SK hynix expects demand to exceed supply through 2030. Entry means building memory fabs, the most capital-intensive option of all.</p></div>
    <div class="panel"><span class="tag t1">Very high · high barriers</span><h3>AI accelerator design (GPU and ASIC)</h3><p class="num">NVIDIA data centre $107.6B a quarter · Broadcom AI chips $16.7B · AMD data centre $8.5B</p><p>NVIDIA's ~75% gross margin rests on CUDA and whole-rack systems. Broadcom designs custom chips for Google, Meta and OpenAI at a ~75% gross margin, though the HBM it buys in for custom chips dilutes that margin.</p></div>
    <div class="panel"><span class="tag t2">High · winner takes most</span><h3>Leading-edge foundry</h3><p class="num">TSMC $46.7B a quarter · 66.4% gross margin · 2 nm 8% of wafer revenue</p><p>TSMC dominates, and high-performance computing is now 68% of its revenue. In the same market the second and third players (Samsung, Intel) still lose money. Yield is the dividing line.</p></div>
-   <div class="panel"><span class="tag t2">High · sold out</span><h3>Equipment (lithography, etch, deposition, metrology)</h3><p class="num">ASML €11.7B a quarter · 57.5% gross margin</p><p>ASML expects its planned 2027–28 supply to fall short of demand. Each niche is held by one or two suppliers; a newcomer has almost no way in.</p></div>
+   <div class="panel"><span class="tag t2">High · sold out</span><h3>Equipment (lithography, etch, deposition, metrology)</h3><p class="num">ASML €11.7B a quarter · 57.5% gross margin</p><p>ASML expects its planned 2027–28 supply to fall short of demand. Each niche is held by one or two suppliers. A newcomer has almost no way in.</p></div>
    <div class="panel"><span class="tag t3">Medium · improving</span><h3>Packaging and test (OSAT)</h3><p class="num">ASE packaging gross margin 30.6% · advanced packaging &gt;$4B in 2026, expected to double in 2027</p><p>Traditional packaging earns thin margins, but AI-grade advanced packaging is scarce and commands a premium. It is the one manufacturing link a mid-sized investment can still enter.</p></div>
    <div class="panel"><span class="tag t3">Mixed · depends on use case</span><h3>Edge AI, robotics and automotive chips</h3><p class="num">NVIDIA edge segment $8.2B a quarter (PCs, gaming, auto and robotics)</p><p>Jetson Thor modules sell for $1,999–2,999. Functional-safety certification (ISO 26262, IEC 61508) is both the barrier and the moat. Volumes are large, prices low, and customers expect long supply commitments.</p></div>
    <div class="panel"><span class="tag t4">Under pressure · price war</span><h3>Mature-node foundry (28 nm and older)</h3><p class="num">Global mature-node fab utilisation well below 80% (TechInsights)</p><p>A large build-out of Chinese capacity has pushed down prices at 28 nm and above. Modest price rises began in 2026, but inventories are high and competition fierce. Returns on a new mature-node fab are thin.</p></div>
@@ -247,12 +247,12 @@ details.as summary{cursor:pointer;color:var(--te);min-height:32px}
 </style>
 <section class="band" id="path" data-lk>
  <div class="wrap">
-  <h2>Path for a new entrant: go fabless into a niche first; build packaging or fabs only once volume exists</h2>
+  <h2>Path for a new entrant: go fabless into a niche first. Build packaging or fabs only once volume exists</h2>
   <p class="lead">An analytical judgement from the data above, not investment advice. "Buy raw materials, design and manufacture" breaks down like this: the foundry buys the wafer materials, while a fabless company buys finished wafers and memory (HBM or LPDDR), and memory is currently the scarcest and most expensive input.</p>
   <div class="ph">
-   <div class="panel"><div class="st">Stage 1<small>0–12 months</small></div><div><b>Pick the niche, prototype, no big tape-out</b><ul><li>Choose an opening NVIDIA covers lightly: robot edge inference, functional-safety control or sensor fusion</li><li>Prove the architecture and software stack on FPGAs first; software and verification are the two largest design costs</li><li>Validate key blocks on 28/22 nm multi-project wafers (about $50–150K per run)</li></ul></div></div>
-   <div class="panel"><div class="st">Stage 2<small>12–30 months</small></div><div><b>First production chip: fabless on a mature or mid-range node</b><ul><li>12 nm or 7 nm, die area around 100–150 mm², mask set $2–5M</li><li>Outsource packaging and test to ASE or Amkor; let customers supply memory, or sign long-term agreements</li><li>Start ISO 26262 / IEC 61508 process certification early; it is both a barrier and a moat</li></ul></div></div>
-   <div class="panel"><div class="st">Stage 3<small>once volume is steady</small></div><div><b>Consider in-house advanced packaging or chiplet integration</b><ul><li>Advanced packaging is the only manufacturing link that hundreds of millions of dollars can still buy into, and its margins are rising</li><li>Only worthwhile if your own volume fills the line; otherwise outsource</li></ul></div></div>
+   <div class="panel"><div class="st">Stage 1<small>0–12 months</small></div><div><b>Pick the niche, prototype, no big tape-out</b><ul><li>Choose an opening NVIDIA covers lightly: robot edge inference, functional-safety control or sensor fusion</li><li>Prove the architecture and software stack on FPGAs first. Software and verification are the two largest design costs</li><li>Validate key blocks on 28/22 nm multi-project wafers (about $50–150K per run)</li></ul></div></div>
+   <div class="panel"><div class="st">Stage 2<small>12–30 months</small></div><div><b>First production chip: fabless on a mature or mid-range node</b><ul><li>12 nm or 7 nm, die area around 100–150 mm², mask set $2–5M</li><li>Outsource packaging and test to ASE or Amkor. Let customers supply memory, or sign long-term agreements</li><li>Start ISO 26262 / IEC 61508 process certification early. It is both a barrier and a moat</li></ul></div></div>
+   <div class="panel"><div class="st">Stage 3<small>once volume is steady</small></div><div><b>Consider in-house advanced packaging or chiplet integration</b><ul><li>Advanced packaging is the only manufacturing link that hundreds of millions of dollars can still buy into, and its margins are rising</li><li>Only worthwhile if your own volume fills the line. Otherwise outsource</li></ul></div></div>
    <div class="panel"><div class="st">Avoid<small>for the foreseeable future</small></div><div><b>Building a leading-edge logic fab or a memory fab</b><ul><li>A 2 nm fab costs about $28B, and Intel and Samsung still lose money after decades in the business</li><li>A 28 nm fab starts around $5B, and mature nodes are in a price war</li><li>Switch the robot SoC preset in the calculator to the fab model: your own demand fills only a sliver of one fab</li></ul></div></div>
   </div>
   <div class="risk">
@@ -308,7 +308,7 @@ window.CO_URL={
 "Meta MTIA":"https://ai.meta.com/","Microsoft Maia":"https://www.microsoft.com/","Cambricon":"https://www.cambricon.com/","Kokusai Electric":"https://www.kokusai-electric.com/en/","Screen Holdings":"https://www.screen.co.jp/en/","ASM International":"https://www.asm.com/","Lasertec":"https://www.lasertec.co.jp/en/","SUMCO":"https://www.sumcosi.com/english/","Entegris":"https://www.entegris.com/","JSR":"https://www.jsr.co.jp/jsr/en/","Naura":"https://www.naura.com/","AMEC":"https://www.amec-inc.com/","Zeiss SMT":"https://www.zeiss.com/semiconductor-manufacturing-technology/","Disco":"https://www.disco.co.jp/eg/","BE Semiconductor (Besi)":"https://www.besi.com/","Onto Innovation":"https://ontoinnovation.com/",
 "Tower Semiconductor":"https://towersemi.com/","PSMC":"https://www.powerchip.com/en-global","Vanguard (VIS)":"https://www.vis.com.tw/en/","JCET":"https://www.jcetglobal.com/en/","Powertech (PTI)":"https://www.pti.com.tw/en/","Ibiden":"https://www.ibiden.com/","Unimicron":"https://www.unimicron.com/","Ampere":"https://amperecomputing.com/",
 "Novatek":"https://www.novatek.com.tw/en-global","UNISOC":"https://www.unisoc.com/en/","Ambarella":"https://www.ambarella.com/","Mobileye":"https://www.mobileye.com/","Skyworks":"https://www.skyworksinc.com/","Qorvo":"https://www.qorvo.com/","Wolfspeed":"https://www.wolfspeed.com/","Rambus":"https://www.rambus.com/","Andes Technology":"https://www.andestech.com/en/","Empyrean":"https://www.empyrean.com.cn/en/","Lightmatter":"https://lightmatter.co/",
-"SambaNova":"https://sambanova.ai/","d-Matrix":"https://www.d-matrix.ai/","Axelera AI":"https://axelera.ai/","Hailo":"https://hailo.ai/","EnCharge AI":"https://www.enchargeai.com/","Positron":"https://www.positron.ai/","Xsight Labs":"https://xsightlabs.com/","Eliyan":"https://eliyan.com/","Cornelis Networks":"https://www.cornelisnetworks.com/"};
+"SambaNova":"https://sambanova.ai/","d-Matrix":"https://www.d-matrix.ai/","Axelera AI":"https://axelera.ai/","Hailo":"https://hailo.ai/","EnCharge AI":"https://www.enchargeai.com/","Positron":"https://www.positron.ai/","Xsight Labs":"https://xsightlabs.com/","Eliyan":"https://eliyan.com/","Cornelis Networks":"https://www.cornelisnetworks.com/","Nittobo":"https://www.nittobo.co.jp/eng/","Zeiss SMT":"https://www.zeiss.com/semiconductor-manufacturing-technology/","Ansys":"https://www.ansys.com/","Anthropic":"https://www.anthropic.com/","HiSilicon":"https://www.hisilicon.com/en/","UNISOC":"https://www.unisoc.com/en/","Intel Foundry":"https://www.intel.com/content/www/us/en/foundry/overview.html"};
 /* names that are also ordinary words or too generic to link inside running text */
 window.CO_NOAUTO=new Set([]);
 (function(){
@@ -385,10 +385,10 @@ function calc(){
  const box=(t,s,rows)=>`<article class="mod"><h3>${t}</h3><p class="sub">${s}</p><dl class="kv">${rows.map(([a,b,c])=>`<dt>${a}</dt><dd class="${c||""}">${b}</dd>`).join("")}</dl></article>`;
  const cls=v=>v>=50?"good":v<0?"badv":"";
  $("#mods").innerHTML=
-  box("Fabless","You design; a foundry such as TSMC builds; packaging outsourced",[["Upfront",$M(NRE)],["Unit cost",$M(c1)],["Gross margin",gm(c1).toFixed(0)+"%",cls(gm(c1))],["Gross profit / yr",$M(gp1)],["Payback (gross)",yrs(NRE/gp1)]])+
-  box("In-house packaging","Buy foundry wafers; package and test yourself",[["Upfront",$M(NRE+PC)],["Unit cost",$M(c2)],["Gross margin",gm(c2).toFixed(0)+"%",cls(gm(c2))],["Gross profit / yr",$M(gp2)],["Payback (gross)",yrs((NRE+PC)/gp2)]])+
+  box("Fabless","You design · a foundry such as TSMC builds · packaging outsourced",[["Upfront",$M(NRE)],["Unit cost",$M(c1)],["Gross margin",gm(c1).toFixed(0)+"%",cls(gm(c1))],["Gross profit / yr",$M(gp1)],["Payback (gross)",yrs(NRE/gp1)]])+
+  box("In-house packaging","Buy foundry wafers · package and test yourself",[["Upfront",$M(NRE+PC)],["Unit cost",$M(c2)],["Gross margin",gm(c2).toFixed(0)+"%",cls(gm(c2))],["Gross profit / yr",$M(gp2)],["Payback (gross)",yrs((NRE+PC)/gp2)]])+
   box("Own fab (IDM)","Make everything from the bare wafer up",[["Upfront",$M(NRE+CAP)],["Fixed cost / yr",$M(annual)],["Share of fab you use",(util*100).toFixed(util<.01?2:1)+"%",util<.3?"badv":""],["Wafer cost, fab full",$M(fullW)],["vs foundry price",$M(r.w)],["Unit cost, own use only",$M(cOnly)],["Margin, own use only",gm(cOnly).toFixed(0)+"%",cls(gm(cOnly))],["Unit cost, fab sold out",$M(cFull)],["Margin, fab sold out",gm(cFull).toFixed(0)+"%",cls(gm(cFull))]]);
- $("#calcNote").textContent=`Own-fab column: one ${r.n} fab makes ${(capW/1e3).toFixed(0)}K wafers a year and this product uses ${wafers.toLocaleString()} (${(util*100).toFixed(util<.01?2:1)}%). Serving only yourself, the whole fab's fixed cost lands on those wafers; reaching the fully loaded cost means selling the other ${(100-util*100).toFixed(1)}% of capacity to outside customers, which is running a foundry business. The "sold out" line also assumes TSMC-level yields, which a new fab rarely reaches during ramp-up.`;
+ $("#calcNote").textContent=`Own-fab column: one ${r.n} fab makes ${(capW/1e3).toFixed(0)}K wafers a year and this product uses ${wafers.toLocaleString()} (${(util*100).toFixed(util<.01?2:1)}%). Serving only yourself, the whole fab's fixed cost lands on those wafers. Reaching the fully loaded cost means selling the other ${(100-util*100).toFixed(1)}% of capacity to outside customers, which is running a foundry business. The "sold out" line also assumes TSMC-level yields, which a new fab rarely reaches during ramp-up.`;
 }
 sel.addEventListener("change",()=>{applyNode(sel.value,true);calc()});
 F.forEach(k=>$("#"+k).addEventListener("input",calc));
