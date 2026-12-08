@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Silicon Atlas: how chips are made, what limits them, who builds them and where the money goes. Data as of December 2026.">
+<title>Silicon Atlas</title>
+<meta name="claude:search" content="An animated field guide to how a modern AI chip is made and what is inside it, from specification and RTL through EUV lithography, gate-all-around transistors, advanced packaging and rack-scale systems. Visitors explore exploded 3D views of AMD, NVIDIA and robot chips with data, heat, power and reliability overlays, compare chip architectures and prices, step through a twelve-stage animated pipeline, explore a layered technology stack, read 2026 trends and browse a filterable list of semiconductor companies. Dark, technical look like a die photograph or EDA layout viewer. Also called a semiconductor atlas or chip technology explainer.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+/* VOICE: precise, technical, calm — an engineer's field guide, not a marketing page.
+   IDEA: the page behaves like a die photograph / layout viewer: dark silicon ground, copper wiring, light where signals move.
+   PICTURE: an animated package (compute dies + HBM) in the hero; a 12-stage animated "sand to system" pipeline as the centrepiece.
+   COLOUR and TYPE: graphite silicon ground, cyan for live signal, copper for metal, EUV violet only for light/photonics; Space Grotesk + Inter + JetBrains Mono for data.
+   LAYOUT: sticky section bar like the Physical AI Atlas; full-bleed bands; one reading column of 1240px. */
+:root{color-scheme:dark;--bg:#0A0D11;--p1:#10161C;--p2:#151D25;--ln:#22303B;--ink:#E8EEF2;--mu:#93A1AD;--te:#3DD6C8;--cu:#E8915A;--uv:#A08BFF;--bl:#5FA8E8;--ok:#62D394;--bad:#FF6F6F;
+--fh:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--fb:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--fm:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--fb);overflow-x:clip;-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
+a{color:var(--te)}
+h1,h2,h3{font-family:var(--fh);margin:0;text-wrap:balance;letter-spacing:-.015em;font-weight:600}
+h2{font-size:clamp(28px,3.6vw,42px);line-height:1.08}
+h3{font-size:19px;line-height:1.25}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+.band{padding:clamp(48px,6vw,88px) 0;border-top:1px solid var(--ln)}
+.lead{color:var(--mu);max-width:68ch;font-size:17px}
+.src{font:13px/1.5 var(--fb);color:var(--mu)}
+.chip{display:inline-flex;align-items:center;font-size:13px;line-height:1;padding:6px 10px;border-radius:999px;font-weight:500;white-space:nowrap;border:1px solid transparent}
+.hot{background:rgba(255,111,111,.12);color:#FF9A9A;border-color:rgba(255,111,111,.3)}
+.warm{background:rgba(232,145,90,.12);color:#F2B088;border-color:rgba(232,145,90,.3)}
+.cool{background:rgba(61,214,200,.1);color:var(--te);border-color:rgba(61,214,200,.28)}
+.flat{background:#18212A;color:var(--mu);border-color:var(--ln)}
+.tag{display:inline-block;font-size:13px;padding:4px 9px;border-radius:6px;background:#141C23;border:1px solid var(--ln);color:#C9D3DB;margin:0 6px 6px 0}
+button{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--te);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{position:relative;min-height:min(80vh,660px);display:grid;align-items:end;overflow:hidden;background:radial-gradient(120% 90% at 75% 45%,#0F1A20 0%,var(--bg) 62%)}
+.hero canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,13,17,.96) 0%,rgba(10,13,17,.82) 34%,rgba(10,13,17,0) 62%),linear-gradient(0deg,rgba(10,13,17,.9) 0%,rgba(10,13,17,0) 30%);pointer-events:none}
+.hero .wrap{position:relative;z-index:1;width:100%;padding-block:56px 48px}
+.hero .back{font-size:14px;color:var(--mu);text-decoration:none;display:inline-block;margin-bottom:28px}
+.hero .back:hover{color:var(--ink)}
+.hero h1{font-size:clamp(44px,7vw,80px);line-height:1;font-weight:700;letter-spacing:-.025em}
+.hero .sub{font-family:var(--fh);font-size:clamp(20px,2.4vw,28px);line-height:1.2;margin:14px 0 16px;color:#CFE9E6;max-width:22ch}
+.hero .lead{max-width:50ch}
+.draft{display:inline-flex;gap:8px;align-items:center;margin-top:22px;font-size:13px;color:#C9D3DB;border:1px solid var(--ln);border-radius:999px;padding:6px 12px;background:rgba(16,22,28,.7)}
+@media (max-width:700px){
+ .hero{display:block;min-height:0}
+ .hero canvas{position:relative;height:300px}
+ .hero::after{background:linear-gradient(0deg,var(--bg) 0%,rgba(10,13,17,0) 140px);height:300px}
+ .hero .wrap{padding-block:8px 40px}
+}
+</style>
+<header class="hero" id="top">
+  <canvas id="heroCv" aria-label="Animated drawing of an AI accelerator package: two compute dies surrounded by eight HBM memory stacks, with signals flowing between them" role="img"></canvas>
+  <div class="wrap">
+    <a class="back" href="https://jiaqian-janelle.github.io/">← Jiaqian Zhu (Janelle)</a>
+    <h1>Silicon Atlas</h1>
+    <p class="sub">How a modern AI chip goes from sand to system</p>
+    <p class="lead">An animated field guide to the hardware underneath AI: how a chip is designed, manufactured, packaged and deployed, which technologies decide performance today, and where the industry is moving as of December 2026.</p>
+    <span class="draft">Edition: December 2026 · figures sourced and dated throughout</span>
+  </div>
+</header>
+
+<style>
+nav.bar{position:sticky;top:0;z-index:20;background:rgba(10,13,17,.86);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+nav.bar .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.bar a{flex:none;padding:15px 14px;color:var(--mu);text-decoration:none;font-weight:500;font-size:15px;border-bottom:2px solid transparent;white-space:nowrap}
+nav.bar a:hover{color:var(--ink)}
+nav.bar a[aria-current="true"]{color:var(--te);border-bottom-color:var(--te)}
+</style>
+<nav class="bar" aria-label="Sections"><div class="wrap">
+  <a href="#inside">Inside the chip</a>
+  <a href="#overview">Market</a>
+  <a href="#map">Market map</a>
+  <a href="#challenges">Hard problems</a>
+  <a href="#arch">Chips &amp; prices</a>
+  <a href="#journey">Sand to system</a>
+  <a href="#stack">Technology stack</a>
+  <a href="#trends">Trends</a>
+  <a href="#players">Players</a>
+  <a href="#capital">Capital flows</a>
+  <a href="#policy">Policy</a>
+  <a href="#sources">Sources</a>
+  <a href="economics/" style="color:var(--te)">Chip Economics →</a>
+</div></nav>
+
+<main>
+<style>
+.xg{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;margin-top:30px;align-items:start}
+.xscreen{position:relative;aspect-ratio:900/560;border-radius:14px;border:1px solid var(--ln);background:radial-gradient(90% 80% at 40% 45%,#101A21 0%,#090C10 75%);overflow:hidden}
+.xscreen canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+.seg button{border:1px solid var(--ln);background:var(--p1);border-radius:9px;padding:9px 12px;min-height:44px;cursor:pointer;font-size:14px;text-align:left;line-height:1.25}
+.seg button:hover{border-color:#3A4A57}
+.seg button[aria-pressed="true"]{border-color:var(--te);background:#10201F;color:var(--ink)}
+.seg button small{display:block;color:var(--mu);font-size:12.5px}
+.modes{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;align-items:center}
+.modes button{border:1px solid var(--ln);background:var(--p1);border-radius:999px;padding:8px 14px;min-height:40px;cursor:pointer;font-size:14px}
+.modes button[aria-pressed="true"]{background:var(--te);border-color:var(--te);color:#06211E;font-weight:600}
+.modes .pp{margin-left:auto;border-radius:10px}
+.xp{background:var(--p1);border:1px solid var(--ln);border-radius:14px;padding:20px;display:grid;gap:14px}
+.xp .kick{font-size:14px;color:var(--te);font-weight:600}
+.xp p{color:#D3DCE3}
+.legend2{display:flex;align-items:center;gap:10px;font-size:13px;color:var(--mu)}
+.legend2 i{display:block;height:10px;width:140px;border-radius:5px;background:linear-gradient(90deg,#3B6FB6,#E8B05A,#FF5A4E)}
+@media (max-width:980px){.xg{grid-template-columns:1fr}}
+</style>
+<section class="band" id="inside" style="border-top:0">
+ <div class="wrap">
+  <h2>Inside the chip: three ways the industry builds an AI processor today</h2>
+  <p class="lead" style="margin-top:14px">An exploded view in the style chipmakers use at launch events. Pick a chip, then switch the view to follow data, heat, power and failures through the same package.</p>
+  <div class="xg">
+   <div>
+    <div class="xscreen" id="xscr"><canvas id="xCv" role="img" aria-label="Exploded 3D view of the selected chip package"></canvas></div>
+    <div class="modes" id="xModes" role="group" aria-label="View">
+     <button data-m="explode" aria-pressed="true">Exploded view</button>
+     <button data-m="data">Data flow</button>
+     <button data-m="heat">Heat</button>
+     <button data-m="power">Power delivery</button>
+     <button data-m="rel">Reliability &amp; safety</button>
+     <button class="pp" id="xPlay" aria-label="Pause tour">Pause tour</button>
+    </div>
+   </div>
+   <aside class="xp">
+    <div class="seg" id="xChips" role="group" aria-label="Chip">
+     <button data-c="amd" aria-pressed="true">AMD Instinct MI355X<small>3D chiplets on I/O dies</small></button>
+     <button data-c="nv">NVIDIA Rubin<small>2.5D, two reticle dies</small></button>
+     <button data-c="soc">Robot SoC module<small>Jetson Thor class</small></button>
+    </div>
+    <div id="xInfo" aria-live="polite"></div>
+   </aside>
+  </div>
+  <p class="src" style="margin-top:12px">Geometry is schematic and not to scale; temperatures and currents in the Heat and Power views are illustrative. Specifications are linked in Sources.</p>
+ </div>
+</section>
+
+
+<style>
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:14px;margin-top:32px}
+.kpi{background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:20px;display:grid;gap:8px;align-content:start}
+.kpi .v{font:600 clamp(30px,3.4vw,40px)/1.05 var(--fm);color:var(--te);font-variant-numeric:tabular-nums}
+.kpi .k{font-size:15px;color:#C9D3DB}
+.short{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;margin-top:36px}
+.short .prose{display:grid;gap:14px;font-size:17px;color:#D3DCE3;max-width:66ch}
+.short b{color:var(--ink)}
+.heat{background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:20px;display:grid;gap:12px;align-content:start}
+.heat p{display:grid;grid-template-columns:118px 1fr;gap:10px;align-items:start;font-size:15px;color:#C9D3DB}
+@media (max-width:820px){.short{grid-template-columns:1fr}}
+</style>
+<section class="band" id="overview">
+ <div class="wrap">
+  <h2>AI turned semiconductors into a $1.8 trillion market in 2026, and memory is doing most of the lifting</h2>
+  <div class="kpis">
+   <div class="kpi"><div class="v">$1.8T</div><div class="k">Global chip sales forecast for 2026, up 127% on 2025; WSTS expects about $2.6T in 2027</div><div class="src">WSTS Autumn forecast · 1 Dec 2026</div></div>
+   <div class="kpi"><div class="v">~$200B</div><div class="k">DRAM revenue in Q3 2026 alone, almost 5× a year earlier, driven by price rather than volume</div><div class="src">Counterpoint · 5 Nov 2026</div></div>
+   <div class="kpi"><div class="v">2 nm</div><div class="k">TSMC N2, its first gate-all-around node, in volume since Q4 2025; A16 with backside power now set for 2027</div><div class="src">TSMC · Tom's Hardware · 2026</div></div>
+   <div class="kpi"><div class="v">10</div><div class="k">High-NA EUV scanners running at 4 customers; EXE:5200B hits 135 wafers per hour in acceptance tests</div><div class="src">ASML at SEMICON Taiwan · Sep 2026</div></div>
+  </div>
+  <div class="short">
+   <div class="prose">
+    <p><b>The short version.</b> Every AI model runs on a stack that starts with ultra-pure silicon and ends with a liquid-cooled rack. Performance used to come mainly from shrinking transistors. It now comes from four places at once: <b>new transistor shapes</b> (gate-all-around, backside power), <b>memory bandwidth</b> (HBM stacks beside the compute die), <b>packaging</b> (many dies acting as one chip) and <b>system design</b> (racks wired as one giant accelerator).</p>
+    <p>Money follows the bottlenecks. In 2026 that means memory first, then advanced packaging and leading-edge foundry capacity, with photonics and custom accelerators heating up behind them.</p>
+   </div>
+   <div class="heat">
+    <h3>Where the pressure is</h3>
+    <p><span class="chip hot">Super-cycle</span><span>Memory: DRAM and HBM prices, HBM4 ramp for next-gen GPUs</span></p>
+    <p><span class="chip hot">Very hot</span><span>Leading-edge logic: 2 nm capacity, backside power, High-NA</span></p>
+    <p><span class="chip warm">Bottleneck</span><span>Advanced packaging: interposers, hybrid bonding, substrates</span></p>
+    <p><span class="chip warm">Heating up</span><span>Co-packaged optics and custom AI accelerators</span></p>
+    <p class="src" style="display:block">Ratings are an editorial assessment based on the margins, capex and supply data on this page.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+.mm-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.2fr);gap:18px;margin-top:28px;align-items:start}
+#coMap{aspect-ratio:16/10}@media (max-width:640px){#coMap{aspect-ratio:3/4}}
+.tm{position:relative;width:100%;border-radius:10px;overflow:hidden;background:#0B1015;border:1px solid var(--ln)}
+.tm .t{position:absolute;box-sizing:border-box;border:1px solid #0A0D11;padding:6px 7px;overflow:hidden;color:#06141A;cursor:default;transition:filter .15s}
+.tm .t:hover,.tm .t:focus{filter:brightness(1.15);outline:none;z-index:2}
+.tm .t b{display:block;font-size:13px;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm .t span{display:block;font-size:12px;line-height:1.25;font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm .t.dk{color:#E8EEF2}
+.tm .gl{position:absolute;z-index:3;box-sizing:border-box;font-size:11.5px;line-height:20px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#C9D3DB;background:#0A0D11;padding:0 8px;pointer-events:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tm .gb{position:absolute;z-index:2;border:2px solid #0A0D11;pointer-events:none}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--mu);margin-top:10px}
+.lg i{display:inline-block;width:22px;height:12px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.tip{position:fixed;z-index:60;pointer-events:none;background:#0B1116;border:1px solid #33424F;border-radius:8px;padding:8px 10px;font-size:13px;max-width:280px;box-shadow:0 8px 24px rgba(0,0,0,.5);display:none;line-height:1.45}
+@media (max-width:900px){.mm-g{grid-template-columns:1fr}}
+</style>
+<section class="band" id="map">
+ <div class="wrap">
+  <h2>The market map: memory and AI compute account for most of 2026's growth</h2>
+  <p class="lead" style="margin-top:14px">Left: the 2026 market by product category. Right: the largest listed chip companies by layer of the supply chain, with tile area set by latest-quarter revenue and colour by year-on-year growth. Hover or focus a tile for figures.</p>
+  <div class="mm-g">
+   <div>
+    <h3 style="margin-bottom:10px">2026 market by product ($1.8T)</h3>
+    <div class="tm" id="segMap" style="aspect-ratio:1/1.15"></div>
+    <p class="src" style="margin-top:8px">WSTS Autumn 2026 forecast. Micro and analog from 2026 growth rates applied to 2025 actuals; memory and logic back-calculated from WSTS's 2027 forecast ($1.5T+ memory, ~$700B logic, +50% and +49%). Others is the residual.</p>
+   </div>
+   <div>
+    <h3 style="margin-bottom:10px">Company heatmap: latest-quarter revenue and growth</h3>
+    <div class="tm" id="coMap"></div>
+    <div class="lg" id="coLeg"></div>
+    <p class="src" style="margin-top:8px">Latest reported quarter, ended June–October 2026, from company releases. Non-USD figures converted at the rates the companies or their reporters used (KRW ≈ 1,335/$, EUR ≈ $1.15). Intel shown as one company; Samsung is its Device Solutions (chip) division, whose year-ago figure is not on this page.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+
+<style>
+.cg{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:30px}
+.cc{background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:20px;display:grid;gap:10px;align-content:start}
+.cc .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center}
+.cc .big{font:600 30px/1.05 var(--fm);font-variant-numeric:tabular-nums}
+.cc .bl{font-size:14px;color:#B9C4CD}
+.cc h4{margin:4px 0 0;font:600 13px var(--fb);color:var(--mu)}
+.cc ul{margin:0;padding-left:1.1em;color:#C9D3DB;font-size:15px;display:grid;gap:5px}
+.tdp{margin-top:26px;background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:20px;display:grid;gap:10px}
+.br{display:grid;grid-template-columns:150px minmax(0,1fr) 120px;gap:12px;align-items:center;font-size:14px}
+.br .l{color:#C9D3DB;text-align:right}
+.br .t{height:16px;background:#141C23;border-radius:4px;position:relative;overflow:hidden}
+.br .f{position:absolute;inset:0 auto 0 0;border-radius:4px;background:linear-gradient(90deg,#E8B05A,#FF5A4E)}
+.br .r{position:absolute;inset:0 auto 0 0;border-radius:0 4px 4px 0;background:repeating-linear-gradient(45deg,rgba(255,90,78,.55) 0 4px,rgba(255,90,78,.2) 4px 8px)}
+.br .v{font:500 13px var(--fm);white-space:nowrap}
+@media(max-width:560px){.br{grid-template-columns:96px minmax(0,1fr) 84px}}
+</style>
+<section class="band" id="challenges">
+ <div class="wrap">
+  <h2>The four hard problems: heat, energy, reliability and safety now limit chips more than transistor count</h2>
+  <div class="cg">
+   <article class="cc">
+    <div class="ic" style="background:rgba(255,90,78,.12)"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2c0 4-4 5-4 9a4 4 0 0 0 8 0c0-2-1-3-1-4 2 1 3 3 3 5a6 6 0 0 1-12 0c0-5 6-6 6-10z" fill="#FF6F6F"/></svg></div>
+    <h3>Heat</h3>
+    <div class="big" style="color:#FF8A7A">2.3 kW</div>
+    <p class="bl">Reported top power for one Rubin GPU package, up from 1.0–1.4 kW for Blackwell</p>
+    <h4>Why it is hard</h4>
+    <ul><li>Heat concentrates in a few square centimetres; power density now routinely exceeds 1 W/mm²</li><li>HBM next to the hot dies runs near ~100 °C at full power in simulation</li><li>Stacking dies in 3D traps heat in lower tiers, far from the cold plate</li></ul>
+    <h4>What the industry does</h4>
+    <ul><li>Direct liquid cooling: about 33% adoption in 2025, projected 53% in 2026</li><li>Microchannels and two-phase cooling built into the package</li></ul>
+   </article>
+   <article class="cc">
+    <div class="ic" style="background:rgba(61,214,200,.12)"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M11 1 4 11h5l-1 8 7-10h-5z" fill="#3DD6C8"/></svg></div>
+    <h3>Energy efficiency</h3>
+    <div class="big" style="color:var(--te)">132–140 kW</div>
+    <p class="bl">Draw of one GB300 NVL72 rack, about ten times a conventional enterprise rack</p>
+    <h4>Why it is hard</h4>
+    <ul><li>Moving data costs more energy than computing on it, so every millimetre between memory and logic matters</li><li>Power, not chip supply, has become the binding constraint in new data centres</li><li>At ~0.8 V, a 1.4 kW chip pulls roughly 1,750 A through its package</li></ul>
+    <h4>What the industry does</h4>
+    <ul><li>Lower-precision maths (FP8, FP4), HBM beside or on top of logic, 3D bonding</li><li>Backside power delivery and higher-voltage rack power</li></ul>
+   </article>
+   <article class="cc">
+    <div class="ic" style="background:rgba(160,139,255,.14)"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 15h14M5 15V9m5 6V5m5 10v-4" stroke="#A08BFF" stroke-width="2" fill="none" stroke-linecap="round"/></svg></div>
+    <h3>Reliability</h3>
+    <div class="big" style="color:var(--uv)">419</div>
+    <p class="bl">Unexpected interruptions in 54 days of Llama 3 training on 16,384 GPUs, about one every three hours</p>
+    <h4>Why it is hard</h4>
+    <ul><li>About 78% of those interruptions were hardware-related; GPUs ~30%, HBM ~17%</li><li>Silent data corruption returns wrong numbers with no error; Google saw it every week or two in Gemini training</li><li>Thermal cycling fatigues bumps, TSVs and bonds over years of service</li></ul>
+    <h4>What the industry does</h4>
+    <ul><li>ECC, memory page retirement, in-field self-test and fleet screening</li></ul>
+   </article>
+   <article class="cc">
+    <div class="ic" style="background:rgba(98,211,148,.12)"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2 3 5v5c0 4 3 7 7 8 4-1 7-4 7-8V5z" fill="none" stroke="#62D394" stroke-width="2"/><path d="m7 10 2 2 4-4" stroke="#62D394" stroke-width="2" fill="none"/></svg></div>
+    <h3>Safety</h3>
+    <div class="big" style="color:var(--ok)">SIL 3</div>
+    <p class="bl">Capability level of the Functional Safety Island inside NVIDIA's IGX Thor, with its own power, clocks and I/O</p>
+    <h4>Why it is hard</h4>
+    <ul><li>When an AI chip moves a robot or car, a hardware fault can injure people</li><li>Proof needs certified processes, fault analysis (FMEDA) and isolation between safe and unsafe parts</li><li>Standards for AI-driven machines (ISO/IEC TS 22440, ISO 25785-1) are still being written</li></ul>
+    <h4>What the industry does</h4>
+    <ul><li>Lock-step safety cores, independent monitors, ISO 26262 / IEC 61508 / ISO 13849 certification</li></ul>
+   </article>
+  </div>
+  <div class="tdp">
+   <h3>Power per AI chip package keeps climbing</h3>
+   <div id="tdpBars"></div>
+   <p class="src">Rated or reported maximum power. Rubin shows the reported 1.8 kW (Max-Q) to 2.3 kW (Max-P) range.</p>
+  </div>
+ </div>
+</section>
+
+<style>
+.ar{margin-top:30px}
+.ar td.p{font:500 14px var(--fm);white-space:nowrap;color:var(--ink)}
+.ar td .k{display:block;font-size:12.5px;color:var(--mu);font-family:var(--fb);white-space:normal}
+.ar td.a{color:#C9D3DB;min-width:220px}
+.ar tr.g td{background:#0E141A;color:var(--te);font-weight:600;font-size:13px}
+</style>
+<section class="band" id="arch">
+ <div class="wrap">
+  <h2>Mainstream chips, their architecture and what they sell for</h2>
+  <p class="lead" style="margin-top:14px">Most AI chips are never list-priced; figures below are official list prices where they exist and analyst estimates otherwise. What these chips cost to build, who profits along the chain, and a business-model calculator are in the companion page, <a href="economics/">Chip Economics</a>.</p>
+  <div class="tw ar"><table class="stack"><thead><tr><th>Chip</th><th>Architecture</th><th>Process</th><th>Memory</th><th>Power</th><th>Price</th></tr></thead><tbody id="archRows"></tbody></table></div>
+  <p class="src" style="margin-top:12px">"Est." marks analyst estimates; "list" marks the maker's own 1,000-unit price. Google TPUs are cloud-only and not sold as chips.</p>
+ </div>
+</section>
+
+<style>
+.jr{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;margin-top:32px;align-items:start}
+.screen{position:relative;aspect-ratio:16/10;border-radius:14px;border:1px solid var(--ln);background:radial-gradient(110% 100% at 50% 40%,#0F171D 0%,#0A0E12 70%);overflow:hidden}
+.screen canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.ctrl{display:flex;gap:8px;align-items:center;margin-top:12px;flex-wrap:wrap}
+.ctrl button{min-width:44px;height:44px;border-radius:10px;border:1px solid var(--ln);background:var(--p1);cursor:pointer;padding:0 14px;font-size:15px}
+.ctrl button:hover{border-color:#3A4A57}
+.ctrl .ix{font:500 14px var(--fm);color:var(--mu);margin-left:6px}
+.info{background:var(--p1);border:1px solid var(--ln);border-radius:14px;padding:22px;display:grid;gap:16px}
+.info .act{font-size:14px;color:var(--te);font-weight:600}
+.info h3{font-size:clamp(24px,2.4vw,30px)}
+.info .what{color:#D3DCE3}
+.info h4{margin:0 0 8px;font:600 14px var(--fb);color:var(--mu)}
+.nums{display:grid;gap:8px;margin:0}
+.nums div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;border-top:1px solid var(--ln);padding-top:8px;font-size:15px}
+.nums dt{color:#C9D3DB}.nums dd{margin:0;font:500 14px var(--fm);color:var(--ink);text-align:right;white-space:nowrap}
+.front{background:rgba(160,139,255,.08);border:1px solid rgba(160,139,255,.28);border-radius:10px;padding:12px 14px;font-size:15px;color:#DCD5FF}
+.front b{color:#fff;font-weight:600}
+.rail{display:grid;grid-template-columns:5fr 5fr 2.2fr;gap:14px;margin-top:22px}
+.grp{display:grid;gap:8px}
+.grp .gl{font-size:14px;color:var(--mu);font-weight:600}
+.grp .steps{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px}
+.step{position:relative;overflow:hidden;text-align:left;border-radius:9px;border:1px solid var(--ln);background:var(--p1);padding:10px 8px 12px;cursor:pointer;font-size:13.5px;line-height:1.25;min-height:58px;color:#C9D3DB}
+.step:hover{border-color:#3A4A57}
+.step[aria-current="step"]{border-color:var(--te);color:var(--ink);background:#10201F}
+.step .pb{position:absolute;left:0;bottom:0;height:3px;background:var(--te);width:0}
+.step.done{color:var(--ink)}
+.step.done .pb{width:100%;background:rgba(61,214,200,.4)}
+@media (max-width:980px){.jr{grid-template-columns:1fr}.rail{grid-template-columns:1fr}.grp .steps{grid-auto-flow:row;grid-template-columns:repeat(auto-fill,minmax(118px,1fr))}}
+</style>
+<section class="band" id="journey">
+ <div class="wrap">
+  <h2>Sand to system: twelve steps, three months or more in the fab, years in the making</h2>
+  <p class="lead" style="margin-top:14px">Follow one AI accelerator from its first specification to a running rack. Each step plays as an animation; pick any step to jump, or let it run.</p>
+  <div class="jr">
+   <div>
+    <div class="screen" id="scr"><canvas id="jCv" role="img" aria-label="Animation of the current manufacturing step"></canvas></div>
+    <div class="ctrl">
+     <button id="bPrev" aria-label="Previous step">←</button>
+     <button id="bPlay" aria-label="Pause animation">Pause</button>
+     <button id="bNext" aria-label="Next step">→</button>
+     <span class="ix" id="ix"></span>
+    </div>
+   </div>
+   <article class="info" id="info" aria-live="polite"></article>
+  </div>
+  <div class="rail" id="rail"></div>
+  <p class="src" style="margin-top:14px">Animations are schematic and not to scale. Figures are linked in Sources.</p>
+ </div>
+</section>
+
+<style>
+.stk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;margin-top:32px;align-items:start}
+.pyr{display:grid;gap:6px;justify-items:center}
+.slab{width:var(--w);border-radius:8px;border:1px solid var(--ln);background:linear-gradient(180deg,rgba(255,255,255,.04),rgba(255,255,255,0)) ,var(--p1);padding:12px 16px;display:flex;justify-content:space-between;gap:12px;align-items:center;cursor:pointer;text-align:left;min-height:52px;transition:border-color .2s,background .2s}
+.slab:hover{border-color:#3A4A57}
+.slab[aria-pressed="true"]{border-color:var(--c);background:linear-gradient(180deg,color-mix(in srgb,var(--c) 22%,transparent),color-mix(in srgb,var(--c) 6%,transparent)),var(--p1)}
+.slab .nm{font-weight:600;font-size:15px}
+.slab.x{border-style:dashed;width:100%;margin-top:8px;background:transparent}
+.pyr .ax{font-size:13px;color:var(--mu);display:flex;justify-content:space-between;width:100%}
+.det{background:var(--p1);border:1px solid var(--ln);border-radius:14px;padding:22px;display:grid;gap:14px;position:sticky;top:76px}
+.det .who{font-size:15px;color:#C9D3DB}
+.det .who b{color:var(--ink)}
+@media (max-width:900px){.stk{grid-template-columns:1fr}.det{position:static}.slab{width:100%}}
+</style>
+<section class="band" id="stack">
+ <div class="wrap">
+  <h2>The stack: performance is now won in memory, packaging and wiring, not just transistors</h2>
+  <p class="lead" style="margin-top:14px">Read from the foundation up. Select a layer to see its core technologies, what changed in 2026 and who leads it.</p>
+  <div class="stk">
+   <div class="pyr" id="pyr"></div>
+   <aside class="det" id="det" aria-live="polite"></aside>
+  </div>
+ </div>
+</section>
+
+<style>
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin-top:32px}
+.tc{background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:20px;display:grid;gap:10px;align-content:start}
+.tc .ly{font-size:13px;color:var(--te);font-weight:600}
+.tc .tk{color:#D3DCE3}
+.tc ul{margin:0;padding-left:1.1em;color:#B9C4CD;font-size:15px;display:grid;gap:5px}
+</style>
+<section class="band" id="trends">
+ <div class="wrap">
+  <h2>Eight directions the industry is moving in</h2>
+  <p class="lead" style="margin-top:14px">Ordered by strength of evidence. Figures are linked in Sources.</p>
+  <div class="tgrid" id="tgrid"></div>
+ </div>
+</section>
+
+<style>
+.flt{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 14px;align-items:center}
+.flt button{border:1px solid var(--ln);background:var(--p1);padding:9px 14px;border-radius:999px;cursor:pointer;font-size:14px;min-height:40px}
+.flt button[aria-pressed="true"]{background:var(--te);border-color:var(--te);color:#06211E;font-weight:600}
+.flt input{font:16px var(--fb);color:var(--ink);background:var(--p1);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;flex:1 1 240px;min-height:44px}
+.cnt{font:13px var(--fm);color:var(--mu)}
+.tw{border:1px solid var(--ln);border-radius:12px;overflow:hidden;background:var(--p1)}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--ln);vertical-align:top}
+th{font-size:13px;color:var(--mu);font-weight:600;background:#0E141A}
+tr:last-child td{border-bottom:0}
+td.nm{font-weight:600;white-space:nowrap}
+td .lt{font-size:13px;color:var(--te);white-space:nowrap}
+td.ds{color:#B9C4CD}
+@media(max-width:640px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding:10px 14px;border-bottom:1px solid var(--ln)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mu);font-size:13px;font-weight:400}}
+</style>
+<section class="band" id="players">
+ <div class="wrap">
+  <h2>Who builds each layer</h2>
+  <p class="lead" style="margin-top:14px">The leading companies in each layer of the stack. Revenue and growth for the largest are in the market map above.</p>
+  <div class="flt" id="lf" role="group" aria-label="Filter by layer"></div>
+  <div class="flt"><input id="q" type="search" placeholder="Search company or technology" aria-label="Search companies"><span class="cnt" id="cnt"></span></div>
+  <div class="tw"><table class="stack"><thead><tr><th>Company</th><th>Layer</th><th>HQ</th><th>Role</th></tr></thead><tbody id="rows"></tbody></table></div>
+ </div>
+</section>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:26px;margin-top:28px;position:relative}
+.fc{position:relative;display:grid;gap:8px;align-content:start}
+.fc:not(:last-child)::after{content:"";position:absolute;right:-20px;top:42px;width:14px;height:14px;border-top:2px solid #3D5363;border-right:2px solid #3D5363;transform:rotate(45deg)}
+.fc h3{font-size:15px;line-height:1.3;min-height:40px}
+.fc .row{display:grid;gap:3px}
+.fc .row .n{display:flex;justify-content:space-between;gap:8px;font-size:13.5px;color:#C9D3DB}
+.fc .row .n b{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;white-space:nowrap}
+.fc .bar{height:12px;border-radius:0 4px 4px 0;background:var(--c)}
+.fc .tot{font-size:12.5px;color:var(--mu);border-top:1px solid var(--ln);padding-top:6px}
+.cap2{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:18px;margin-top:26px}
+.vc{display:grid;gap:10px}
+.vc .q{display:grid;grid-template-columns:70px minmax(0,1fr) 70px;gap:10px;align-items:center;font-size:14px}
+.vc .q .b{height:18px;border-radius:0 4px 4px 0;background:#1690a8}
+.vc .q .v{font-variant-numeric:tabular-nums;font-weight:600;text-align:right}
+.dl td.d{white-space:nowrap;color:var(--mu);font-variant-numeric:tabular-nums}
+.dl td.v{white-space:nowrap;font-weight:600;font-variant-numeric:tabular-nums;text-align:right}
+.dl .ty{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;background:#18222B;color:#C9D3DB;white-space:nowrap}
+@media (max-width:1000px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}.fc:nth-child(2)::after{display:none}}
+@media (max-width:560px){.flow{grid-template-columns:1fr}.fc::after{display:none}}
+@media (max-width:900px){.cap2{grid-template-columns:1fr}}
+</style>
+<section class="band" id="capital">
+ <div class="wrap">
+  <h2>Capital flows over the past year: cloud capex pays the chip vendors, who pay the foundries, who pay the toolmakers</h2>
+  <p class="lead" style="margin-top:14px">One quarter of the money chain, Q3 2026, on a common scale. Each column lists the largest flows at that stage; the stages overlap and are not additive, because capex also buys buildings, power and networking, and chip vendors sell to many buyers.</p>
+  <div class="flow" id="flow"></div>
+  <p class="src" style="margin-top:12px">Quarterly figures, Q3 2026 or the nearest fiscal quarter. Hyperscaler capex: Microsoft, Alphabet, Amazon and Meta combined ($208.7B). Company figures from earnings releases; ASML converted at EUR ≈ $1.15.</p>
+
+  <div class="cap2">
+   <div class="panel" style="display:grid;gap:12px">
+    <h3>2026 investment commitments</h3>
+    <div class="tw"><table class="stack dl"><thead><tr><th>Who</th><th>What</th><th class="n" style="text-align:right">2026</th></tr></thead><tbody>
+     <tr><td>Microsoft, Alphabet, Amazon, Meta</td><td>Combined capital spending, up 77% on 2025's $410B</td><td class="v">~$725B</td></tr>
+     <tr><td>TSMC</td><td>Capex raised from $52–56B; 70–80% for advanced nodes</td><td class="v">$60–64B</td></tr>
+     <tr><td>Leading Asian chipmakers</td><td>Foundry and memory capex across Korea, Taiwan, Japan, China, +25%</td><td class="v">&gt;$136B</td></tr>
+     <tr><td>SK hynix</td><td>Capex up ~60% year on year; added capacity mainly for HBM</td><td class="v">~$35B</td></tr>
+     <tr><td>Intel</td><td>Capex raised above the initial plan on customer demand</td><td class="v">&gt;$20B</td></tr>
+     <tr><td>Wafer fab equipment (industry)</td><td>Lam Research's estimate of 2026 tool spending</td><td class="v">~mid-$150B</td></tr>
+    </tbody></table></div>
+   </div>
+   <div class="panel vc">
+    <h3>Venture funding into chip start-ups</h3>
+    <div id="vcBars"></div>
+    <p class="src">Semiconductor Engineering quarterly start-up funding reports: about 80 companies funded each quarter. Q2 is reported as "over $6B".</p>
+   </div>
+  </div>
+
+  <h3 style="margin-top:30px">Largest deals and listings, December 2025 to December 2026</h3>
+  <div class="tw" style="margin-top:12px"><table class="stack dl"><thead><tr><th>Date</th><th>Deal</th><th>Type</th><th style="text-align:right">Value</th></tr></thead><tbody id="dealRows"></tbody></table></div>
+  <p class="src" style="margin-top:10px">Values as reported at announcement. OpenAI's supply agreements with NVIDIA, Broadcom and AMD were signed in September–October 2025 and begin delivering in the second half of 2026; they are listed for context.</p>
+ </div>
+</section>
+
+<style>
+.pol{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:22px;margin-top:32px}
+.tl{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.tl li{display:grid;grid-template-columns:92px 1fr;gap:16px;padding:14px 0;border-top:1px solid var(--ln)}
+.tl li:first-child{border-top:0}
+.tl .d{font:600 14px var(--fm);color:var(--cu);white-space:nowrap}
+.tl b{display:block;font-weight:600;margin-bottom:2px}
+.tl span{color:#B9C4CD;font-size:15px}
+.next{align-self:start;background:var(--p1);border:1px solid var(--ln);border-radius:12px;padding:20px;display:grid;gap:10px;align-content:start}
+.next ul{margin:0;padding-left:1.1em;color:#C9D3DB;display:grid;gap:8px;font-size:15px}
+@media (max-width:860px){.pol{grid-template-columns:1fr}}
+</style>
+<section class="band" id="policy">
+ <div class="wrap">
+  <h2>Policy and the year ahead: governments now shape the map as much as markets do</h2>
+  <div class="pol">
+   <div>
+    <h3 style="margin-bottom:10px">Policy milestones</h3>
+    <ol class="tl">
+     <li><div class="d">Aug 2022</div><div><b>US CHIPS and Science Act</b><span>About $52.7B for US chip manufacturing, research and workforce, including $39B in manufacturing incentives.</span></div></li>
+     <li><div class="d">Oct 2022</div><div><b>US export controls on advanced computing</b><span>Limits on shipping leading AI chips and chipmaking tools to China; tightened again in October 2023.</span></div></li>
+     <li><div class="d">Sep 2023</div><div><b>EU Chips Act in force</b><span>Framework to raise Europe's share of global production and fund pilot lines.</span></div></li>
+     <li><div class="d">Dec 2024</div><div><b>HBM added to US controls</b><span>High-bandwidth memory and more fab equipment brought under export rules; 140 entities added.</span></div></li>
+     <li><div class="d">Aug 2025</div><div><b>US government takes ~10% of Intel</b><span>$8.9B for 433.3 million shares at $20.47; NVIDIA followed with a $5B stake in September.</span></div></li>
+     <li><div class="d">Sep 2026</div><div><b>US government takes GlobalFoundries shares</b><span>GF issued 9.9 million ordinary shares to the US government during the quarter.</span></div></li>
+    </ol>
+   </div>
+   <div class="next">
+    <h3>What to watch in 2027</h3>
+    <ul>
+     <li>TSMC's A16 node, with backside power delivery for AI processors, ramps in 2027; its 2 nm capacity is reported booked into 2028.</li>
+     <li>Memory stays tight: SK hynix says capacity is booked into 2029 and the shortage could last to 2030.</li>
+     <li>ASML expects its planned 2027–28 tool supply to fall short of customer demand.</li>
+     <li>Google's TPU 8t and 8i arrive on TSMC 2 nm in late 2027.</li>
+     <li>Samsung's foundry targets a return to profit around 2027–28.</li>
+    </ul>
+   </div>
+  </div>
+ </div>
+</section>
+
+<style>
+ol.srcs{margin:24px 0 0;padding-left:1.4em;display:grid;gap:8px;font-size:15px;color:#B9C4CD}
+ol.srcs a{word-break:break-word}
+footer{border-top:1px solid var(--ln);padding:28px 0 48px;color:var(--mu);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
+</style>
+<section class="band" id="sources">
+ <div class="wrap">
+  <h2>Sources</h2>
+  <ol class="srcs">
+   <li><a href="https://www.tomshardware.com/news/firm-estimates-a-2nm-chip-now-costs-dollar725-million-to-design">Tom's Hardware: IBS estimates a 2 nm chip costs $725M to design ($314M software, $154M verification)</a></li>
+   <li><a href="https://www.csis.org/analysis/billion-dollar-chip-who-can-afford-design-future">CSIS: The billion-dollar chip ($48M design cost at 28 nm)</a></li>
+   <li><a href="https://siliconanalysts.com/mpw-access-planning-guide/">Silicon Analysts: mask-set cost by node ($10–20M at 3 nm)</a></li>
+   <li><a href="https://newsletter.semianalysis.com/p/the-dark-side-of-the-semiconductor">SemiAnalysis: mask sets and 60+ lithography layers at the leading edge</a></li>
+   <li><a href="https://newsletter.semianalysis.com/p/tsmc-3nm-wafer-shipments-pushed-into">SemiAnalysis: N5 cycle time about three months, longer at N3</a></li>
+   <li><a href="https://aws.amazon.com/about-aws/whats-new/2025/12/amazon-ec2-trn3-ultraservers">AWS: Trainium3 and Trn3 UltraServer specifications</a></li>
+   <li><a href="https://www.techpowerup.com/343581/aws-releases-trainium3-asic-to-ease-reliance-on-nvidia-hardware">TechPowerUp: Trainium3 built on TSMC N3</a></li>
+   <li><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/huawei-ascend-npu-roadmap-examined-company-targets-4-zettaflops-fp4-performance-by-2028-amid-manufacturing-constraints">Tom's Hardware: Huawei Ascend roadmap, 950PR specifications</a></li>
+   <li><a href="https://technews.tw/2025/12/15/huaweis-ascend-950-ai-chip-built-using-smics-n3-process-and-its-self-developed-hbm-architecture-makes-its-debut/">TechNews: Ascend 950 reported on SMIC N+3</a></li>
+   <li><a href="https://www.trendforce.com/news/?p=62555">TrendForce: Fubon Research HBM4 cost estimate, $31–32 per GB</a></li>
+   <li><a href="https://www.trendforce.com/presscenter/news/20260929-13255.html">TrendForce: 2027 HBM blended price forecast +121%</a></li>
+   <li><a href="https://investor.nvidia.com/news/press-release-details/2026/NVIDIA-Announces-Financial-Results-for-Third-Quarter-Fiscal-2027/">NVIDIA: Q3 fiscal 2027 results ($115.8B revenue, $107.6B data centre)</a></li>
+   <li><a href="https://koreajoongangdaily.com/business/sk-hynix-says-dram-hbm-booked-through-2029-as-profit-soars-to-62b/12942008">Korea JoongAng Daily: SK hynix Q3 2026, DRAM and HBM booked through 2029</a></li>
+   <li><a href="https://www.tomshardware.com/tech-industry/big-tech/big-techs-ai-spending-plans-reach-725-billion">Tom's Hardware: big-tech 2026 capex plans reach $725B</a></li>
+   <li><a href="https://semiengineering.com/startup-funding-q3-2026/">Semiconductor Engineering: Startup funding Q3 2026 ($8.5B, 80 companies)</a></li>
+   <li><a href="https://techcrunch.com/2025/12/24/nvidia-acquires-ai-chip-challenger-groq-for-20b-report-says/">TechCrunch: NVIDIA licenses Groq technology, reported $20B</a></li>
+   <li><a href="https://investor.ti.com/node/37826">Texas Instruments: agreement to acquire Silicon Labs (~$7.5B)</a></li>
+   <li><a href="https://thenextweb.com/news/cerebras-ipo-5-55-billion-biggest-tech-2026">The Next Web: Cerebras IPO raises $5.55B</a></li>
+   <li><a href="https://www.semiconductors.org/?p=32087">SIA: October 2026 sales and WSTS Autumn 2026 forecast ($1.8T in 2026, $2.6T in 2027)</a></li>
+   <li><a href="https://anysilicon.com/news/global-semiconductor-market-more-than-doubles-to-usd-1-8-trillion-in-2026-projected-to-reach-usd-2-6-trillion-in-2027/">WSTS Autumn 2026 forecast summary (AnySilicon, 1 Dec 2026)</a></li>
+   <li><a href="https://www.counterpointresearch.com/en/insights/dram-super-cycle-nears-dollar-200b">Counterpoint Research: DRAM super cycle nears $200B (5 Nov 2026)</a></li>
+   <li><a href="https://www.koreaherald.com/article/10915040">Korea Herald: Samsung may have pulled ahead of SK hynix in Q3 HBM sales (Bernstein estimate)</a></li>
+   <li><a href="https://www.tomshardware.com/tech-industry/semiconductors/tsmc-begins-quietly-volume-production-of-2nm-class-chips-first-gaa-transistor-for-tsmc-claims-up-to-15-percent-improvement-at-iso-power">Tom's Hardware: TSMC begins volume production of N2</a></li>
+   <li><a href="https://www.techspot.com/news/110755-tsmc-2nm-n2-process-officially-enters-volume-production.html">TechSpot: N2 performance and power versus N3E</a></li>
+   <li><a href="https://www.tomshardware.com/tech-industry/semiconductors/tsmc-unveils-process-technology-roadmap-through-2029-a12-a13-n2u-announced-a16-slips-to-2027">Tom's Hardware: TSMC roadmap through 2029, A16 slips to 2027</a></li>
+   <li><a href="https://www.techpowerup.com/343323/tsmc-reiterates-node-leadership-shows-progression-from-n2-to-a14">TechPowerUp: A16 speed and power versus N2P</a></li>
+   <li><a href="https://technews.tw/2026/09/01/high-na-euv-moving-towards-the-era-of-high-volume-production/">TechNews: ASML says High-NA EUV is entering high-volume production (SEMICON Taiwan 2026)</a></li>
+   <li><a href="https://www.tomshardware.com/tech-industry/semiconductors/asml-lithograpy-roadmap-examined-from-duv-to-hyper-na">Tom's Hardware: ASML lithography roadmap, from DUV to Hyper-NA</a></li>
+   <li><a href="https://www.tomshardware.com/pc-components/gpus/amd-announces-mi350x-and-mi355x-ai-gpus-claims-up-to-4x-generational-gain-up-to-35x-faster-inference-performance">Tom's Hardware: AMD MI350X / MI355X architecture</a> · <a href="https://www.amd.com/en/products/accelerators/instinct/mi350/mi355x.html">AMD MI355X specifications</a> · <a href="https://www.servethehome.com/amd-dives-deep-on-cdna-4-architecture-and-mi350-accelerator-at-hot-chips-2025/">ServeTheHome: CDNA 4 at Hot Chips 2025</a></li>
+   <li><a href="https://www.amd.com/en/products/rackscale-solutions/helios.html">AMD Helios / MI455X specifications</a> · <a href="https://www.constellationr.com/index%2Ephp/insights/news/amd-makes-case-integrated-helios-ai-stack-new-gpus-cpus">Constellation Research: MI455X 320B transistors</a></li>
+   <li><a href="https://www.techpowerup.com/350947/nvidia-shares-rubin-gpu-deep-dive-and-die-annotation">TechPowerUp: Rubin die annotation, 336B transistors</a> · <a href="https://newsletter.semianalysis.com/i/188150420/rubin">SemiAnalysis: Rubin TDP 1.8–2.3 kW</a> · <a href="https://newsletter.semianalysis.com/p/vera-rubin-extreme-co-design-an-evolution">SemiAnalysis: HBM4 bandwidth</a></li>
+   <li><a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidias-memory-costs-soar-485-percent-latest-ai-systems-now-cost-usd7-8-million-to-build-memory-now-comprises-25-percent-of-the-total-cost-rubin-gpus-a-mere-usd50-000-apiece">Tom's Hardware: Morgan Stanley Rubin $55,000 and Vera $5,000 estimates</a> · <a href="https://siliconanalysts.com/analysis/nvidia-b200-blackwell-cost-breakdown">Silicon Analysts: B200 pricing ($30–40K CEO guidance)</a> · <a href="https://siliconanalysts.com/analysis/mi355x-cost-economics">Silicon Analysts: MI355X price estimates</a></li>
+   <li><a href="https://www.tomshardware.com/pc-components/cpus/amd-drops-an-epyc-usd15-000-256-core-bomb-epyc-9006-zen-6-venice-cpus-get-full-spec-and-pricing-treatment-from-usd700-up-to-usd14-904">Tom's Hardware: EPYC 9006 Venice pricing</a> · <a href="https://techradar.com/pro/amds-256-core-monster-epyc-cpu-is-its-most-expensive-processor-ever-launched-600w-venice-9996-has-1-gb-cache-supports-pcie-6-0-and-mrdimm-both-cutting-edge-enterprise-only-tech-that-probably-wont-come-to-consumers-until-after-2030">TechRadar: EPYC 9996 600 W, 1 GB cache</a></li>
+   <li><a href="https://blogs.nvidia.com/blog/jetson-thor-physical-ai-edge">NVIDIA: Jetson Thor pricing</a> · <a href="https://www.techrepublic.com/article/news-nvidia-thor/">TechRepublic: T4000 $1,999</a> · <a href="https://www.servethehome.com/nvidia-announces-expanded-jetson-thor-lineup-with-mid-range-t3000-and-t2000-modules/">ServeTheHome: Jetson Thor lineup specs</a></li>
+   <li><a href="https://thenextweb.com/news/google-ironwood-tpu-inference-cloud-next">The Next Web: Ironwood GA and TPU 8t/8i</a> · <a href="https://techcrunch.com/2025/04/09/google-unveils-ironwood-a-new-ai-accelerator-chip/">TechCrunch: Ironwood 192 GB</a></li>
+   <li><a href="https://www.wing.vc/content/how-much-does-an-nvidia-nvl72-cost">Wing VC: GB300 NVL72 draws 132–140 kW</a> · <a href="https://xenospectrum.com/en/ai-chip-thermal-bottleneck-stco-cpo-zhbm-2026/">TrendForce via XenoSpectrum: liquid-cooling adoption</a> · <a href="https://semiengineering.com/full-fidelity-thermal-simulation-at-floorplanning-speed-for-2-5d-ai-accelerator-packages/">Semiconductor Engineering: &gt;1 W/mm², HBM near 100 °C</a> · <a href="https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era/">Google: power is a binding constraint</a></li>
+   <li><a href="https://arxiv.org/pdf/2407.21783">Meta: The Llama 3 Herd of Models (reliability section)</a> · <a href="https://arxiv.org/pdf/2603.03736">Breakdown of Llama 3 interruptions by cause</a> · <a href="https://preview.aclanthology.org/landing_page/2025.acl-long.996.pdf">ACL 2025: SDC every week or two in Gemini training</a></li>
+   <li><a href="https://www.allaboutcircuits.com/news/nvidia-first-to-roll-out-full-stack-safety-system-for-physical-ai-in-robotics/">All About Circuits: IGX Thor Functional Safety Island, SIL 3</a> · <a href="https://blogs.nvidia.com/blog/physical-ai-halos-safety/">NVIDIA: Halos and emerging AI safety standards</a></li>
+  </ol>
+ </div>
+</section>
+</main>
+<div class="tip" id="tip" role="tooltip"></div>
+<footer><div class="wrap"><span>Silicon Atlas · part of <a href="https://jiaqian-janelle.github.io/">jiaqian-janelle.github.io</a> · companion to the US Physical AI Atlas and <a href="economics/">Chip Economics</a></span><span>Data as of 7 December 2026</span></div></footer>
+
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<script>
+{
+"use strict";
+const $=s=>document.querySelector(s);
+const RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const K={te:"#3DD6C8",cu:"#E8915A",uv:"#A08BFF",bl:"#5FA8E8",ink:"#E8EEF2",mu:"#93A1AD",ln:"#22303B",ok:"#62D394",bad:"#FF6F6F",si:"#55636F",dk:"#121A22"};
+const MONO='"IBM Plex Sans",system-ui,sans-serif';const CODE='"IBM Plex Mono",ui-monospace,monospace';
+const cl=(x,a=0,b=1)=>Math.min(b,Math.max(a,x));
+const sg=(p,a,b)=>cl((p-a)/(b-a));
+const ez=x=>x<.5?2*x*x:1-((-2*x+2)**2)/2;
+const lerp=(a,b,u)=>a+(b-a)*u;
+const fr=x=>x-Math.floor(x);
+const h2=(i,j)=>fr(Math.sin(i*12.9898+j*78.233)*43758.5453);
+function A(h,a){const n=parseInt(h.slice(1),16);return `rgba(${n>>16&255},${n>>8&255},${n&255},${cl(a)})`}
+let S=1;
+const fz=z=>Math.min(z*1.8,Math.max(z,10.5/S));
+function lab(c,s,x,y,col,z=12,al="left",w=500){c.font=`${w} ${fz(z)}px ${MONO}`;c.fillStyle=col;c.textAlign=al;c.textBaseline="middle";c.fillText(s,x,y)}
+function rr(c,x,y,w,h,r){c.beginPath();if(c.roundRect)c.roundRect(x,y,w,h,r);else c.rect(x,y,w,h)}
+function rnd(seed){let x=seed;return()=>{x=(x*1664525+1013904223)%4294967296;return x/4294967296}}
+function mk(cv,VW,VH,cover,fx){
+ const c=cv.getContext("2d");const o={c};
+ function rs(){const r=cv.getBoundingClientRect();const d=Math.min(2,window.devicePixelRatio||1);o.d=d;cv.width=Math.max(1,Math.round(r.width*d));cv.height=Math.max(1,Math.round(r.height*d));
+  if(cover){o.s=Math.max(r.width/VW,r.height/VH);o.ox=cl(r.width/2-fx*o.s,r.width-VW*o.s,0);o.oy=(r.height-VH*o.s)/2}
+  else{o.s=Math.min(r.width/VW,r.height/VH);o.ox=(r.width-VW*o.s)/2;o.oy=(r.height-VH*o.s)/2}}
+ o.begin=()=>{c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,cv.width,cv.height);c.setTransform(o.s*o.d,0,0,o.s*o.d,o.ox*o.d,o.oy*o.d);S=o.s};
+ const ro=new ResizeObserver(rs);ro.observe(cv);rs();return o;
+}
+function dot(c,x,y,r,col){c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.fillStyle=col;c.fill()}
+function glow(c,x,y,r,col,a){const g=c.createRadialGradient(x,y,0,x,y,r);g.addColorStop(0,A(col,a));g.addColorStop(1,A(col,0));c.fillStyle=g;c.fillRect(x-r,y-r,2*r,2*r)}
+function line(c,pts,col,w=1){c.beginPath();c.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<pts.length;i++)c.lineTo(pts[i][0],pts[i][1]);c.strokeStyle=col;c.lineWidth=w;c.stroke()}
+function polyAt(pts,u){let L=0;const seg=[];for(let i=1;i<pts.length;i++){const l=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]);seg.push(l);L+=l}
+ let d=u*L,out=[pts[0]];for(let i=1;i<pts.length;i++){if(d>=seg[i-1]){out.push(pts[i]);d-=seg[i-1]}else{const k=d/seg[i-1];out.push([lerp(pts[i-1][0],pts[i][0],k),lerp(pts[i-1][1],pts[i][1],k)]);break}}return out}
+function dieGrid(c,x,y,w,h,cols,rows,t,a,col){const cw=w/cols,ch=h/rows;for(let i=0;i<cols;i++)for(let j=0;j<rows;j++){const v=.5+.5*Math.sin(t*2.2-(i+j)*.55+h2(i,j)*2);c.fillStyle=A(col,(.1+.42*v)*a);c.fillRect(x+i*cw+1,y+j*ch+1,cw-2,ch-2)}}
+
+/* ---------------- HERO ---------------- */
+const H=mk($("#heroCv"),1400,600,true,1000);
+const HR=rnd(7),hRoutes=[];
+for(let i=0;i<34;i++){const y=Math.round(HR()*560/14)*14+20,x0=Math.round(HR()*700/14)*14,x1=x0+140+HR()*520,y1=Math.round(HR()*560/14)*14+20;hRoutes.push([[x0,y],[x1,y],[x1,y1]])}
+function hero(t){
+ const c=H.c;H.begin();
+ c.fillStyle=A("#FFFFFF",.05);for(let x=14;x<1400;x+=28)for(let y=14;y<600;y+=28)c.fillRect(x,y,1.2,1.2);
+ hRoutes.forEach((r,i)=>{line(c,r,A(i%3?K.cu:K.te,.09),1.2);const q=polyAt(r,fr(t*.08+i*.137));const e=q[q.length-1];dot(c,e[0],e[1],1.8,A(i%3?K.cu:K.te,.55))});
+ glow(c,1000,300,380,K.te,.12);
+ rr(c,740,90,520,420,10);c.fillStyle="#0F1519";c.fill();c.strokeStyle=A(K.mu,.25);c.lineWidth=1;c.stroke();
+ c.fillStyle=A(K.cu,.35);for(let i=0;i<26;i++){c.fillRect(752+i*19.5,98,6,4);c.fillRect(752+i*19.5,498,6,4)}
+ rr(c,780,140,440,320,6);const g=c.createLinearGradient(780,140,1220,460);g.addColorStop(0,"#1A2630");g.addColorStop(.5,"#243440");g.addColorStop(1,"#18222B");c.fillStyle=g;c.fill();
+ for(const dx of [875,1005]){rr(c,dx,175,120,250,4);c.fillStyle="#0D1418";c.fill();c.strokeStyle=A(K.te,.5);c.stroke();dieGrid(c,dx+6,181,108,104,8,9,t,1,K.te);c.fillStyle=A(K.uv,.35);c.fillRect(dx+6,289,108,18);dieGrid(c,dx+6,311,108,108,8,9,t+1,1,K.te)}
+ for(let s=0;s<2;s++)for(let i=0;i<4;i++){const x=s?1140:795,y=150+i*78;rr(c,x,y,65,70,3);c.fillStyle="#141B21";c.fill();c.strokeStyle=A(K.cu,.65);c.stroke();for(let k=0;k<6;k++){c.fillStyle=A(K.cu,.18+.1*(k%2));c.fillRect(x+6,y+8+k*9.5,53,6)}
+  const sx=s?1140:860,ex=s?1125:875,yy=y+35;for(let k=0;k<3;k++){const u=fr(t*.9+k/3+i*.21+s*.5);dot(c,lerp(sx,ex,u),yy-8+k*8,1.8,A(K.te,.9))}}
+}
+
+/* ---------------- JOURNEY SCENES (virtual 800×500) ---------------- */
+function sSpec(c,p,t){
+ const dp=ez(sg(p,0,.1));
+ rr(c,110,52,580,396,14);c.fillStyle=A("#121A22",dp);c.fill();c.lineWidth=1.5;c.strokeStyle=A(K.te,.35*dp);c.stroke();
+ lab(c,"Reticle-limited die · up to 26 × 33 mm",112,30,A(K.mu,dp),12);
+ const B=[["Tensor / compute array",140,80,330,200,K.te],["L2 SRAM",490,80,180,95,K.uv],["HBM PHY + controller",490,190,180,90,K.cu],["Scale-up I/O",140,300,200,120,K.bl],["PCIe / CXL",360,300,140,120,K.bl],["Mgmt · security",520,300,150,120,K.mu]];
+ const ctr=b=>[b[1]+b[3]/2,b[2]+b[4]/2];
+ const na=ez(sg(p,.62,.8));
+ [[0,1],[0,2],[1,2],[0,3],[0,4],[4,5]].forEach(([i,j],k)=>{const a=ctr(B[i]),b=ctr(B[j]);line(c,[a,[b[0],a[1]],b],A(K.te,.3*na),2);const q=polyAt([a,[b[0],a[1]],b],fr(t*.45+k*.23));const e=q[q.length-1];if(na>0)dot(c,e[0],e[1],3,A(K.te,na))});
+ B.forEach((b,i)=>{const a=ez(sg(p,.08+i*.08,.2+i*.08));if(a<=0)return;const y=b[2]+(1-a)*14;rr(c,b[1],y,b[3],b[4],6);c.fillStyle=A("#0E151B",a);c.fill();c.fillStyle=A(b[5],.1*a);c.fill();c.strokeStyle=A(b[5],.75*a);c.lineWidth=1.4;c.stroke();
+  if(i==0)dieGrid(c,b[1]+10,y+34,b[3]-20,b[4]-44,14,6,t,a,K.te);
+  if(i==1)for(let k=0;k<5;k++){c.fillStyle=A(K.uv,.25*a);c.fillRect(b[1]+10,y+32+k*11,b[3]-20,7)}
+  if(i==2)for(let k=0;k<16;k++){c.fillStyle=A(K.cu,.4*a);c.fillRect(b[1]+12+k*10,y+40,5,36)}
+  if(i==3||i==4)for(let k=0;k<(i==3?14:8);k++){c.fillStyle=A(K.bl,.35*a);c.fillRect(b[1]+12+k*13,y+b[4]-30,8,18)}
+  lab(c,b[0],b[1]+10,y+17,A(K.ink,a),12)});
+ lab(c,"Targets: performance · power · area · cost",400,476,A(K.mu,sg(p,.5,.7)),12,"center");
+}
+const RTL=["module mac_array #(parameter N = 8) (","  input  logic clk, rst_n,","  input  logic [7:0]  a [N], b [N],","  output logic [31:0] acc [N][N]",");","  always_ff @(posedge clk)","    for (int i = 0; i < N; i++)","      for (int j = 0; j < N; j++)","        acc[i][j] <= acc[i][j]","                   + a[i] * b[j];","endmodule"];
+const KW=/\b(module|parameter|input|output|logic|always_ff|posedge|for|int|endmodule)\b/g;
+const RTLC=RTL.map(l=>{const col=Array(l.length).fill(K.ink);let m;KW.lastIndex=0;while((m=KW.exec(l)))for(let k=0;k<m[0].length;k++)col[m.index+k]=K.te;const nr=/\b\d+\b/g;while((m=nr.exec(l)))for(let k=0;k<m[0].length;k++)col[m.index+k]=K.cu;const le=l.indexOf("<=");if(le>=0){col[le]=K.uv;col[le+1]=K.uv}return col});
+const RTLN=RTL.reduce((a,l)=>a+l.length,0);
+function sRTL(c,p,t){
+ rr(c,24,50,404,400,10);c.fillStyle="#0E141A";c.fill();c.strokeStyle=K.ln;c.lineWidth=1;c.stroke();
+ lab(c,"mac_array.sv",40,72,K.mu,12);c.fillStyle=K.ln;c.fillRect(24,90,404,1);
+ c.font=`400 12.5px ${CODE}`;const cw=c.measureText("M").width;let n=Math.floor(RTLN*ez(sg(p,0,.62))),cx=0,cy=0;
+ RTL.forEach((l,li)=>{const y=114+li*29;lab(c,String(li+1).padStart(2," "),36,y,A(K.mu,.6),11);c.font=`400 12.5px ${CODE}`;c.textBaseline="middle";c.textAlign="left";
+  for(let k=0;k<l.length;k++){if(n<=0)break;c.fillStyle=RTLC[li][k];c.fillText(l[k],64+k*cw,y);n--;cx=64+(k+1)*cw;cy=y}});
+ if(p<.66&&fr(t*1.6)<.55){c.fillStyle=K.te;c.fillRect(cx+1,cy-8,2,16)}
+ const a=ez(sg(p,.3,.55));if(a<=0)return;
+ lab(c,"RTL → 8 × 8 systolic array",458,70,A(K.mu,a),12);
+ const x0=470,y0=110,cs=30,g=6;
+ for(let i=0;i<8;i++){c.beginPath();c.moveTo(452,y0+i*(cs+g)+cs/2);c.lineTo(462,y0+i*(cs+g)+cs/2-5);c.lineTo(462,y0+i*(cs+g)+cs/2+5);c.fillStyle=A(K.cu,.8*a);c.fill();
+  c.beginPath();c.moveTo(x0+i*(cs+g)+cs/2,y0-8);c.lineTo(x0+i*(cs+g)+cs/2-5,y0-18);c.lineTo(x0+i*(cs+g)+cs/2+5,y0-18);c.fillStyle=A(K.uv,.8*a);c.fill()}
+ for(let i=0;i<8;i++)for(let j=0;j<8;j++){const v=sg(p,.4,.7)*(.5+.5*Math.sin(t*3.2-(i+j)*.75));rr(c,x0+j*(cs+g),y0+i*(cs+g),cs,cs,4);c.fillStyle=A("#16202A",a);c.fill();c.fillStyle=A(K.te,(.08+.62*v)*a);c.fill();c.strokeStyle=A(K.te,.35*a);c.stroke()}
+ lab(c,"a →",436,y0-14,A(K.cu,a),12,"left");lab(c,"b ↓",x0+8*(cs+g)-4,y0-36,A(K.uv,a),12,"right");
+ lab(c,"MAC cells pass data to",458,420,A(K.mu,a),11);lab(c,"neighbours every clock",458,438,A(K.mu,a),11);
+}
+const SIG=["clk","rst_n","valid","data[7:0]","ready","acc_ok"];
+function sVer(c,p,t){
+ const x0=170,x1=770,w=36,sh=t*42;
+ rr(c,24,40,752,350,10);c.fillStyle="#0E141A";c.fill();c.strokeStyle=K.ln;c.stroke();
+ c.save();c.beginPath();c.rect(x0,44,x1-x0,342);c.clip();
+ const k0=Math.floor(sh/w)-1;
+ for(let k=k0;k<k0+20;k++){const x=x0+k*w-sh;c.fillStyle=A(K.ln,.6);c.fillRect(x,44,1,342)}
+ SIG.forEach((s,i)=>{const y=82+i*52,hi=y-13,lo=y+13;c.strokeStyle=i==0?K.te:i==5?K.ok:i==3?K.cu:K.bl;c.lineWidth=1.6;
+  if(i==3){for(let k=k0;k<k0+20;k++){const x=x0+k*w-sh,v=h2(k,3)>.35;c.beginPath();c.moveTo(x,y);c.lineTo(x+4,hi);c.lineTo(x+w-4,hi);c.lineTo(x+w,y);c.lineTo(x+w-4,lo);c.lineTo(x+4,lo);c.closePath();c.stroke();if(v){c.font=`500 ${Math.min(11,fz(10))}px ${MONO}`;c.fillStyle=K.cu;c.textAlign="center";c.textBaseline="middle";c.fillText(Math.floor(h2(k,9)*256).toString(16).padStart(2,"0"),x+w/2,y)}}return}
+  c.beginPath();let prev=null;
+  for(let k=k0;k<k0+20;k++){const x=x0+k*w-sh;let segs;
+   if(i==0)segs=[[x,hi,x+w/2],[x+w/2,lo,x+w]];
+   else{const v=i==1?1:i==5?1:(h2(k,i)>(i==2?.4:.3)?1:0);segs=[[x,v?hi:lo,x+w]]}
+   for(const sgm of segs){if(prev===null)c.moveTo(sgm[0],sgm[1]);else c.lineTo(sgm[0],sgm[1]);c.lineTo(sgm[2],sgm[1]);prev=sgm[1]}}
+  c.stroke()});
+ c.restore();
+ SIG.forEach((s,i)=>lab(c,s,40,82+i*52,K.ink,12));
+ const cx=560;
+ if(p<.4)lab(c,"Running constrained-random UVM tests…",x0,24,K.mu,12);
+ else if(p<.7){c.fillStyle=A(K.bad,.9);c.fillRect(cx,44,2,342);rr(c,cx+8,330,196,40,6);c.fillStyle="#2A1416";c.fill();c.strokeStyle=K.bad;c.stroke();lab(c,"assertion failed",cx+18,343,K.bad,11);lab(c,"acc overflow · cycle 18,204",cx+18,359,"#FFB4B4",11);lab(c,"Bug found: tracing the failing cycle",x0,24,K.bad,12)}
+ else{c.fillStyle=A(K.ok,.9);c.fillRect(cx,44,2,342);rr(c,cx+8,330,196,40,6);c.fillStyle="#12261B";c.fill();c.strokeStyle=K.ok;c.stroke();lab(c,"fix verified",cx+18,343,K.ok,11);lab(c,"12,480 regressions pass",cx+18,359,"#B7F0CC",11);lab(c,"Regression clean · moving to coverage closure",x0,24,K.ok,12)}
+ const cv=.98*ez(sg(p,0,.96));
+ lab(c,"Functional coverage",x0,404,K.ink,12);rr(c,x0,420,x1-x0-70,16,8);c.fillStyle="#16202A";c.fill();rr(c,x0,420,(x1-x0-70)*cv,16,8);c.fillStyle=K.te;c.fill();lab(c,(cv*100).toFixed(1)+"%",x1,428,K.te,12,"right");
+ lab(c,"Simulation · formal proofs · hardware emulation",40,468,K.mu,12);
+}
+const PR=rnd(42),CELLS=[],ROUTES=[];
+(function(){for(let r=0;r<12;r++){let x=132;while(true){const w=10+PR()*22;if(x+w>668)break;CELLS.push({tx:x,ty:88+r*26,w,ff:PR()<.15,sx:400+(PR()-.5)*360,sy:250+(PR()-.5)*230,d:PR()});x+=w+2+PR()*6}}
+ for(let i=0;i<70;i++){const a=CELLS[Math.floor(PR()*CELLS.length)],b=CELLS[Math.floor(PR()*CELLS.length)];const y1=a.ty+10,y2=b.ty+10,x1=a.tx+a.w/2,x2=b.tx+b.w/2;ROUTES.push({pts:[[x1,y1],[x2,y1],[x2,y2]],col:[K.cu,K.te,K.uv][i%3]})}})();
+const HT=[];(function ht(x,y,l,d,hz){if(d==0)return;const a=hz?[[x-l,y],[x+l,y]]:[[x,y-l],[x,y+l]];HT.push(a);ht(a[0][0],a[0][1],l*.7,d-1,!hz);ht(a[1][0],a[1][1],l*.7,d-1,!hz)})(400,244,150,5,true);
+function sPnR(c,p,t){
+ rr(c,120,76,560,330,6);c.fillStyle="#0E141A";c.fill();c.strokeStyle=A(K.mu,.35);c.stroke();
+ for(let r=0;r<=12;r++){c.fillStyle=A(r%2?K.cu:K.bl,.18);c.fillRect(124,86+r*26,552,1.5)}
+ CELLS.forEach(e=>{const q=ez(sg(p,.06+e.d*.12,.34+e.d*.12));const x=lerp(e.sx,e.tx,q),y=lerp(e.sy,e.ty+3,q);c.fillStyle=A(e.ff?K.cu:K.te,.5);c.fillRect(x,y,e.w,20)});
+ const ct=sg(p,.42,.58);if(ct>0){const n=HT.length*ct;HT.forEach((s,i)=>{if(i>n)return;const u=cl(n-i);line(c,[s[0],[lerp(s[0][0],s[1][0],u),lerp(s[0][1],s[1][1],u)]],A(K.ink,.75),1.4)})}
+ const rv=sg(p,.56,.96)*ROUTES.length;ROUTES.forEach((r,i)=>{const u=cl(rv-i);if(u<=0)return;line(c,polyAt(r.pts,u),A(r.col,.85),1.6)});
+ const ph=p<.42?"Placement: standard cells snap into rows":p<.58?"Clock-tree synthesis: balanced H-tree":"Routing across 15+ metal layers";
+ lab(c,ph,120,50,K.ink,13);
+ lab(c,"■ logic cells",120,432,K.te,11);lab(c,"■ flip-flops",250,432,K.cu,11);lab(c,"— clock",370,432,K.ink,11);lab(c,"— M1 / M2 / M3",460,432,K.uv,11);
+ lab(c,"Netlist in, placed-and-routed layout out (illustrative)",120,466,K.mu,11);
+}
+const HIST=[2,4,7,10,13,22,34,48,60,66,62,54,42,30,20,12,7,4,2,1];
+const CHK=["Static timing, all corners","IR drop & electromigration","Design rule check (DRC)","Layout vs schematic (LVS)","DFM & litho hotspots"];
+function sSign(c,p,t){
+ lab(c,"Timing slack histogram",40,52,K.ink,13);
+ const fix=1-ez(sg(p,.05,.55));
+ HIST.forEach((h,i)=>{const neg=i<5,hh=(neg?h*fix:h)*2.2;c.fillStyle=neg?A(K.bad,.85):A(K.te,.7);c.fillRect(40+i*16,226-hh,13,hh)});
+ c.setLineDash([4,4]);line(c,[[118,70],[118,232]],A(K.ink,.6),1);c.setLineDash([]);
+ lab(c,"slack < 0",40,246,K.bad,11);lab(c,"0",118,246,K.mu,11,"center");lab(c,"met",300,246,K.te,11,"right");
+ CHK.forEach((s,i)=>{const y=290+i*36,th=[.5,.58,.66,.74,.8][i],done=p>th,run=p>th-.25&&!done;
+  if(done){c.beginPath();c.moveTo(44,y);c.lineTo(50,y+6);c.lineTo(62,y-7);c.strokeStyle=K.ok;c.lineWidth=2.4;c.stroke()}
+  else if(run){c.beginPath();c.arc(52,y,7,t*6,t*6+4.4);c.strokeStyle=K.cu;c.lineWidth=2;c.stroke()}
+  else{c.beginPath();c.arc(52,y,7,0,7);c.strokeStyle=A(K.mu,.5);c.lineWidth=1.4;c.stroke()}
+  lab(c,s,74,y,done?K.ink:K.mu,12)});
+ const cx=560,cy=360,hw=124,hh=44,cols=[K.te,K.uv,K.cu,K.cu,K.cu,K.bl,K.ink],nm=["active","gate","M1","M2","M3 … Mx","top metal","pads"];
+ const iso=(u,v,y)=>[cx+(u-v)*hw/2,y+(u+v)*hh/2];
+ nm.forEach((n,i)=>{const a=ez(sg(p,.3+i*.06,.4+i*.06));if(a<=0)return;const y=cy-i*26-(1-a)*40;
+  c.beginPath();const P=[iso(1,-1,y),iso(1,1,y),iso(-1,1,y),iso(-1,-1,y)];c.moveTo(...P[0]);P.slice(1).forEach(q=>c.lineTo(...q));c.closePath();c.fillStyle=A(cols[i],.13*a);c.fill();c.strokeStyle=A(cols[i],.8*a);c.lineWidth=1.2;c.stroke();
+  for(let k=0;k<5;k++){const v=-.7+k*.35;line(c,i%2?[iso(v,-.8,y),iso(v,.8,y)]:[iso(-.8,v,y),iso(.8,v,y)],A(cols[i],.45*a),1)}
+  lab(c,n,cx+hw+14,y,A(cols[i],a),11)});
+ const to=sg(p,.86,.95);if(to>0){rr(c,470,64,250,46,8);c.fillStyle=A("#10201F",to);c.fill();c.strokeStyle=A(K.te,to);c.stroke();lab(c,"TAPE-OUT",490,80,A(K.te,to),13,"left",600);lab(c,"GDSII → mask shop",490,98,A(K.ink,to),11)}
+}
+function sWafer(c,p,t){
+ const gl=.6+.4*Math.sin(t*2);
+ glow(c,210,380,140,K.cu,.25*gl);
+ c.beginPath();c.moveTo(110,356);c.lineTo(110,420);c.quadraticCurveTo(110,446,140,446);c.lineTo(280,446);c.quadraticCurveTo(310,446,310,420);c.lineTo(310,356);c.strokeStyle=A(K.mu,.8);c.lineWidth=3;c.stroke();
+ c.fillStyle=A(K.cu,.55);c.fillRect(113,372,194,60);const mg=c.createLinearGradient(0,364,0,384);mg.addColorStop(0,"#FFD3A8");mg.addColorStop(1,A(K.cu,.6));c.beginPath();c.ellipse(210,372,97,9,0,0,7);c.fillStyle=mg;c.fill();
+ const L=280*ez(sg(p,0,.5)),top=368-L;
+ line(c,[[210,20],[210,Math.max(top,40)]],A(K.mu,.8),3);
+ if(L>2){c.save();const ig=c.createLinearGradient(178,0,242,0);ig.addColorStop(0,"#3C4852");ig.addColorStop(.45,"#A9B6C1");ig.addColorStop(1,"#3C4852");
+  c.beginPath();c.moveTo(204,top);c.lineTo(216,top);c.lineTo(242,top+Math.min(26,L));c.lineTo(242,368);c.lineTo(178,368);c.lineTo(178,top+Math.min(26,L));c.closePath();c.fillStyle=ig;c.fill();c.clip();
+  for(let k=0;k<6;k++){const x=178+fr(k/6+t*.25)*64;c.fillStyle="rgba(255,255,255,.12)";c.fillRect(x,top,2,L)}c.restore()}
+ lab(c,"seed + slow rotation, pulled ↑",224,48,K.mu,11);
+ lab(c,"Czochralski growth · Si melts at 1414 °C",210,474,K.ink,12,"center");
+ const nw=Math.floor(7*ez(sg(p,.5,.85)));
+ if(p>.48){c.setLineDash([5,6]);line(c,[[262,250],[372,300]],A(K.mu,.7),1.2);c.setLineDash([]);lab(c,"slice · lap · polish",262,232,K.mu,11)}
+ for(let i=0;i<nw;i++){const x=400+i*22,y=404-i*13;c.beginPath();c.ellipse(x,y,70,18,0,0,7);const wg=c.createLinearGradient(x-70,y,x+70,y);wg.addColorStop(0,"#2B3640");wg.addColorStop(.4,A(K.te,.55));wg.addColorStop(.6,A(K.uv,.55));wg.addColorStop(1,"#2B3640");c.fillStyle=wg;c.fill();c.strokeStyle="rgba(220,230,238,.55)";c.lineWidth=1;c.stroke()}
+ const bw=ez(sg(p,.72,.95));if(bw>0){const R=85*bw,x=640,y=140;c.beginPath();c.arc(x,y,R,0,7);let g;if(c.createConicGradient){g=c.createConicGradient(t*.4,x,y);["#2C3742",A(K.te,.6),"#3A4652",A(K.uv,.6),"#2C3742",A(K.cu,.45),"#2C3742"].forEach((s,i,a)=>g.addColorStop(i/(a.length-1),s))}else{g=c.createRadialGradient(x,y,0,x,y,R);g.addColorStop(0,"#9AA8B4");g.addColorStop(1,"#2C3742")}c.fillStyle=g;c.fill();c.strokeStyle="rgba(230,238,244,.7)";c.lineWidth=1.5;c.stroke();
+  c.beginPath();c.moveTo(x-5,y+R);c.lineTo(x,y+R-7);c.lineTo(x+5,y+R);c.fillStyle="#0A0E12";c.fill();
+  lab(c,"300 mm wafer · 775 µm thick",640,246,A(K.ink,bw),12,"center");lab(c,"~99.999999999% pure (11N)",640,264,A(K.mu,bw),11,"center")}
+}
+const EP=[[120,330],[250,240],[330,330],[420,110],[520,280],[600,170],[680,410]];
+function mirror(c,i,a){const P=EP[i],a1=Math.atan2(P[1]-EP[i-1][1],P[0]-EP[i-1][0]),a2=Math.atan2(EP[i+1][1]-P[1],EP[i+1][0]-P[0]);const nx=Math.cos(a2)-Math.cos(a1),ny=Math.sin(a2)-Math.sin(a1),l=Math.hypot(nx,ny)||1,tx=-ny/l,ty=nx/l;line(c,[[P[0]-tx*22,P[1]-ty*22],[P[0]+tx*22,P[1]+ty*22]],A(K.ink,.9*a),4)}
+function sEUV(c,p,t){
+ rr(c,36,56,728,428,14);c.fillStyle="#0D1318";c.fill();c.strokeStyle=K.ln;c.stroke();lab(c,"vacuum chamber",50,74,A(K.mu,.8),11);
+ for(let k=0;k<7;k++){const y=200+fr(t*1.1+k/7)*130;if(y<328)dot(c,120,y,2.6,A(K.ink,.75))}
+ const on=Math.sin(t*28)>0;line(c,[[44,330],[114,330]],A(K.bad,on?.95:.25),2);
+ glow(c,120,330,34+6*Math.sin(t*25),K.uv,.85);
+ c.beginPath();c.arc(120,330,42,-1,1);c.strokeStyle=A(K.ink,.7);c.lineWidth=3;c.stroke();
+ const bp=polyAt(EP,ez(sg(p,0,.35)));line(c,bp,A(K.uv,.22),12);c.setLineDash([7,10]);c.lineDashOffset=-t*90;line(c,bp,A(K.uv,.95),2);c.setLineDash([]);
+ [1,2,4,5].forEach(i=>mirror(c,i,sg(p,i*.05,i*.05+.08)));
+ const dx=18*Math.sin(t*1.2);rr(c,360+dx,96,120,12,2);c.fillStyle="#1C2731";c.fill();c.strokeStyle=A(K.ink,.8);c.lineWidth=1;c.stroke();for(let k=0;k<12;k++){c.fillStyle=A(K.cu,.6);c.fillRect(366+dx+k*9.5,99,5,6)}
+ const wx=-dx/4;c.fillStyle="#1A232C";c.fillRect(590,432,180,14);c.beginPath();c.ellipse(680+wx,420,90,18,0,0,7);const wg=c.createLinearGradient(590,0,770,0);wg.addColorStop(0,"#2B3640");wg.addColorStop(.5,A(K.uv,.45));wg.addColorStop(1,"#2B3640");c.fillStyle=wg;c.fill();c.strokeStyle="rgba(220,230,238,.6)";c.stroke();
+ const ix=700,iy=138,R=56,fs=11.5;c.beginPath();c.arc(ix,iy,R,0,7);c.fillStyle="#141C23";c.fill();c.strokeStyle=A(K.mu,.6);c.stroke();
+ let cnt=0;const tot=[];for(let i=-5;i<5;i++)for(let j=-5;j<5;j++){const x=ix+i*fs,y=iy+j*fs;if(Math.hypot(x+fs/2-ix,y+fs/2-iy)<R-8)tot.push([x,y,i,j])}
+ const ex=Math.floor(tot.length*sg(p,.3,.95));tot.forEach(([x,y],k)=>{c.fillStyle=k<ex?A(K.uv,.8):"#1E2832";c.fillRect(x+1,y+1,fs-2,fs-2)});
+ lab(c,"exposure fields",ix,iy+R+14,K.mu,11,"center");
+ lab(c,"tin plasma source",56,382,K.ink,12);lab(c,"13.5 nm EUV light",56,399,K.uv,11);
+ lab(c,"illuminator mirrors",250,206,K.mu,11,"center");
+ lab(c,"reflective reticle (mask)",420,80,K.ink,12,"center");
+ lab(c,"projection optics",420,372,K.mu,11);lab(c,"Mo/Si multilayer mirrors",420,389,K.mu,11);
+ lab(c,"wafer stage",680,464,K.ink,12,"center");
+ const na=sg(p,.6,.75);if(na>0){lab(c,"NA 0.33 → 0.55 (High-NA)",56,112,A(K.ink,na),12);lab(c,"~8 nm resolution, one exposure",56,130,A(K.mu,na),11)}
+}
+function sGAA(c,p,t){
+ const ph=["Epitaxy: alternating Si / SiGe layers","Fin etch: carve the stack into a narrow fin","Channel release: selectively remove SiGe","High-k metal gate wraps all four sides","Gate-all-around nanosheet transistor: on"],pi=p<.3?0:p<.49?1:p<.65?2:p<.9?3:4;
+ lab(c,ph[pi],400,40,pi==4?K.te:K.ink,14,"center",600);
+ const ew=ez(sg(p,.32,.48)),w=lerp(440,160,ew),x0=400-w/2;
+ c.fillStyle="#2A3540";c.fillRect(180,420,440,32);c.fillStyle="#33404C";c.fillRect(x0,400,w,20);
+ if(ew>0){c.fillStyle=A("#24324A",ew*.9);c.fillRect(180,400,x0-180,20);c.fillRect(x0+w,400,620-x0-w,20);lab(c,"oxide isolation",190,410,A(K.mu,ew),10)}
+ const L=[0,1,0,1,0,1],hs=[18,20,18,20,18,20];let y=400;const sheets=[];
+ const rel=sg(p,.5,.64),g=ez(sg(p,.66,.88));
+ if(g>0){rr(c,280,232,240,172,14);c.fillStyle=A(K.uv,.32*g);c.fill();c.strokeStyle=A(K.uv,.85*g);c.lineWidth=1.5;c.stroke()}
+ L.forEach((si,i)=>{const a=ez(sg(p,i*.045,i*.045+.06));y-=hs[i];if(a<=0)return;
+  if(si){sheets.push(y);rr(c,x0,y,w,hs[i],rel*6);const on=p>.9?.35+.3*Math.sin(t*5):0;c.fillStyle=on?A(K.te,.55+on):A("#A9B6C1",a);c.fill();if(g>0){c.strokeStyle=A(K.cu,g);c.lineWidth=2;c.stroke()}}
+  else{c.fillStyle=A(K.cu,.55*a*(1-rel));c.fillRect(x0,y,w,hs[i])}});
+ if(ew>0&&ew<1){c.setLineDash([4,5]);c.strokeStyle=A(K.mu,.5*(1-ew));c.strokeRect(180,286,440,114);c.setLineDash([])}
+ if(sheets.length==3){const a=sg(p,.2,.3);lab(c,"Si sheets × 3",560,sheets[1]+10,A(K.ink,a),12);lab(c,"SiGe (sacrificial)",560,sheets[2]+30,A(K.cu,a*(1-rel)),11);
+  if(g>0){lab(c,"gate metal",560,250,A(K.uv,g),12);lab(c,"high-k dielectric",560,268,A(K.cu,g),11)}}
+ const tl=[["Planar","to 28 nm",130],["FinFET","22 → 3 nm",310],["GAA nanosheet","2 nm era",490],["CFET","research",670]];
+ line(c,[[130,470],[670,470]],A(K.ln,1),2);
+ tl.forEach(([a,b,x],i)=>{const hl=i==2;dot(c,x,470,hl?6:4,hl?K.te:K.mu);lab(c,a,x,452,hl?K.te:K.mu,11,"center",hl?600:500);lab(c,b,x,488,hl?K.ink:A(K.mu,.8),10,"center")});
+}
+const BR=rnd(99),BEOL=[];
+for(let k=0;k<10;k++){const segs=[];let x=70;while(x<590){const l=k%2?6+k*.6:30+BR()*90;segs.push([x,l]);x+=l+(k%2?8+k*2.4:8+BR()*12)}BEOL.push(segs)}
+function sBEOL(c,p,t){
+ const thin=sg(p,.5,.65),b=ez(sg(p,.6,.85));
+ c.fillStyle=A(K.si,.55*(1-.75*thin));c.fillRect(60,330,540,lerp(140,40,thin));
+ c.fillStyle="#141D25";c.fillRect(60,300,540,28);
+ for(let x=68;x<592;x+=16){c.fillStyle=A(K.uv,.85);c.fillRect(x+5,302,4,14);c.fillStyle=A(K.te,.6);c.fillRect(x,318,14,6)}
+ BEOL.forEach((segs,k)=>{const a=ez(sg(p,.02+k*.04,.08+k*.04));if(a<=0)return;const y=288-k*22,th=3+k*.9;const pw=k>=7?(1-sg(p,.55,.75)):0;
+  segs.forEach(([x,l],i)=>{c.fillStyle=pw>0?A(K.bad,.75*a*pw+.0):A(K.cu,.8*a);if(pw<=0||i%2)c.fillStyle=A(K.cu,.8*a);c.fillRect(x,y-th/2,l,th);if(k>0&&i%3==0){c.fillStyle=A(K.cu,.55*a);c.fillRect(x+2,y+th/2,3,22-th)}});
+  if(k%2==0&&a>.9){const seg=segs[Math.floor(h2(k,1)*segs.length)];const u=fr(t*.6+k*.13);dot(c,seg[0]+u*seg[1],y,2.6,K.te)}});
+ if(b>0){[[352,16],[392,24]].forEach(([y,h])=>{c.fillStyle=A(K.cu,.9*b);c.fillRect(60,y,540,h)});
+  for(let x=84;x<590;x+=64){c.fillStyle=A(K.cu,.75*b);c.fillRect(x,326,4,26);if(b>.95){const u=fr(t*.9+x/300);dot(c,x+2,lerp(392,326,u),2.4,"#FFD3A8")}}}
+ lab(c,"signal wiring",620,170,K.ink,12);lab(c,"Cu damascene, 15+ layers",620,188,K.mu,11);
+ lab(c,"transistors",620,313,K.ink,12);
+ if(b>0){lab(c,"power rails",620,372,A(K.cu,b),12);lab(c,"on the back side",620,390,A(K.mu,b),11)}
+ else{lab(c,"silicon substrate",620,380,K.mu,11)}
+ const pw=1-sg(p,.55,.75);if(pw>0&&p>.42){lab(c,"top layers carry power today",620,96,A(K.bad,pw),11)}
+ if(b>0)lab(c,"Backside power: Intel 18A PowerVia · TSMC A16 Super Power Rail (2027)",330,476,A(K.ink,b),11,"center");
+}
+const WAF=[];(function(){const cx=290,cy=250,R=200,s=26;for(let j=0;j<15;j++){const row=[];for(let i=0;i<15;i++){const x=cx-195+i*s,y=cy-195+j*s;const far=Math.max(Math.hypot(x-cx,y-cy),Math.hypot(x+24-cx,y-cy),Math.hypot(x-cx,y+24-cy),Math.hypot(x+24-cx,y+24-cy));if(far<R-3)row.push([x,y])}if(j%2)row.reverse();row.forEach(d=>{const r=Math.hypot(d[0]+12-cx,d[1]+12-cy)/R;const h=h2(d[0],d[1]);d.push(h<.035+Math.max(0,r-.7)*.9?(h2(d[1],d[0])<.5?2:h2(d[1],d[0])<.8?3:4):1);WAF.push(d)})}})();
+function sProbe(c,p,t){
+ const cx=290,cy=250,R=200;c.beginPath();c.arc(cx,cy,R,0,7);c.fillStyle="#141C23";c.fill();c.strokeStyle=A(K.mu,.6);c.lineWidth=1.5;c.stroke();
+ const n=Math.floor(WAF.length*ez(sg(p,0,.92)));const bins=[0,0,0,0,0];
+ WAF.forEach((d,i)=>{let col="#1E2832";if(i<n){bins[d[2]]++;col=d[2]==1?A(K.te,.75):d[2]==2?A(K.bad,.85):d[2]==3?A(K.cu,.85):A(K.uv,.85)}c.fillStyle=col;c.fillRect(d[0],d[1],24,24)});
+ if(n<WAF.length){const d=WAF[n];c.strokeStyle=K.ink;c.lineWidth=2;c.strokeRect(d[0]-2,d[1]-2,28,28);c.setLineDash([3,5]);line(c,[[d[0]+12,40],[d[0]+12,d[1]-2]],A(K.ink,.4),1);c.setLineDash([])}
+ const tp=bins[1]+bins[2]+bins[3]+bins[4];
+ lab(c,"Wafer sort",540,70,K.ink,14,"left",600);
+ lab(c,"dies tested",540,110,K.mu,12);lab(c,`${tp} / ${WAF.length}`,770,110,K.ink,12,"right");
+ lab(c,"yield so far",540,138,K.mu,12);lab(c,tp?(bins[1]/tp*100).toFixed(1)+"%":"—",770,138,K.te,14,"right",600);
+ const BN=[[1,"bin 1 · pass",K.te],[2,"bin 4 · leakage",K.bad],[3,"bin 7 · speed",K.cu],[4,"bin 9 · open/short",K.uv]];
+ BN.forEach(([b,s,col],i)=>{const y=190+i*44;lab(c,s,540,y,K.ink,12);c.fillStyle="#18212A";c.fillRect(540,y+12,230,8);c.fillStyle=col;c.fillRect(540,y+12,230*(tp?bins[b]/WAF.length:0),8)});
+ lab(c,"edge dies fail more often",540,380,K.mu,11);
+ lab(c,"Known-good dies go on to packaging",540,410,K.ink,12);
+}
+function sPkg(c,p,t){
+ const cut=sg(p,0,.2),wa=1-sg(p,.3,.4);
+ if(wa>0){c.beginPath();c.arc(150,250,100,0,7);c.fillStyle=A("#1C2630",wa);c.fill();c.strokeStyle=A(K.mu,.6*wa);c.stroke();
+  for(let i=-4;i<4;i++)for(let j=-4;j<4;j++){const x=150+i*23,y=250+j*23;if(Math.hypot(x+11.5-150,y+11.5-250)<88){c.fillStyle=A(K.te,.45*wa);c.fillRect(x+2,y+2,19,19)}}
+  for(let k=-4;k<=4;k++){const u=cut;line(c,[[150+k*23,150],[150+k*23,150+200*u]],A(K.ink,.55*wa),1);line(c,[[50,250+k*23],[50+200*u,250+k*23]],A(K.ink,.55*wa),1)}
+  lab(c,"dicing",150,372,A(K.mu,wa),11,"center")}
+ const pa=ez(sg(p,.2,.32));
+ rr(c,270,90,380,320,10);c.fillStyle=A("#0F1519",pa);c.fill();c.strokeStyle=A(K.mu,.35*pa);c.stroke();
+ for(let i=0;i<18;i++){c.fillStyle=A(K.cu,.4*pa);c.fillRect(282+i*20.5,98,7,4);c.fillRect(282+i*20.5,398,7,4)}
+ rr(c,305,140,310,220,5);const g=c.createLinearGradient(305,140,615,360);g.addColorStop(0,"#1A2630");g.addColorStop(.5,"#25343F");g.addColorStop(1,"#18222B");c.fillStyle=g;c.globalAlpha=pa;c.fill();c.globalAlpha=1;
+ const dm=ez(sg(p,.24,.36));
+ [[380,"d1"],[465,"d2"]].forEach(([x],k)=>{const sx=k?x:lerp(150,x,dm),sy=k?250-75:lerp(240,175,dm),a=k?dm:Math.max(dm,sg(p,.2,.24));if(a<=0)return;rr(c,sx,sy,75,150,3);c.fillStyle=A("#0D1418",a);c.fill();c.strokeStyle=A(K.te,.6*a);c.stroke();dieGrid(c,sx+4,sy+4,67,142,5,10,t,a,K.te)});
+ for(let s=0;s<2;s++)for(let i=0;i<4;i++){const a=ez(sg(p,.32+i*.03,.42+i*.03));if(a<=0)continue;const x=(s?552:320)+(1-a)*(s?60:-60),y=148+i*52;rr(c,x,y,48,46,3);c.fillStyle=A("#141B21",a);c.fill();c.strokeStyle=A(K.cu,.7*a);c.stroke();for(let k=0;k<4;k++){c.fillStyle=A(K.cu,(.2+.1*(k%2))*a);c.fillRect(x+5,y+6+k*9,38,6)}
+  const br=sg(p,.5,.58);if(br>0){c.fillStyle=A(K.uv,.7*br);c.fillRect(s?540:368,y+14,12,18)}
+  const fl=sg(p,.6,.7);if(fl>0)for(let k=0;k<3;k++){const u=fr(t*1.1+k/3+i*.2+s*.5);dot(c,s?lerp(552,540,u):lerp(368,380,u),y+17+k*6,1.8,A(K.te,fl))}}
+ const ia=sg(p,.38,.46);if(ia>0){lab(c,"HBM4 stack",735,196,A(K.ink,ia),12,"center");rr(c,690,330,90,12,2);c.fillStyle=A(K.bl,.6*ia);c.fill();
+  for(let i=0;i<12;i++){const a=sg(p,.4+i*.022,.44+i*.022);if(a<=0)continue;c.fillStyle=A(K.cu,(.35+.2*(i%2))*a);c.fillRect(690,318-i*10,90,8)}
+  const th=sg(p,.7,.8);[705,735,765].forEach((x,k)=>{c.fillStyle=A(K.te,.6*th);c.fillRect(x-1,206,2,124);if(th>.9)dot(c,x,lerp(330,206,fr(t*.8+k*.3)),2,K.te)});
+  lab(c,"12–16 DRAM dies",735,360,A(K.mu,ia),11,"center");lab(c,"2048-bit I/O",735,378,A(K.mu,ia),11,"center")}
+ lab(c,"Silicon interposer + bridges (CoWoS-L class)",460,432,A(K.ink,sg(p,.5,.6)),12,"center");
+ lab(c,"Next: hybrid bonding < 10 µm pitch · glass-core and panel-level substrates",400,470,A(K.mu,sg(p,.75,.85)),11,"center");
+}
+function sSys(c,p,t){
+ const ghost=(x)=>{rr(c,x,40,130,420,6);c.fillStyle="#0F151A";c.fill();c.strokeStyle=A(K.mu,.3);c.stroke();for(let i=0;i<27;i++){c.fillStyle=A(i>=10&&i<19?K.uv:K.mu,.14);c.fillRect(x+8,46+i*15.4,114,10)}};
+ ghost(60);ghost(610);
+ rr(c,320,30,166,440,8);c.fillStyle="#0E1418";c.fill();c.strokeStyle=A(K.mu,.6);c.lineWidth=1.4;c.stroke();
+ for(let i=0;i<27;i++){const a=ez(sg(p,i*.018,i*.018+.12));if(a<=0)continue;const x=328+(1-a)*300,y=36+i*16,sw=i>=10&&i<19;
+  rr(c,x,y,150,13,2);c.fillStyle=sw?A(K.uv,.2):"#18222C";c.fill();c.strokeStyle=sw?A(K.uv,.7):A(K.ln,1);c.lineWidth=1;c.stroke();
+  if(sw){for(let k=0;k<14;k++)dot(c,x+10+k*10,y+6.5,1.6,A(K.uv,.9))}
+  else{for(let k=0;k<4;k++){const v=.5+.5*Math.sin(t*3+i*.7+k);c.fillStyle=A(K.te,.4+.5*v);c.fillRect(x+8+k*24,y+3,18,7)}c.fillStyle=A(K.bl,.8);c.fillRect(x+110,y+3,24,7)}}
+ const sp=sg(p,.5,.62);if(sp>0){c.fillStyle=A(K.te,.35*sp);c.fillRect(488,36,5,430);for(let k=0;k<6;k++){dot(c,490.5,36+fr(t*.5+k/6)*430,2.4,A(K.te,sp))}}
+ const cool=sg(p,.4,.55);if(cool>0){c.setLineDash([8,8]);c.lineDashOffset=-t*40;line(c,[[300,36],[300,466]],A(K.bl,.85*cool),3);c.lineDashOffset=t*40;line(c,[[309,36],[309,466]],A(K.cu,.85*cool),3);c.setLineDash([])}
+ const op=sg(p,.62,.75);if(op>0){c.setLineDash([6,8]);c.lineDashOffset=-t*70;[150,400].forEach(y=>{line(c,[[190,y],[296,y]],A(K.uv,.9*op),2);line(c,[[494,y],[610,y]],A(K.uv,.9*op),2)});c.setLineDash([])}
+ const lg=[[K.te,"GPU"],[K.bl,"CPU"],[K.uv,"NVLink switch / optics"],[K.cu,"coolant"]];let lx=150;lg.forEach(([col,s])=>{c.fillStyle=col;c.fillRect(lx,483,12,8);lab(c,s,lx+18,487,K.mu,11);lx+=s.length*7.4+46});
+ lab(c,"neighbour rack",125,24,K.mu,11,"center");lab(c,"neighbour rack",675,24,K.mu,11,"center");
+}
+
+const STAGES=[
+ {act:0,n:"Specification & architecture",s:"Spec",d:sSpec,what:"Decide what the chip must do, then split it into blocks. Architects model target workloads and trade off performance, power, area and cost before a line of hardware is written.",core:["PPA + cost targets","Performance modelling","Memory hierarchy","Chiplet partitioning"],nums:[["Max single-die field (0.33 NA)","26 × 33 mm"],["Blackwell transistors (2 dies)","208 billion"]],fr:"<b>Design starts at the rack.</b> Compute, memory and network are now planned together, and chiplets let one product exceed a single reticle."},
+ {act:0,n:"RTL design",s:"RTL",d:sRTL,what:"Engineers describe the hardware's behaviour cycle by cycle in a hardware description language such as SystemVerilog, reusing licensed IP blocks for CPUs, memory controllers and SerDes.",core:["SystemVerilog / VHDL","IP reuse (Arm, RISC-V)","Clock & power domains","High-level synthesis"],nums:[["Design cost, large 2 nm chip","~$725M"],["of which software","~$314M"]],fr:"<b>AI assistants</b> now draft and check RTL inside commercial EDA flows, and open RISC-V cores lower the cost of custom silicon."},
+ {act:0,n:"Verification",s:"Verify",d:sVer,what:"Prove the design does what the specification says before committing millions to masks. Software and verification are the two largest items in a leading-edge chip's design budget.",core:["UVM constrained-random tests","Formal property checking","Hardware emulation","Coverage closure"],nums:[["Verification cost, large 2 nm chip","~$154M"],["Design cost at 28 nm, for scale","~$48M"]],fr:"<b>AI-assisted test generation and debug</b> target the long tail of coverage closure, the slowest part of verification."},
+ {act:0,n:"Synthesis, place & route",s:"Place & route",d:sPnR,what:"Logic synthesis turns RTL into a netlist of standard cells; physical design places those cells in rows, builds a balanced clock tree and routes wires across many metal layers.",core:["Logic synthesis","Floorplanning & placement","Clock-tree synthesis","Detailed routing"],nums:[["Metal layers at leading nodes","15+"],["Transistors in a Rubin GPU","336 billion"]],fr:"<b>Reinforcement-learning optimisers</b> (Synopsys DSO.ai, Cadence Cerebrus) search floorplan and flow settings that used to be tuned by hand."},
+ {act:0,n:"Signoff & tape-out",s:"Signoff",d:sSign,what:"The final layout must meet timing at every voltage and temperature corner, survive IR drop and electromigration, and pass the foundry's design rules. The result is sent to the mask shop.",core:["Static timing analysis","IR drop / EM","DRC & LVS","Mask data prep"],nums:[["Output format","GDSII / OASIS"],["Mask set at 3 nm","$10–20M+"]],fr:"<b>Curvilinear masks</b> written by multi-beam tools improve printability of the smallest features."},
+ {act:1,n:"Silicon wafer",s:"Wafer",d:sWafer,what:"Polysilicon is melted and a single crystal is pulled from the melt (Czochralski method). The ingot is sliced, lapped and polished into mirror-flat wafers.",core:["Czochralski crystal growth","11N-purity silicon","Slicing & CMP polishing","Epitaxial wafers"],nums:[["Wafer diameter","300 mm"],["Thickness","775 µm"],["Silicon melting point","1414 °C"]],fr:"<b>Five suppliers</b> (Shin-Etsu, SUMCO, GlobalWafers, Siltronic, SK Siltron) make most of the world's 300 mm wafers."},
+ {act:1,n:"Lithography",s:"Litho",d:sEUV,what:"Patterns from the mask are projected onto light-sensitive resist. EUV light at 13.5 nm comes from tin droplets hit by a laser, bounced off ultra-smooth Mo/Si mirrors because no lens transmits it.",core:["EUV (0.33 NA)","High-NA EUV (0.55 NA)","Multi-patterning","Computational lithography"],nums:[["EUV wavelength","13.5 nm"],["High-NA systems in use","10 at 4 customers"],["EXE:5200B throughput","135 wafers/h"]],fr:"<b>High-NA EUV</b> has been used in high-volume logic for the first time (ASML, Sep 2026). TSMC is staying on 0.33 NA for A16 and A14."},
+ {act:1,n:"Transistor: etch & deposition",s:"Transistor",d:sGAA,what:"Hundreds of deposition, etch and implant steps build the transistors. At 2 nm the channel is a stack of thin silicon sheets that the gate surrounds on all four sides.",core:["Si/SiGe epitaxy","Selective etch","Atomic layer deposition","High-k metal gate"],nums:[["N2 vs N3E speed (same power)","+10–15%"],["N2 vs N3E power (same speed)","−25–30%"]],fr:"<b>GAA nanosheets</b> are in volume at TSMC N2 since Q4 2025. CFET, stacking n- and p-type transistors, is the next research step."},
+ {act:1,n:"Interconnect & backside power",s:"Wiring",d:sBEOL,what:"Copper wiring is built layer by layer above the transistors (back-end-of-line). New nodes move power delivery to the back of the wafer, freeing the front for signals.",core:["Cu dual damascene","Low-k dielectrics","Backside power delivery","Ru / Mo for tight pitches"],nums:[["A16 vs N2P speed","+8–10%"],["A16 vs N2P power","−15–20%"],["A16 volume","2027"]],fr:"<b>Backside power</b>: Intel 18A PowerVia is in production; TSMC A16 Super Power Rail slipped to 2027 and targets AI processors."},
+ {act:1,n:"Wafer test",s:"Wafer test",d:sProbe,what:"Probe cards touch every die on the finished wafer to test function, leakage and speed. Failing dies are binned and mapped before the wafer is cut.",core:["Probe cards","Parametric & functional test","Binning","Yield learning"],nums:[["Fab cycle time at 5 nm","~3 months"],["Lithography layers, leading edge","60+"]],fr:"<b>Known-good-die</b> testing matters more than ever: one bad chiplet or HBM layer can scrap a whole multi-die package."},
+ {act:2,n:"Advanced packaging",s:"Packaging",d:sPkg,what:"Wafers are diced. Compute dies and HBM stacks are mounted side by side on a silicon interposer (or bridges), then on an organic substrate, so they behave like one very large chip.",core:["CoWoS-S / -L","Hybrid bonding (SoIC)","HBM4 TSV stacks","UCIe chiplet links"],nums:[["HBM4 interface width","2048 bits"],["DRAM dies per stack","12–16"]],fr:"<b>Packaging capacity gates AI supply.</b> Next: sub-10 µm hybrid bonding, logic-on-logic 3D stacks and glass or panel-size substrates."},
+ {act:2,n:"System & rack",s:"System",d:sSys,what:"Packages go onto boards, boards into trays, trays into racks wired as one scale-up domain. Liquid cooling and high-voltage power are part of the design, not afterthoughts.",core:["Scale-up fabric (NVLink)","Liquid cooling","800 V DC power","Co-packaged optics"],nums:[["GPUs per NVLink rack (GB200 NVL72)","72"],["Rack power","100+ kW"]],fr:"<b>The rack is the product.</b> Vendors now design and sell whole racks; optics move into switches to connect racks at lower power."}
+];
+const ACTS=["Design","Fabrication","Packaging & system"];
+
+const J=mk($("#jCv"),800,500,false);
+let cur=0,P=RM?1:0,T=0,play=!RM,hold=0,jVis=true,hVis=true,last=performance.now();
+const rail=$("#rail"),info=$("#info");
+rail.innerHTML=ACTS.map((a,ai)=>`<div class="grp"><div class="gl">${a}</div><div class="steps">${STAGES.map((s,i)=>s.act==ai?`<button class="step" data-i="${i}">${s.s}<span class="pb"></span></button>`:"").join("")}</div></div>`).join("");
+const steps=[...rail.querySelectorAll(".step")];
+function show(i){cur=(i+STAGES.length)%STAGES.length;P=RM?1:0;hold=0;const s=STAGES[cur];
+ info.innerHTML=`<div class="act">${ACTS[s.act]} · step ${cur+1} of ${STAGES.length}</div><h3>${s.n}</h3><p class="what">${s.what}</p>
+ <div><h4>Core technology</h4>${s.core.map(x=>`<span class="tag">${x}</span>`).join("")}</div>
+ <div><h4>Key numbers</h4><dl class="nums">${s.nums.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div>
+ <div class="front">${s.fr}</div>`;
+ steps.forEach((b,k)=>{b.toggleAttribute("aria-current",false);if(k==cur)b.setAttribute("aria-current","step");b.classList.toggle("done",k<cur)});
+ $("#ix").textContent=`${cur+1} / ${STAGES.length}`;
+}
+rail.addEventListener("click",e=>{const b=e.target.closest(".step");if(b){show(+b.dataset.i);if(!RM)setPlay(true)}});
+function setPlay(v){play=v;$("#bPlay").textContent=v?"Pause":"Play";$("#bPlay").setAttribute("aria-label",v?"Pause animation":"Play animation")}
+$("#bPlay").onclick=()=>{if(RM){P=1;return}setPlay(!play)};
+$("#bPrev").onclick=()=>show(cur-1);$("#bNext").onclick=()=>show(cur+1);
+$("#journey").addEventListener("keydown",e=>{if(e.target.matches("input"))return;if(e.key=="ArrowRight"){show(cur+1);e.preventDefault()}if(e.key=="ArrowLeft"){show(cur-1);e.preventDefault()}});
+if(RM)setPlay(false);
+show(0);
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.target.id=="scr")jVis=e.isIntersecting;else hVis=e.isIntersecting}),{threshold:.05});
+io.observe($("#scr"));io.observe($("#heroCv"));
+const DUR=9;
+function frame(now){const dt=Math.min(.05,(now-last)/1000);last=now;
+ if(!RM&&play){T+=dt;if(P<1)P=Math.min(1,P+dt/DUR);else{hold+=dt;if(hold>1.8)show(cur+1)}}
+ if(jVis){J.begin();STAGES[cur].d(J.c,P,RM?2:T)}
+ const pb=steps[cur].querySelector(".pb");pb.style.width=(P*100)+"%";
+ if(hVis&&(!RM||!frame.h)){hero(RM?2:now/1000);frame.h=1}
+ requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+
+
+/* ---------------- INSIDE THE CHIP (exploded isometric view) ---------------- */
+{
+const XS=mk($("#xCv"),900,560,false);
+const SC=3.0,OX=300,OY=262,C30=0.866,GAP=15;
+const PJ=(x,y,z)=>[OX+(x-y)*C30*SC,OY+(x+y)*0.5*SC-z*SC];
+function shade(h,f){const n=parseInt(h.slice(1),16);const r=Math.round((n>>16&255)*f),g=Math.round((n>>8&255)*f),b=Math.round((n&255)*f);return `rgb(${Math.min(255,r)},${Math.min(255,g)},${Math.min(255,b)})`}
+function poly(c,pts,fill,stroke,a=1,lw=1){c.beginPath();c.moveTo(...pts[0]);for(let i=1;i<pts.length;i++)c.lineTo(...pts[i]);c.closePath();c.globalAlpha=a;if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=lw;c.stroke()}c.globalAlpha=1}
+function box(c,x,y,z,w,d,h,col,a=1,top){
+ const t=[PJ(x,y,z+h),PJ(x+w,y,z+h),PJ(x+w,y+d,z+h),PJ(x,y+d,z+h)];
+ poly(c,[PJ(x,y+d,z),PJ(x+w,y+d,z),PJ(x+w,y+d,z+h),PJ(x,y+d,z+h)],shade(col,.62),null,a);
+ poly(c,[PJ(x+w,y,z),PJ(x+w,y+d,z),PJ(x+w,y+d,z+h),PJ(x+w,y,z+h)],shade(col,.45),null,a);
+ poly(c,t,top||shade(col,1),"rgba(255,255,255,.18)",a,.8);
+}
+function heatC(v){v=cl(v);const s=[[59,111,182],[232,176,90],[255,90,78]];const k=v<.5?0:1,u=v<.5?v*2:(v-.5)*2;const a=s[k],b=s[k+1];return `#${[0,1,2].map(i=>Math.round(a[i]+(b[i]-a[i])*u).toString(16).padStart(2,"0")).join("")}`}
+const HBMbox=(x,y,w,d)=>({x,y,w,d,h:5,k:"hbm"});
+const CHIPS={
+ amd:{W:100,D:80,L:[
+  {n:"Organic substrate + BGA",s:"routes power and I/O to the board",b:[{x:0,y:0,w:100,d:80,h:2.5,k:"sub"}],z:0},
+  {n:"Silicon interposer",s:"CoWoS-S: wires between all dies",b:[{x:8,y:6,w:84,d:68,h:1.2,k:"int"}],z:2.5},
+  {n:"2 × I/O die (N6) + 8 × HBM3E",s:"Infinity Cache, HBM PHYs · 288 GB",b:[{x:18,y:23,w:32,d:34,h:1.4,k:"io"},{x:50,y:23,w:32,d:34,h:1.4,k:"io"},...[14,32,50,68].map(x=>HBMbox(x,9,16,12)),...[14,32,50,68].map(x=>HBMbox(x,59,16,12))],z:3.7},
+  {n:"8 × compute die XCD (N3P)",s:"hybrid-bonded on the I/O dies",b:[[20,25],[34,25],[20,40],[34,40],[52,25],[66,25],[52,40],[66,40]].map(([x,y])=>({x,y,w:13,d:14,h:1.2,k:"cmp"})),z:5.1},
+  {n:"Lid + thermal interface",s:"spreads heat to the cold plate",b:[{x:5,y:4,w:90,d:72,h:1.4,k:"lid"}],z:9},
+  {n:"Liquid cold plate",s:"1.4 kW board power",b:[{x:2,y:2,w:96,d:76,h:3,k:"cold"}],z:10.4}]},
+ nv:{W:100,D:80,L:[
+  {n:"Organic substrate + BGA",s:"routes power and I/O to the board",b:[{x:0,y:0,w:100,d:80,h:2.5,k:"sub"}],z:0},
+  {n:"Interposer + bridges",s:"CoWoS-L class",b:[{x:6,y:8,w:88,d:64,h:1.2,k:"int"}],z:2.5},
+  {n:"2 × compute die + 8 × HBM4",s:"two reticle-size dies act as one GPU · 288 GB",b:[{x:30,y:15,w:19,d:50,h:1.6,k:"cmp"},{x:51,y:15,w:19,d:50,h:1.6,k:"cmp"},...[11,25,39,53].map(y=>HBMbox(11,y,15,12)),...[11,25,39,53].map(y=>HBMbox(74,y,15,12))],z:3.7},
+  {n:"Lid + thermal interface",s:"spreads heat to the cold plate",b:[{x:4,y:5,w:92,d:70,h:1.4,k:"lid"}],z:9},
+  {n:"Liquid cold plate",s:"1.8–2.3 kW reported",b:[{x:2,y:2,w:96,d:76,h:3,k:"cold"}],z:10.4}]},
+ soc:{W:100,D:87,L:[
+  {n:"Module PCB",s:"100 × 87 mm, power and connectors",b:[{x:0,y:0,w:100,d:87,h:2,k:"pcb"}],z:0},
+  {n:"SoC package + 4 × LPDDR5X",s:"128 GB unified memory",b:[{x:32,y:24,w:36,d:38,h:1.6,k:"sub"},{x:6,y:8,w:18,d:15,h:1.4,k:"mem"},{x:6,y:64,w:18,d:15,h:1.4,k:"mem"},{x:76,y:8,w:18,d:15,h:1.4,k:"mem"},{x:76,y:64,w:18,d:15,h:1.4,k:"mem"}],z:2},
+  {n:"Thor SoC die",s:"CPU, GPU, vision, safety island",b:[{x:38,y:30,w:24,d:26,h:1.4,k:"soc"}],z:3.6},
+  {n:"Thermal transfer plate",s:"up to 130 W to a heat sink",b:[{x:4,y:4,w:92,d:79,h:2,k:"lid"}],z:7}]}
+};
+const KC={sub:"#2A3A33",pcb:"#1F3B2E",int:"#5C7080",io:"#4F72B8",hbm:"#C9834F",cmp:"#2FB8AC",lid:"#8C99A6",cold:"#3D6E9E",mem:"#8E6A4A",soc:"#2FB8AC"};
+const KH={sub:.25,pcb:.2,int:.45,io:.72,hbm:.62,cmp:.96,lid:.5,cold:.15,mem:.45,soc:.9};
+const INFO={
+ amd:{t:"AMD Instinct MI355X",nums:[["Transistors","185 billion"],["Compute","8 × XCD on TSMC N3P"],["I/O","2 × I/O die on N6"],["Memory","288 GB HBM3E · 8 TB/s"],["Board power","1.4 kW, liquid-cooled"],["Price (est.)","~$25,000–30,000"]],
+  m:{explode:"AMD builds MI355X in three tiers. Eight compute dies are hybrid-bonded directly on top of two I/O dies, which hold the Infinity Cache and the HBM controllers. Eight 12-high HBM3E stacks sit beside them on a silicon interposer, and the assembly rides on an organic substrate.",
+   data:"Data leaves the HBM stacks, crosses the interposer into the I/O dies, then rises straight up into the compute dies. Hybrid bonding gives those vertical links far more bandwidth than a 2.5D interposer could, which keeps the package smaller.",
+   heat:"1.4 kW in a palm-sized package makes liquid cooling mandatory. Stacking puts the compute dies directly under the cold plate, but the I/O dies underneath have their heat trapped below them.",
+   power:"At roughly 0.8 V, 1.4 kW means about 1,750 A flowing up through the board, substrate and thousands of bumps and through-silicon vias. Voltage lost along that path (IR drop) costs clock speed.",
+   rel:"The weak points are memory bit flips, silent arithmetic errors and fatigue in bonds and bumps from heating and cooling. MI355X lists RAS features such as memory page retirement and page avoidance."}},
+ nv:{t:"NVIDIA Rubin GPU",nums:[["Transistors","336 billion"],["Compute","2 reticle-size dies, TSMC 3 nm"],["Memory","288 GB HBM4 · 22 TB/s"],["Package power","~1.8–2.3 kW (reported)"],["Rack","Vera Rubin NVL72, 72 GPUs"],["Price (est.)","~$55,000 in volume"]],
+  m:{explode:"Rubin joins two reticle-sized compute dies side by side so software sees one GPU, with eight HBM4 stacks flanking them. Everything is 2.5D: no die sits on top of another, and a high-bandwidth link stitches the two halves together.",
+   data:"HBM4 doubles the bus width per stack compared with HBM3E, lifting bandwidth to about 22 TB/s per GPU, 2.75 times Blackwell at the same 288 GB. Bandwidth, not FLOPS, sets the speed of most large-model inference.",
+   heat:"Chip-level power is reported at 1.8 kW (Max-Q) to 2.3 kW (Max-P), against 1.0–1.4 kW for Blackwell. HBM stacks right beside the hottest dies are the parts closest to their temperature limit.",
+   power:"At about 2 kW the current approaches 2,500 A per package. A previous-generation GB300 NVL72 rack already draws 132–140 kW, and rack power is heading toward ~250 kW.",
+   rel:"At cluster scale, failures are routine: Meta's Llama 3 run saw 419 unexpected interruptions in 54 days on 16,384 GPUs, about 78% of them hardware-related. Silent data corruption appeared every week or two during Gemini training."}},
+ soc:{t:"Robot SoC module (Jetson T5000)",nums:[["CPU","14 × Arm Neoverse-V3AE"],["AI compute","2,070 TFLOPS FP4 (sparse)"],["Memory","128 GB LPDDR5X · 237 GB/s"],["Power","up to 130 W"],["Price (list)","$2,999 at 1,000 units"],["Smaller T4000","$1,999 · 64 GB"]],
+  m:{explode:"A robot computer is a different trade-off: one monolithic SoC with CPU, GPU, vision accelerators and a safety island, next to LPDDR5X memory on a palm-sized module. It uses roughly a twentieth of a data-centre GPU's power.",
+   data:"LPDDR5X gives about 237 GB/s, around 1% of a Rubin GPU's HBM bandwidth. Models running on the robot must be small or heavily quantized, which is why efficient inference is the core design target.",
+   heat:"Up to 130 W has to leave a module mounted inside a robot torso or vehicle, often through a heat sink and fan rather than liquid cooling, and across a wide ambient temperature range.",
+   power:"On a battery-powered robot every watt shortens runtime, so performance per watt and the ability to scale power down matter more than peak FLOPS.",
+   rel:"Here safety, not uptime, dominates. IGX Thor adds a Functional Safety Island with its own power, clocks and I/O, certified to IEC 61508 SIL 3 capability, plus DRAM ECC and in-system test, to meet robotics standards such as ISO 13849."}}
+};
+const MODES=["explode","data","heat","power","rel"],MT={explode:"Exploded view",data:"Data flow",heat:"Heat",power:"Power delivery",rel:"Reliability & safety"};
+let xc="amd",xm="explode",xe=RM?1:0,xt=0,xTour=!RM,xHold=0,xVis=true;
+function zOf(L,i){return L.z+i*GAP*xe}
+function info(){const I=INFO[xc];$("#xInfo").innerHTML=`<div class="kick">${MT[xm]}</div><h3 style="font-size:24px;margin:4px 0 10px">${I.t}</h3><p>${I.m[xm]}</p>${xm=="heat"?`<div class="legend2" style="margin-top:12px"><span>cool</span><i></i><span>hot</span></div>`:""}<dl class="nums" style="margin-top:14px">${I.nums.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl>`;
+ document.querySelectorAll("#xChips button").forEach(b=>b.setAttribute("aria-pressed",b.dataset.c==xc));document.querySelectorAll("#xModes button[data-m]").forEach(b=>b.setAttribute("aria-pressed",b.dataset.m==xm))}
+function setX(c,m){if(c)xc=c;if(m){xm=m;if(m=="explode"&&!RM)xe=0}xHold=0;xt=0;info()}
+$("#xChips").addEventListener("click",e=>{const b=e.target.closest("button");if(b){setX(b.dataset.c,null);if(xm=="explode"&&!RM)xe=0}});
+$("#xModes").addEventListener("click",e=>{const b=e.target.closest("button[data-m]");if(b){setX(null,b.dataset.m);xTourSet(false)}});
+function xTourSet(v){xTour=v&&!RM;$("#xPlay").textContent=xTour?"Pause tour":"Play tour";$("#xPlay").setAttribute("aria-label",xTour?"Pause tour":"Play tour")}
+$("#xPlay").onclick=()=>xTourSet(!xTour);
+xTourSet(!RM);info();
+const io2=new IntersectionObserver(es=>es.forEach(e=>xVis=e.isIntersecting),{threshold:.05});io2.observe($("#xscr"));
+function centre(b,z){return [b.x+b.w/2,b.y+b.d/2,z+b.h]}
+function labelCol(c,items,a){ // items: [x,y,text,sub,col]
+ const sorted=items.slice().sort((p,q)=>p[1]-q[1]);let last=-99;
+ sorted.forEach(it=>{let ly=Math.max(it[1],last+36);ly=Math.min(ly,540);last=ly;const lx=592;
+  c.globalAlpha=a;c.strokeStyle=A(it[4]||K.mu,.7);c.lineWidth=1;c.beginPath();c.moveTo(it[0],it[1]);c.lineTo(lx-10,ly);c.lineTo(lx-4,ly);c.stroke();dot(c,it[0],it[1],2.6,it[4]||K.ink);
+  lab(c,it[2],lx,ly-7,K.ink,12,"left",600);if(it[3])lab(c,it[3],lx,ly+9,K.mu,10.5);c.globalAlpha=1})}
+function drawX(t,dt){
+ const c=XS.c;XS.begin();const ch=CHIPS[xc];
+ const target=xm=="explode"?1:.62;
+ if(RM)xe=target;else{const sp=xm=="explode"?.9:2.2;xe+=(target-xe)*Math.min(1,dt*sp)}
+ c.fillStyle=A("#FFFFFF",.035);for(let x=10;x<900;x+=24)for(let y=10;y<560;y+=24)c.fillRect(x,y,1,1);
+ // shadow
+ poly(c,[PJ(0,0,0),PJ(ch.W,0,0),PJ(ch.W,ch.D,0),PJ(0,ch.D,0)].map(p=>[p[0],p[1]+6]),"rgba(0,0,0,.45)");
+ const labels=[];
+ ch.L.forEach((L,i)=>{const z=zOf(L,i);
+  const bs=L.b.slice().sort((a,b)=>(a.x+a.y)-(b.x+b.y));
+  bs.forEach(b=>{let col=KC[b.k];let top=null,a=1;
+   if(b.k=="lid"){a=xm=="explode"?.35:.16}
+   if(b.k=="cold"){a=xm=="heat"?.55:(xm=="explode"?.35:.12)}
+   if(xm=="heat"&&b.k!="lid"&&b.k!="cold"){const v=KH[b.k]+.04*Math.sin(t*2+b.x*.1);col=heatC(v)}
+   if(b.k=="hbm"&&xm!="heat"){ // HBM: base + slices
+    box(c,b.x,b.y,z,b.w,b.d,.8,"#6F7F8C",a);const n=12;for(let k=0;k<n;k++){const zz=z+.8+k*(4.2/n)*(1+xe*.9);box(c,b.x+.4,b.y+.4,zz,b.w-.8,b.d-.8,(4.2/n)*.8,k%2?"#B87548":"#D08C58",a)}return}
+   box(c,b.x,b.y,z,b.w,b.d,b.h,col,a,top);
+   if((b.k=="cmp"||b.k=="soc")&&xm!="heat"){ // die grid on top
+    const nx=b.k=="soc"?6:Math.max(3,Math.round(b.w/4)),ny=Math.max(3,Math.round(b.d/4));
+    for(let i2=0;i2<nx;i2++)for(let j=0;j<ny;j++){const v=.5+.5*Math.sin(t*2.4-(i2+j)*.6);const x0=b.x+.8+i2*(b.w-1.6)/nx,y0=b.y+.8+j*(b.d-1.6)/ny,w=(b.w-1.6)/nx*.8,d=(b.d-1.6)/ny*.8;poly(c,[PJ(x0,y0,z+b.h),PJ(x0+w,y0,z+b.h),PJ(x0+w,y0+d,z+b.h),PJ(x0,y0+d,z+b.h)],A("#BFFFF8",.12+.35*v))}
+    if(b.k=="soc"){const R=[[38.8,30.8,10,12,K.bl,"CPU"],[49.5,30.8,11.7,15,K.te,"GPU"],[38.8,43.5,10,11.7,K.uv,"vision"],[49.5,46.5,11.7,8.7,K.ok,"safety"]];R.forEach(r=>{const g=r[5]=="safety"&&xm=="rel"?.55+.35*Math.sin(t*5):.38;poly(c,[PJ(r[0],r[1],z+b.h+.05),PJ(r[0]+r[2],r[1],z+b.h+.05),PJ(r[0]+r[2],r[1]+r[3],z+b.h+.05),PJ(r[0],r[1]+r[3],z+b.h+.05)],A(r[4],g),A(r[4],.9))})}}
+   if(b.k=="sub"||b.k=="pcb"){for(let k=0;k<14;k++){const p=PJ(b.x+3+k*(b.w-6)/13,b.y+b.d,z);c.fillStyle=A(K.cu,.55);c.fillRect(p[0]-1.5,p[1]-1,3,2)}}
+  });
+  // bonding / bump layer between this layer and the one below, in exploded state
+  if(i>0&&xe>.3&&xm!="heat"){const below=ch.L[i-1];const zb=zOf(below,i-1)+Math.max(...below.b.map(b=>b.h));L.b.forEach(b=>{if(b.k=="lid"||b.k=="cold")return;const step=b.k=="cmp"&&xc=="amd"?2.2:4.5;for(let x=b.x+1.5;x<b.x+b.w;x+=step)for(let y=b.y+1.5;y<b.y+b.d;y+=step*1.6){const p1=PJ(x,y,z),p2=PJ(x,y,zb);c.strokeStyle=A(b.k=="cmp"&&xc=="amd"?K.uv:K.cu,.28*(xe-.3)/.7);c.lineWidth=.8;c.beginPath();c.moveTo(...p1);c.lineTo(...p2);c.stroke()}})}
+  const rb=L.b.reduce((m,b)=>b.x+b.w-(b.y)>(m.x+m.w-m.y)?b:m,L.b[0]);
+  labels.push([...PJ(rb.x+rb.w,rb.y+rb.d*.3,z+rb.h),L.n,L.s,K.ink]);
+ });
+ const la=xm=="explode"?cl((xe-.45)/.4):0;if(la>0)labelCol(c,labels,la);
+ // mode overlays
+ const L2=ch.L[2],z2=zOf(L2,2);
+ if(xm=="data"){const paths=[];
+  if(xc=="amd"){const io=L2.b.filter(b=>b.k=="io"),hb=L2.b.filter(b=>b.k=="hbm"),cm=ch.L[3].b,z3=zOf(ch.L[3],3);hb.forEach((h,i)=>{const d=io[h.x<50?0:1];const c1=[h.x+h.w/2,h.y+h.d/2,z2+5],e1=[h.x+h.w/2,h.y<40?d.y+2:d.y+d.d-2,z2+1.4],x1=cm[(h.x<50?0:4)+(h.y<40?0:2)+((h.x%32)<20?0:1)];paths.push([c1,[c1[0],c1[1],z2+1.4],e1,[x1.x+x1.w/2,x1.y+x1.d/2,z2+1.4],[x1.x+x1.w/2,x1.y+x1.d/2,z3+1.2]])})}
+  else if(xc=="nv"){const cm=L2.b.filter(b=>b.k=="cmp"),hb=L2.b.filter(b=>b.k=="hbm");hb.forEach(h=>{const d=cm[h.x<50?0:1];const c1=[h.x+h.w/2,h.y+h.d/2,z2+5];paths.push([c1,[c1[0],c1[1],z2+.4],[h.x<50?d.x+1:d.x+d.w-1,h.y+h.d/2,z2+.4],[d.x+d.w/2,h.y+h.d/2,z2+1.6]])});paths.push([[cm[0].x+cm[0].w/2,40,z2+1.6],[cm[1].x+cm[1].w/2,40,z2+1.6]])}
+  else{const L1=ch.L[1],z1=zOf(L1,1),s=L2.b[0];L1.b.filter(b=>b.k=="mem").forEach(m=>{paths.push([[m.x+m.w/2,m.y+m.d/2,z1+1.4],[m.x+m.w/2,m.y+m.d/2,z1+.2],[s.x+s.w/2,s.y+s.d/2,z1+.2],[s.x+s.w/2,s.y+s.d/2,z2+1.4]])})}
+  paths.forEach((P,i)=>{const pts=P.map(p=>PJ(...p));line(c,pts,A(K.te,.35),1.6);for(let k=0;k<3;k++){const q=polyAt(pts,fr(t*.55+k/3+i*.137));const e=q[q.length-1];dot(c,e[0],e[1],2.8,K.te);glow(c,e[0],e[1],9,K.te,.5)}});
+ }
+ if(xm=="heat"){const top=ch.L[ch.L.length-1],zt=zOf(top,ch.L.length-1);const hot=ch.L.flatMap((L,i)=>L.b.filter(b=>b.k=="cmp"||b.k=="soc"||b.k=="io").map(b=>[b,zOf(L,i)]));
+  hot.forEach(([b,z],i)=>{for(let k=0;k<2;k++){const u=fr(t*.35+k*.5+i*.21);const p=PJ(b.x+b.w/2,b.y+b.d/2,lerp(z+b.h,zt,u));c.strokeStyle=A(b.k=="io"?"#E8B05A":"#FF5A4E",.7*(1-u));c.lineWidth=2;c.beginPath();for(let s=0;s<6;s++){const yy=p[1]-s*3,xx=p[0]+Math.sin(s*1.3+t*6)*3;s?c.lineTo(xx,yy):c.moveTo(xx,yy)}c.stroke()}});
+  const cb=top.b[0];c.setLineDash([6,8]);c.lineDashOffset=-t*30;for(let k=0;k<4;k++){const y=cb.y+10+k*(cb.d-20)/3;line(c,[PJ(cb.x,y,zt+cb.h),PJ(cb.x+cb.w,y,zt+cb.h)],A("#7FC3FF",.8),2)}c.setLineDash([]);
+  const it=[];const cm=hot.find(h=>h[0].k=="cmp"||h[0].k=="soc");if(cm){const[b,z]=cm;it.push([...PJ(b.x+b.w,b.y+b.d/2,z+b.h),xc=="soc"?"SoC die · hottest point":"Compute dies · hottest",xc=="soc"?"cooled by fan + heat sink":"~1 W/mm² and up","#FF8A7A"])}
+  const hb=L2.b.find(b=>b.k=="hbm");if(hb)it.push([...PJ(hb.x+hb.w,hb.y+hb.d/2,z2+5),"HBM · near its limit","~100 °C at full power","#F2B088"]);
+  it.push([...PJ(cb.x+cb.w,cb.y+cb.d*.5,zt+cb.h),xc=="soc"?"Heat sink":"Liquid cold plate",xc=="soc"?"air-cooled in most robots":"two-phase cooling is next","#7FC3FF"]);labelCol(c,it,1)}
+ if(xm=="power"){const pts=[];for(let i=0;i<9;i++)pts.push([12+i*9.5,10+((i*37)%60)]);
+  const topZ=zOf(ch.L[Math.min(xc=="amd"?3:2,ch.L.length-1)],Math.min(xc=="amd"?3:2,ch.L.length-1));
+  pts.forEach(([x,y],i)=>{const p1=PJ(x,y,-14),p2=PJ(x,y,topZ+1);line(c,[p1,p2],A(K.cu,.45),2.2);for(let k=0;k<2;k++){const u=fr(t*.7+k*.5+i*.11);dot(c,lerp(p1[0],p2[0],u),lerp(p1[1],p2[1],u),2.4,"#FFD3A8")}});
+  const v1=PJ(-16,44,-18),v2=PJ(116,44,-18);[v1,v2].forEach(v=>{rr(c,v[0]-26,v[1]-10,52,20,4);c.fillStyle=A(K.cu,.25);c.fill();c.strokeStyle=K.cu;c.stroke();lab(c,"VRM",v[0],v[1],K.cu,11,"center",600)});
+  const it=[[...PJ(100,40,-14),"Voltage regulators","convert 48–54 V to under 1 V",K.cu],[...PJ(95,70,zOf(ch.L[0],0)+2.5),"Thousands of bumps + TSVs","carry current up to the dies",K.cu],[...PJ(70,30,topZ+1),xc=="soc"?"≈130 W at <1 V":(xc=="amd"?"≈1,750 A at ~0.8 V":"≈2,500 A at ~0.8 V"),"illustrative: P ÷ V","#FFD3A8"]];labelCol(c,it,1)}
+ if(xm=="rel"){const it=[];const pulse=.5+.5*Math.sin(t*5);
+  const mark=(p,col)=>{c.beginPath();c.arc(p[0],p[1],7+4*pulse,0,7);c.strokeStyle=A(col,.9);c.lineWidth=2;c.stroke();dot(c,p[0],p[1],3,col)};
+  if(xc!="soc"){const hb=L2.b.find(b=>b.k=="hbm");const p=PJ(hb.x+hb.w/2,hb.y+hb.d/2,z2+4);mark(p,K.bl);it.push([...p,"HBM bit flips","caught by ECC, pages retired",K.bl]);
+   const cmL=xc=="amd"?ch.L[3]:L2,cz=xc=="amd"?zOf(ch.L[3],3):z2;const cb=cmL.b.find(b=>b.k=="cmp");const p2=PJ(cb.x+cb.w/2,cb.y+cb.d/2,cz+cb.h);mark(p2,K.bad);it.push([...p2,"Silent data corruption","wrong maths, no error raised",K.bad]);
+   const p3=PJ(cb.x+cb.w,cb.y+cb.d,cz-.2);mark(p3,K.cu);it.push([...p3,xc=="amd"?"Hybrid bonds + TSVs":"Micro-bumps","fatigue from thermal cycling",K.cu]);
+   const lid=ch.L.find(L=>L.b[0].k=="lid"),li=ch.L.indexOf(lid);const p4=PJ(90,40,zOf(lid,li));mark(p4,K.uv);it.push([...p4,"Thermal interface","pump-out creates hot spots",K.uv])}
+  else{const s=L2.b[0];const p=PJ(55,51,z2+s.h);mark(p,K.ok);it.push([...p,"Functional Safety Island","own power + clocks · SIL 3",K.ok]);
+   const m=ch.L[1].b.find(b=>b.k=="mem"),z1=zOf(ch.L[1],1);const p2=PJ(m.x+m.w/2,m.y+m.d/2,z1+1.4);mark(p2,K.bl);it.push([...p2,"DRAM with ECC","detects and corrects bit errors",K.bl]);
+   const p3=PJ(44,36,z2+s.h);mark(p3,K.cu);it.push([...p3,"In-system test","checks logic while the robot runs",K.cu])}
+  labelCol(c,it,1)}
+ lab(c,CHIPS[xc]===CHIPS.soc?"Jetson T5000 module · schematic":xc=="amd"?"MI355X package · schematic":"Rubin GPU package · schematic",24,26,K.mu,11.5);
+}
+let xl=performance.now();
+function xFrame(now){const dt=Math.min(.05,(now-xl)/1000);xl=now;if(!RM)xt+=dt;
+ if(xTour&&!RM){xHold+=dt;if(xHold>(xm=="explode"?7:8)){const i=MODES.indexOf(xm);if(i==MODES.length-1){const cs=["amd","nv","soc"];xc=cs[(cs.indexOf(xc)+1)%3]}setX(null,MODES[(i+1)%MODES.length])}}
+ if(xVis)drawX(RM?2:xt,dt);requestAnimationFrame(xFrame)}
+requestAnimationFrame(xFrame);
+}
+
+/* ---------------- TDP bars ---------------- */
+{const T=[["NVIDIA H100 (2022)",700,0],["NVIDIA B200 (2024)",1000,0],["AMD MI355X (2025)",1400,0],["NVIDIA Rubin (2026)",1800,2300]];
+$("#tdpBars").innerHTML=T.map(([n,a,b])=>`<div class="br"><span class="l">${n}</span><span class="t"><span class="f" style="width:${a/2400*100}%"></span>${b?`<span class="r" style="left:${a/2400*100}%;width:${(b-a)/2400*100}%"></span>`:""}</span><span class="v">${b?`${(a/1000).toFixed(1)}–${(b/1000).toFixed(1)} kW`:`${a>=1000?(a/1000).toFixed(1)+" kW":a+" W"}`}</span></div>`).join("")}
+
+/* ---------------- Architecture & price table ---------------- */
+{const G=[["Data-centre AI accelerators",[
+ ["NVIDIA Rubin","2 reticle-size compute dies, 336B transistors; NVLink 6","TSMC 3 nm","288 GB HBM4 · 22 TB/s","~1.8–2.3 kW (reported)","~$55,000","est., Morgan Stanley, in VR200 racks"],
+ ["NVIDIA B200 (Blackwell)","2 dies, 208B transistors, one GPU to software","TSMC 4NP","192 GB HBM3E","1.0 kW","$30,000–40,000","CEO guidance at launch"],
+ ["AMD Instinct MI355X","8 XCD compute dies 3D-bonded on 2 I/O dies, 185B transistors","N3P + N6","288 GB HBM3E · 8 TB/s","1.4 kW","~$25,000–30,000","analyst est.; AMD lists no price"],
+ ["AMD Instinct MI455X","CDNA 5, 320B transistors; 72 per Helios rack","2 nm + 3 nm","432 GB HBM4 · 23.3 TB/s","not disclosed","not disclosed",""],
+ ["Google TPU Ironwood (v7)","Systolic-array ASIC; 9,216-chip pods","not disclosed","192 GB HBM","not disclosed","cloud only","4.6 PFLOPS per chip"],
+ ["Google TPU 8t / 8i","Split training / inference designs (Broadcom / MediaTek)","TSMC 2 nm","—","—","cloud only","late 2027"],
+ ["AWS Trainium3","NeuronCore-v4 chiplets; 144 chips per Trn3 UltraServer; 2.52 PFLOPS FP8","TSMC 3 nm","144 GB HBM3E · 4.9 TB/s","not disclosed","cloud only",""],
+ ["Huawei Ascend 950PR","Two compute dies plus I/O chiplets; Huawei's own HBM; 1 PFLOPS FP8","SMIC N+3 (reported)","128 GB in-house HBM · ~1.6 TB/s","not disclosed","not disclosed","Atlas 350 card"],
+ ["Cerebras WSE-3","Wafer-scale processor, 4 trillion transistors, 900,000 cores","TSMC 5 nm","44 GB on-chip SRAM","not disclosed","systems and cloud",""]]],
+ ["Memory",[
+ ["HBM4 stack (SK hynix, Samsung, Micron)","12-high DRAM stack on a logic base die, 2048-bit interface","1b/1c DRAM + logic base die","36 GB per stack","—","~$31–32 per GB","est., Fubon Research"]]],
+ ["Server CPUs",[
+ ["AMD EPYC 9996 (Venice)","256 Zen 6 cores, chiplets, 1 GB cache","2 nm-class","DDR5 / MRDIMM","600 W","$14,904","list, 1,000 units"],
+ ["NVIDIA Vera CPU","88 custom Arm cores; pairs with 2 Rubin GPUs","—","1.5 TB LPDDR5X","—","~$5,000","est., Morgan Stanley"]]],
+ ["Edge AI and robotics",[
+ ["NVIDIA Jetson T5000 (Thor)","14 Neoverse-V3AE cores + Blackwell GPU; 2,070 FP4 TFLOPS","not disclosed","128 GB LPDDR5X","up to 130 W","$2,999","list, 1,000 units"],
+ ["NVIDIA Jetson T4000","12 cores; 1,200 FP4 TFLOPS","not disclosed","64 GB LPDDR5X","up to 70 W","$1,999","list"]]]];
+$("#archRows").innerHTML=G.map(([g,rows])=>`<tr class="g"><td colspan="6">${g}</td></tr>`+rows.map(r=>`<tr><td class="nm">${r[0]}</td><td class="a">${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td class="p">${r[5]}${r[6]?`<span class="k">${r[6]}</span>`:""}</td></tr>`).join("")).join("")}
+
+
+/* ---------------- MARKET MAP (treemaps) ---------------- */
+{
+const tip=document.getElementById("tip");
+function showTip(e,h){tip.innerHTML=h;tip.style.display="block";tip.style.left=Math.min(e.clientX+14,innerWidth-300)+"px";tip.style.top=Math.min(e.clientY+14,innerHeight-130)+"px"}
+function hideTip(){tip.style.display="none"}
+function squarify(data,x,y,w,h){
+ const tot=data.reduce((a,d)=>a+d.v,0);const items=data.map(d=>Object.assign({},d,{a:d.v/tot*w*h})).sort((p,q)=>q.a-p.a);
+ const out=[];let row=[],rx=x,ry=y,rw=w,rh=h;
+ const worst=(r,s)=>{const sum=r.reduce((a,b)=>a+b.a,0),mx=Math.max(...r.map(i=>i.a)),mn=Math.min(...r.map(i=>i.a));return Math.max(s*s*mx/(sum*sum),sum*sum/(s*s*mn))};
+ const lay=r=>{const sum=r.reduce((a,b)=>a+b.a,0);if(rw>=rh){const cw=sum/rh;let cy=ry;r.forEach(i=>{const ch=i.a/cw;out.push(Object.assign(i,{x:rx,y:cy,w:cw,h:ch}));cy+=ch});rx+=cw;rw-=cw}else{const ch=sum/rw;let cx=rx;r.forEach(i=>{const cw=i.a/ch;out.push(Object.assign(i,{x:cx,y:ry,w:cw,h:ch}));cx+=cw});ry+=ch;rh-=ch}};
+ items.forEach(it=>{const s=Math.min(rw,rh);if(!row.length||worst(row.concat([it]),s)<=worst(row,s))row.push(it);else{lay(row);row=[it]}});if(row.length)lay(row);return out}
+const BINS=[[-1e9,0,"#C0632F","decline"],[0,20,"#2B4A5C","0–20%"],[20,50,"#1F6F86","20–50%"],[50,100,"#1690A8","50–100%"],[100,300,"#2DB7C7","100–300%"],[300,1e9,"#7FE0E8","300%+"]];
+const colG=g=>g==null?"repeating-linear-gradient(135deg,#3A4552 0 6px,#2C3541 6px 12px)":BINS.find(b=>g>=b[0]&&g<b[1])[2];
+const dark=g=>g==null||g<50;
+function draw(el,groups,W,H,fmt){
+ el.innerHTML="";const cw=el.clientWidth,chh=el.clientHeight,multi=groups.length>1,hd=multi?22/chh*H:0;
+ const gr=squarify(groups.map(g=>({k:g.k,v:g.items.reduce((a,i)=>a+i.v,0),g})),0,0,W,H);
+ gr.forEach(G=>{const showH=multi&&G.w/W*cw>60&&G.h/H*chh>60,top=showH?hd:0;
+  const tiles=squarify(G.g.items,G.x,G.y+top,G.w,G.h-top);
+  tiles.forEach(t=>{const d=document.createElement("div");d.className="t"+(dark(t.g)?" dk":"");d.tabIndex=0;
+   Object.assign(d.style,{left:t.x/W*100+"%",top:t.y/H*100+"%",width:t.w/W*100+"%",height:t.h/H*100+"%",background:colG(t.g)});
+   const pw=t.w/W*cw,ph=t.h/H*chh;
+   if(pw>58&&ph>26)d.innerHTML=`<b>${t.n}</b>`+(pw>96&&ph>42?`<span>${fmt(t)}</span>`:"");
+   const h=`<b>${t.n}</b><br>${G.g.k}<br>${t.tipx||fmt(t)}`;d.setAttribute("aria-label",h.replace(/<[^>]+>/g," "));
+   d.addEventListener("mousemove",e=>showTip(e,h));d.addEventListener("mouseleave",hideTip);d.addEventListener("focus",()=>{const r=d.getBoundingClientRect();showTip({clientX:r.left,clientY:r.bottom},h)});d.addEventListener("blur",hideTip);el.appendChild(d)});
+  const b=document.createElement("div");b.className="gb";Object.assign(b.style,{left:G.x/W*100+"%",top:G.y/H*100+"%",width:G.w/W*100+"%",height:G.h/H*100+"%"});el.appendChild(b);
+  if(showH){const l=document.createElement("div");l.className="gl";l.textContent=G.g.k;Object.assign(l.style,{left:G.x/W*100+"%",top:G.y/H*100+"%",width:G.w/W*100+"%",height:hd/H*100+"%"});el.appendChild(l)}});
+}
+const SEG=[{k:"Product category",items:[{n:"Memory",v:1000,g:335,tipx:"~$1.0T · +335%"},{n:"Logic",v:470,g:57,tipx:"~$470B · +57%"},{n:"Micro",v:108,g:27,tipx:"~$108B · +27%"},{n:"Analog",v:104,g:20,tipx:"~$104B · +20%"},{n:"Discrete, opto, sensors",v:118,g:10,tipx:"~$118B · +1% to +16%"}]}];
+const CO=[
+ {k:"Chip design",items:[["NVIDIA",115.8,103],["Broadcom",29.6,86],["AMD",13.4,45],["Qualcomm",10.3,-8],["MediaTek",5.25,18],["Marvell",3.16,52]]},
+ {k:"Memory",items:[["Samsung (chips)",110.2,null],["SK hynix",78.4,328],["Micron",54.2,379],["Kioxia",15.8,453],["Sandisk",11.0,378]]},
+ {k:"Foundry & IDM",items:[["TSMC",46.7,41],["Intel",16.5,21],["SMIC",3.19,34],["GlobalFoundries",1.90,13]]},
+ {k:"Equipment",items:[["ASML",13.4,55],["Applied Materials",10.4,53],["Lam Research",8.22,54]]},
+ {k:"Analog & power",items:[["Texas Instruments",6.06,28],["Infineon",4.80,13],["Analog Devices",4.02,40],["onsemi",1.72,11]]},
+ {k:"Packaging & test",items:[["ASE",7.63,36]]},
+ {k:"EDA",items:[["Synopsys",2.48,42],["Cadence",1.63,22]]}
+].map(g=>({k:g.k,items:g.items.map(([n,v,gr])=>({n,v,g:gr}))}));
+const fCo=t=>`$${t.v>=10?t.v.toFixed(1):t.v.toFixed(2)}B · ${t.g==null?"YoY n/a":(t.g>0?"+":"")+t.g+"%"}`;
+const fSeg=t=>t.tipx;
+const segEl=document.getElementById("segMap"),coEl=document.getElementById("coMap");
+const redraw=()=>{draw(segEl,SEG,100,115,fSeg);draw(coEl,CO,160,100,fCo)};
+new ResizeObserver(redraw).observe(coEl);
+document.getElementById("coLeg").innerHTML="<span>Year-on-year revenue growth:</span>"+BINS.map(b=>`<span><i style="background:${b[2]}"></i>${b[3]}</span>`).join("")+`<span><i style="background:repeating-linear-gradient(135deg,#3A4552 0 4px,#2C3541 4px 8px)"></i>not shown</span>`;
+
+/* ---------------- CAPITAL FLOW ---------------- */
+const FL=[
+ ["Buyers' capex",[["Microsoft, Alphabet, Amazon, Meta",208.7,"#338ced"]],"Q3 2026 capital spending"],
+ ["Chip and memory vendors",[["Samsung chip division",110.2,"#1aa595"],["NVIDIA data centre",107.6,"#1aa595"],["SK hynix",78.4,"#1aa595"],["Micron",54.2,"#1aa595"],["Broadcom AI chips",16.7,"#1aa595"],["AMD data centre",8.5,"#1aa595"]],"Quarterly revenue"],
+ ["Foundry, packaging and test",[["TSMC",46.7,"#d28e05"],["ASE",7.6,"#d28e05"],["Intel Foundry",6.7,"#d28e05"],["SMIC",3.2,"#d28e05"]],"Quarterly revenue"],
+ ["Equipment makers",[["ASML",13.4,"#e76624"],["Applied Materials",10.4,"#e76624"],["Lam Research",8.2,"#e76624"]],"Quarterly revenue"]];
+const FMAX=210;
+document.getElementById("flow").innerHTML=FL.map(([h,rows,t])=>`<div class="fc"><h3>${h}</h3>${rows.map(([n,v,c])=>`<div class="row"><div class="n"><span>${n}</span><b>$${v.toFixed(1)}B</b></div><div class="bar" style="--c:${c};width:${Math.max(1.5,v/FMAX*100)}%"></div></div>`).join("")}<div class="tot">${t}</div></div>`).join("");
+const VC=[["Q1 2026",8.4,"$8.4B"],["Q2 2026",6.0,"$6B+"],["Q3 2026",8.5,"$8.5B"]];
+document.getElementById("vcBars").innerHTML=VC.map(([q,v,l])=>`<div class="q"><span>${q}</span><span><span class="b" style="display:block;width:${v/9*100}%"></span></span><span class="v">${l}</span></div>`).join("")+`<div class="q"><span><b>Total</b></span><span style="color:var(--mu);font-size:13px">first three quarters of 2026</span><span class="v">~$23B</span></div>`;
+const DEALS=[
+ ["Dec 2025","NVIDIA licenses Groq's inference technology and hires its leadership","Licence + talent","~$20B"],
+ ["Jan 2026","IonQ to acquire SkyWater Technology (US foundry)","Acquisition","~$1.8B"],
+ ["Feb 2026","Texas Instruments to acquire Silicon Labs","Acquisition","$7.5B"],
+ ["Feb 2026","Cerebras Series H at a $23B valuation","Venture","$1.0B"],
+ ["Q1 2026","Rapidus strategic investment for its 2 nm fab, plus ¥150B government subsidy in Q2","Strategic / state","~$1.7B + ~$0.9B"],
+ ["Q1–Q2 2026","Etched, Ayar Labs and MatX each raise mega-rounds","Venture","$500M each"],
+ ["May 2026","Cerebras Nasdaq IPO, largest US tech IPO since 2019","IPO","$5.55B raised"],
+ ["Jun 2026","onsemi to acquire Synaptics, all stock","Acquisition","~$7B"],
+ ["Sep 2026","GlobalFoundries issues shares to the US government","State equity","9.9M shares"],
+ ["Sep–Oct 2025","OpenAI supply agreements: NVIDIA 10 GW (up to $100B investment), Broadcom 10 GW, AMD 6 GW (warrant for up to 10% of AMD)","Supply + equity","26+ GW"]];
+document.getElementById("dealRows").innerHTML=DEALS.map(d=>`<tr><td class="d">${d[0]}</td><td>${d[1]}</td><td><span class="ty">${d[2]}</span></td><td class="v">${d[3]}</td></tr>`).join("");
+}
+
+/* ---------------- STACK ---------------- */
+const STK=[
+ {k:"sys",n:"Systems",c:K.bl,heat:["warm","Heating up"],what:"Boards, racks and data-centre power and cooling. The rack, not the chip, is now the unit that vendors design and sell.",core:["Rack-scale NVLink domains","Direct liquid cooling","800 V DC power","Optical scale-out"],fr:"Rack designs now pass 100 kW, so liquid cooling and higher-voltage DC power are baseline requirements for new AI halls.",who:"NVIDIA · AMD · Supermicro · Dell · HPE · Foxconn · Quanta · Wiwynn"},
+ {k:"arch",n:"Architecture & accelerators",c:K.te,heat:["hot","Very hot"],what:"The chips themselves: GPUs, custom AI ASICs, CPUs and NPUs. Each generation trades programmability against efficiency for the model shapes that matter.",core:["Tensor cores / systolic arrays","FP8 / FP4 low-precision maths","Custom hyperscaler ASICs","Arm & RISC-V CPUs"],fr:"GPUs still lead, but hyperscalers ship their own accelerators (Google TPU, AWS Trainium, Meta MTIA, Microsoft Maia) with Broadcom, Marvell and others as design partners.",who:"NVIDIA · AMD · Google · AWS · Broadcom · Intel · Huawei Ascend · Arm"},
+ {k:"ic",n:"Interconnect & photonics",c:K.uv,heat:["warm","Heating up"],what:"Links between dies, chips and racks: die-to-die interfaces, scale-up fabrics and scale-out Ethernet. Copper is hitting reach and power limits, so optics moves closer to the chip.",core:["UCIe die-to-die","NVLink / UALink","Ultra Ethernet","Co-packaged optics","224G SerDes"],fr:"Co-packaged-optics switches from NVIDIA and Broadcom put the optical engine beside the switch chip, cutting power spent on pluggable transceivers.",who:"NVIDIA · Broadcom · Marvell · Credo · Ayar Labs · Lightmatter"},
+ {k:"pkg",n:"Advanced packaging",c:K.cu,heat:["warm","Bottleneck"],what:"Combining compute chiplets, HBM and I/O dies into one package so a product can exceed a single reticle. Capacity here gates how many AI accelerators ship.",core:["2.5D interposers (CoWoS)","Hybrid bonding (SoIC, Foveros Direct)","Chiplets & UCIe","Glass-core substrates"],fr:"Next steps: bonding pitches below 10 µm without solder, logic-on-logic 3D stacking, and glass or panel-size substrates for packages several reticles large.",who:"TSMC · ASE / SPIL · Amkor · Intel · Samsung · JCET"},
+ {k:"mem",n:"Memory",c:"#F2B088",heat:["hot","Super-cycle"],what:"DRAM, NAND and the HBM stacks that feed AI accelerators. For most AI workloads, memory bandwidth rather than raw compute sets the speed limit.",core:["HBM4 · 2048-bit","TSV stacks, 12–16 high","1c-class DRAM","300+ layer 3D NAND","CXL pooling"],fr:"Q3 2026 DRAM revenue reached nearly $200B, almost 5× a year earlier, on price rather than volume (Counterpoint). Samsung's HBM sales are estimated to have passed SK hynix in Q3 on HBM4 for NVIDIA's Vera Rubin (Bernstein).",who:"Samsung · SK hynix · Micron · CXMT · Kioxia · YMTC"},
+ {k:"proc",n:"Transistor & process",c:"#7FE3D8",heat:["hot","Very hot"],what:"Front-end manufacturing that builds billions of transistors per die. The leading edge has moved from FinFET to gate-all-around nanosheets; power delivery is moving to the back of the wafer.",core:["GAA nanosheets","Backside power","Design-technology co-optimisation","CFET (research)"],fr:"TSMC N2 has been in volume since Q4 2025 (10–15% faster at the same power, or 25–30% less power, than N3E). A16 with Super Power Rail is now slated for 2027.",who:"TSMC · Intel Foundry · Samsung Foundry · Rapidus · SMIC"},
+ {k:"eq",n:"Materials & equipment",c:"#B7C3CD",heat:["warm","Capacity-bound"],what:"The tools and materials every fab depends on: lithography, deposition, etch, metrology, wafers, resists and gases. A handful of suppliers hold near-monopolies in their niches.",core:["EUV & High-NA EUV","Atomic layer deposition / etch","Inspection & metrology","Resists, masks, pellicles"],fr:"High-NA EUV is entering volume logic: 10 systems at 4 customers, and the EXE:5200B reaches 135 wafers per hour in acceptance tests (ASML, Sep 2026).",who:"ASML · Applied Materials · Lam Research · Tokyo Electron · KLA · Shin-Etsu · SUMCO"}
+];
+const EDA={k:"eda",n:"Design software & IP · cross-cutting",c:"#C9D3DB",heat:["cool","Steady"],what:"EDA tools and licensed IP used at every step from specification to signoff. A small oligopoly whose tools every chip passes through.",core:["Synthesis & physical design","Signoff & multiphysics","Emulation","Processor & interface IP"],fr:"Synopsys completed its acquisition of Ansys in July 2025, bringing multiphysics simulation into the EDA flow; AI optimisation and agent-style design assistants are spreading across vendors.",who:"Synopsys · Cadence · Siemens EDA · Arm · SiFive · Alphawave"};
+const pyr=$("#pyr"),det=$("#det");
+pyr.innerHTML=STK.map((l,i)=>`<button class="slab" data-k="${l.k}" style="--w:${58+i*7}%;--c:${l.c}" aria-pressed="false"><span class="nm">${l.n}</span><span class="chip ${l.heat[0]}">${l.heat[1]}</span></button>`).join("")+`<div class="ax"><span>↑ closer to the user</span><span>foundation ↓</span></div><button class="slab x" data-k="eda" style="--c:${EDA.c}" aria-pressed="false"><span class="nm">${EDA.n}</span><span class="chip ${EDA.heat[0]}">${EDA.heat[1]}</span></button>`;
+function pick(k){const l=k=="eda"?EDA:STK.find(x=>x.k==k);pyr.querySelectorAll(".slab").forEach(b=>b.setAttribute("aria-pressed",b.dataset.k==k));
+ det.innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap"><h3>${l.n}</h3><span class="chip ${l.heat[0]}">${l.heat[1]}</span></div><p style="color:#D3DCE3">${l.what}</p><div><h4 style="margin:0 0 8px;font:600 14px var(--fb);color:var(--mu)">Core technology</h4>${l.core.map(x=>`<span class="tag">${x}</span>`).join("")}</div><div class="front"><b>2026:</b> ${l.fr}</div><p class="who"><b>Leaders:</b> ${l.who}</p><p class="src">Ratings are an editorial assessment.</p>`}
+pyr.addEventListener("click",e=>{const b=e.target.closest(".slab");if(b)pick(b.dataset.k)});
+pick("mem");
+
+/* ---------------- TRENDS ---------------- */
+const TR=[
+ ["Memory","Memory is the new bottleneck, and the new profit pool","Bandwidth, not compute, limits most AI workloads, and memory makers now capture the largest share of the boom.",["WSTS: 2026 market forecast raised to $1.8T (+127%), led by memory","Q3 2026 DRAM revenue near $200B, almost 5× a year earlier (Counterpoint)","Samsung's Q3 HBM revenue estimated at $8.7B vs SK hynix $7.6B on HBM4 for Vera Rubin (Bernstein estimate)"]],
+ ["Process","Gate-all-around arrives; power moves to the back","The transistor changed shape for the first time since FinFET.",["TSMC N2 (GAA nanosheet) in volume since Q4 2025","A16 with Super Power Rail slipped to 2027 and targets AI processors","Most customers are expected to go N2 → A14 (2028), skipping A16"]],
+ ["Equipment","High-NA EUV crosses into volume","The next lithography generation is leaving the lab.",["10 High-NA systems running at 4 customers; 3 more shipping (ASML, Sep 2026)","EXE:5200B reaches 135 wafers per hour; fleet availability 84% and rising","First use in high-volume logic; TSMC stays on 0.33 NA for A16 and A14"]],
+ ["Packaging","Packaging is where performance is now won","When one die can't grow, many dies act as one.",["2.5D interposers with bridges connect compute dies and HBM","Hybrid bonding removes solder for much denser die-to-die links","Glass-core and panel-level substrates are next for very large packages"]],
+ ["Interconnect","Photons move into the switch","Electrical links run out of reach and power budget at rack scale.",["Co-packaged optics put the optical engine next to the switch ASIC","Scale-up fabrics (NVLink, UALink) and Ultra Ethernet set the rack architecture","Optical I/O chiplets are the next step toward the accelerator itself"]],
+ ["Architecture","Custom silicon grows beside the GPU","Every hyperscaler now designs its own AI chip.",["Google TPU, AWS Trainium, Meta MTIA, Microsoft Maia","Broadcom, Marvell and others act as design and packaging partners","Low-precision formats (FP8, FP4) drive efficiency on both GPUs and ASICs"]],
+ ["Design","AI starts designing chips","EDA is becoming an AI product in its own right.",["Reinforcement-learning optimisers tune floorplans and flows","LLM assistants write RTL, testbenches and debug reports","Synopsys–Ansys brings multiphysics simulation into the design loop"]],
+ ["Policy","Geopolitics redraws the supply chain","Export controls and subsidies now shape where chips are made and sold.",["US controls cover advanced AI chips, HBM and key fab tools","US, EU, Japan and Korea subsidise new fabs at home","China pushes domestic GPUs, DRAM (CXMT) and equipment"]]
+];
+$("#tgrid").innerHTML=TR.map(([ly,t,tk,pts])=>`<article class="tc"><div class="ly">${ly}</div><h3>${t}</h3><p class="tk">${tk}</p><ul>${pts.map(x=>`<li>${x}</li>`).join("")}</ul></article>`).join("");
+
+/* ---------------- PLAYERS ---------------- */
+const LY={eq:"Equipment & materials",fab:"Foundry",mem:"Memory",pkg:"Packaging & test",acc:"Accelerators & CPUs",ic:"Interconnect",eda:"EDA & IP"};
+const CO=[["ASML","eq","Veldhoven, NL","Sole supplier of EUV and High-NA EUV scanners"],["Applied Materials","eq","Santa Clara, US","Deposition, etch, implant and process control"],["Lam Research","eq","Fremont, US","Etch and deposition, key for GAA and 3D NAND"],["Tokyo Electron","eq","Tokyo, JP","Coater/developers, etch and deposition"],["KLA","eq","Milpitas, US","Inspection and metrology"],["Shin-Etsu Chemical","eq","Tokyo, JP","300 mm wafers and photoresists"],
+ ["TSMC","fab","Hsinchu, TW","N2 in volume; A16 in 2027; CoWoS and SoIC packaging"],["Intel Foundry","fab","Santa Clara, US","18A with PowerVia backside power; 14A with High-NA"],["Samsung Foundry","fab","Hwaseong, KR","SF2 gate-all-around process"],["Rapidus","fab","Tokyo / Hokkaido, JP","Japan's 2 nm foundry start-up"],["SMIC","fab","Shanghai, CN","China's most advanced logic foundry"],
+ ["SK hynix","mem","Icheon, KR","HBM leader through HBM3E; HBM4 ramping"],["Samsung Memory","mem","Hwaseong, KR","Largest DRAM maker; HBM4 for Vera Rubin"],["Micron","mem","Boise, US","DRAM, NAND and HBM4"],["CXMT","mem","Hefei, CN","China's leading DRAM maker"],
+ ["ASE / SPIL","pkg","Kaohsiung, TW","Largest outsourced assembly and test"],["Amkor","pkg","Tempe, US","Advanced packaging, building in Arizona"],
+ ["NVIDIA","acc","Santa Clara, US","GPUs, NVLink and rack-scale systems"],["AMD","acc","Santa Clara, US","Instinct accelerators and EPYC CPUs"],["Google","acc","Mountain View, US","TPU accelerators"],["AWS (Annapurna)","acc","Seattle, US","Trainium and Graviton chips"],["Huawei (Ascend)","acc","Shenzhen, CN","Ascend AI accelerators"],
+ ["Broadcom","ic","Palo Alto, US","Custom AI ASICs, Ethernet switches, co-packaged optics"],["Marvell","ic","Santa Clara, US","Custom silicon and optical DSPs"],["Ayar Labs","ic","San Jose, US","Optical I/O chiplets"],
+ ["Synopsys","eda","Sunnyvale, US","EDA and IP; owns Ansys since Jul 2025"],["Cadence","eda","San Jose, US","EDA, emulation and IP"],["Siemens EDA","eda","Wilsonville, US","Calibre signoff and verification"],["Arm","eda","Cambridge, UK","CPU architecture and Neoverse IP"],["SiFive","eda","San Mateo, US","RISC-V processor IP"]];
+let lf="all";
+$("#lf").innerHTML=[["all","All"],...Object.entries(LY)].map(([k,v])=>`<button data-k="${k}" aria-pressed="${k=="all"}">${v}</button>`).join("");
+function rows(){const q=$("#q").value.trim().toLowerCase();const r=CO.filter(c=>(lf=="all"||c[1]==lf)&&(!q||c.join(" ").toLowerCase().includes(q)));
+ $("#rows").innerHTML=r.length?r.map(c=>`<tr><td class="nm">${c[0]}</td><td><span class="lt">${LY[c[1]]}</span></td><td>${c[2]}</td><td class="ds">${c[3]}</td></tr>`).join(""):`<tr><td colspan="4" style="color:var(--mu)">No companies match. Try another layer or search term.</td></tr>`;
+ $("#cnt").textContent=`${r.length} of ${CO.length} companies`}
+$("#lf").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;lf=b.dataset.k;$("#lf").querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x==b));rows()});
+$("#q").addEventListener("input",rows);rows();
+
+/* ---------------- NAV SCROLLSPY ---------------- */
+const links=[...document.querySelectorAll("nav.bar a")];
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.setAttribute("aria-current",a.getAttribute("href")=="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+document.querySelectorAll("main section").forEach(s=>so.observe(s));
+}
+</script>
+</body>
+</html>
