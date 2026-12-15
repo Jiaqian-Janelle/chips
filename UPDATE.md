@@ -2,10 +2,21 @@
 
 This branch (`weekly-data`) is the working copy that the weekly update task edits. The live site
 publishes from `main`. Since 15 Dec 2026 the weekly task publishes itself: after all checks pass it copies
-only `index.html` and `economics/index.html` to `main`. `deploy.sh` remains for manual publishing.
+the three page files below to `main`. `deploy.sh` remains for manual publishing.
+
+## Ownership
+
+Since 15 Dec 2026 the owner has handed all chips work to Claude. The weekly task maintains all three pages
+and publishes them without waiting for review. Any Claude session asked to work on chips follows this runbook.
+
+- Allowed without asking: data, dates, labels, sources, copy fixes to the rules below, and new rows in
+  existing lists, tables and layer maps (policy milestones, deals, partnerships, companies) when a dated source supports them.
+- Resolve flagged items when the evidence is clear. Otherwise carry the flag forward in `CHANGES.md`.
+- Ask the owner first: new sections, redesigns, removing content, or new pages.
 
 - `index.html`: Silicon Atlas
 - `economics/index.html`: Chip Economics
+- `companies/index.html`: Chip Companies by Country (137 companies, revenue in US dollars)
 - `tools/pack.sh`: builds the review zip in `/tmp/out`
 - `tools/deploy.sh`, `tools/preview.sh`: go into the zip for the owner to run
 
@@ -28,7 +39,7 @@ Known dates to watch: China's pause on gallium, germanium and antimony export ba
 2. Record every change in `CHANGES.md`: section, old value, new value, source URL, source date.
 3. Copy rules: English, professional, plain. **No semicolons in visible text.** Keep sentences short.
 4. Update the matching link in the page's Sources list, and the `Data as of` lines (`<p class="asof">`).
-5. Do not restructure sections or styles. Only data, dates, labels and sources change.
+5. Do not restructure sections or styles. Data, dates, labels, sources and new rows in existing lists may change.
 6. After editing, check: zero semicolons in visible text, no horizontal overflow at 390 px and 1360 px,
    no JavaScript errors, every layer map still opens.
 
@@ -87,3 +98,13 @@ Find each value by searching the file for the quoted text.
 | M | #chain | Release cadence status, TSMC capacity, CoWoS, ASML systems, unit shipments, supplier shares, channel data |
 | Q | #pools, #markets | Revenue and margins from the latest quarter |
 | Q | #teardown, #entry | HBM price per GB, design and mask cost estimates |
+
+### companies/index.html
+
+| Tier | Section | What to check |
+|---|---|---|
+| M | Header and footer `data as of` lines | Move to the date of the latest revenue check |
+| M | Method & exchange rates | Monthly average rates from Federal Reserve G.5 and G.5A (FRED) |
+| Q | Directory | Revenue for each company after its quarterly or annual results, with fiscal period and basis |
+| Q | Headline cards | Largest company, record results, country anchors |
+| Event | Directory | Listings, acquisitions over $1B, closures. Add or update the company row |

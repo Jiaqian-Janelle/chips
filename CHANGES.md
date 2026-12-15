@@ -64,3 +64,14 @@ Branch note: `main` had commit 4866302 (raw materials, new compute and market da
 
 - Semicolons in visible text, tooltips and layer-map strings: 0 on both pages.
 - Playwright at 1360×900 and 390×844, both pages: no horizontal overflow, no page errors. The materials and new-compute layer maps open. The accelerator, interconnect, EDA and equipment maps also open with the new figures. The page has no d3 dependency, so no CDN fallback was needed.
+
+## Follow-up 2026-12-15 (published to main)
+
+| Section | Item | Old value | New value | Source | Source date |
+|---|---|---|---|---|---|
+| index #policy | Policy milestones | Last entry Sep 2026 | Added Nov 2026: US remote-access rule replaces the AI Diffusion Rule | https://www.cov.com/en/news-and-insights/insights/2026/12/us-department-of-commerce-publishes-interim-final-rule-addressing-remote-access-to-advanced-semiconductors-and-rescinding-the-ai-diffusion-rule | 1 Dec 2026 (rule effective 19 Nov) |
+| index layer map: New compute | Partnerships | No NVIDIA–Cerebras link | NVIDIA → Cerebras: GB300 prefill with CS-3 decode, multiyear deal | https://www.cerebras.ai/press-release/cerebras-and-nvidia-collaborate-to-accelerate-agentic-inference | 1 Dec 2026 |
+| companies | Copy rule | 146 semicolons in visible text and data strings | 0. Inside brackets they became commas, elsewhere full stops | House rule | n/a |
+| main | Merge | n/a | Chip Companies by Country page (9cdf84b) merged into weekly-data before publishing, so nothing on main was overwritten | n/a | n/a |
+
+Resolved flags: 5 (BIS rule) and 6 (Cerebras and NVIDIA). Carried forward: 1–4 (GPU rental, SambaNova price, output speed, germanium). Flag 9 (footer dates) is closed: the footers stay at 7 December until a full-site check.
