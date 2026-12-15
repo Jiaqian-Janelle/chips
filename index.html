@@ -96,6 +96,7 @@ nav.bar a[aria-current="true"]{color:var(--te);border-bottom-color:var(--te)}
   <a href="#policy">Policy</a>
   <a href="#sources">Sources</a>
   <a href="economics/" style="color:var(--te)">Chip Economics →</a>
+  <a href="companies/" style="color:var(--te)">Companies by country →</a>
 </div></nav>
 
 <main>
@@ -696,7 +697,7 @@ td.nm a.co::after{content:" ↗";font-size:.8em;color:var(--mu)}
 <section class="band" id="players">
  <div class="wrap">
   <h2>Who builds each layer</h2>
-  <p class="lead" style="margin-top:14px">108 companies across ten layers of the stack, from toolmakers to start-ups. Company names open their official websites. Revenue is the latest reported quarter, as in the market map.</p>
+  <p class="lead" style="margin-top:14px">108 companies across ten layers of the stack, from toolmakers to start-ups. Company names open their official websites. Revenue is the latest reported quarter, as in the market map. A wider directory of 137 companies in Germany, the rest of Europe, the United States, China, Japan and South Korea, with annual revenue in US dollars, main business and core technology, is in <a href="companies/">Chip Companies by Country</a>.</p>
   <div class="flt" id="lf" role="group" aria-label="Filter by layer"></div>
   <div class="flt"><input id="q" type="search" placeholder="Search company or technology" aria-label="Search companies"><span class="cnt" id="cnt"></span><span id="lfMap"></span></div>
   <div class="tw pl"><table class="stack"><thead><tr><th>Company</th><th>Layer</th><th>HQ</th><th>Latest quarter revenue</th><th>Role</th></tr></thead><tbody id="rows"></tbody></table></div>
@@ -866,7 +867,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 </main>
 <div class="lm" id="lm" hidden><div class="lmB" id="lmB" role="dialog" aria-modal="true" aria-labelledby="lmT"></div></div>
 <div class="tip" id="tip" role="tooltip"></div>
-<footer><div class="wrap"><span>Silicon Atlas · part of <a href="https://jiaqian-janelle.github.io/">jiaqian-janelle.github.io</a> · companion to the US Physical AI Atlas and <a href="economics/">Chip Economics</a></span><span>Data as of 7 December 2026</span></div></footer>
+<footer><div class="wrap"><span>Silicon Atlas · part of <a href="https://jiaqian-janelle.github.io/">jiaqian-janelle.github.io</a> · companion to the US Physical AI Atlas, <a href="economics/">Chip Economics</a> and <a href="companies/">Chip Companies by Country</a></span><span>Data as of 7 December 2026</span></div></footer>
 
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 <script>
