@@ -437,7 +437,7 @@ document.querySelectorAll("#chain [data-tip]").forEach(el=>{el.addEventListener(
  </div>
 </section>
 </main>
-<footer><div class="wrap"><span>Chip Economics · companion to <a href="../">Silicon Atlas</a> and <a href="../companies/">Chip Companies by Country</a> · part of <a href="https://jiaqian-janelle.github.io/">jiaqian-janelle.github.io</a></span><span>Data as of 7 December 2026 · estimates and assumptions are marked · not investment advice</span></div></footer>
+<footer><div class="wrap"><span>Chip Economics · companion to <a href="../">Silicon Atlas</a>, <a href="../companies/">Chip Companies by Country</a> and the <a href="../tracker/">Supply-chain tracker</a> · part of <a href="https://jiaqian-janelle.github.io/">jiaqian-janelle.github.io</a></span><span>Data as of 7 December 2026 · estimates and assumptions are marked · not investment advice</span></div></footer>
 <div class="tip" id="tip" role="tooltip"></div>
 
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
