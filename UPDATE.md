@@ -1,7 +1,8 @@
 # Silicon Atlas: data update runbook
 
 This branch (`weekly-data`) is the working copy that the weekly update task edits. The live site
-publishes only from `main`, and only when the owner runs `deploy.sh` on their Mac after review.
+publishes from `main`. Since 15 Dec 2026 the weekly task publishes itself: after all checks pass it copies
+only `index.html` and `economics/index.html` to `main`. `deploy.sh` remains for manual publishing.
 
 - `index.html`: Silicon Atlas
 - `economics/index.html`: Chip Economics
