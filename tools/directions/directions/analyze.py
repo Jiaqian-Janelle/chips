@@ -474,6 +474,8 @@ def main(argv=None):
     st = C.settings()
     if a.days:
         st["window_days"] = a.days
+    if os.environ.get("DIRECTIONS_CONCURRENCY", "").isdigit():
+        st["llm"]["concurrency"] = int(os.environ["DIRECTIONS_CONCURRENCY"])
     if llm.FAKE:
         from . import fake
         llm.set_fake_handler(fake.handler)
