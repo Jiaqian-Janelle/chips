@@ -21,7 +21,7 @@ ATOM = "{http://www.w3.org/2005/Atom}"
 def _arxiv_query(q, start, n):
     url = ("https://export.arxiv.org/api/query?" + urllib.parse.urlencode(
         {"search_query": q, "start": start, "max_results": n, "sortBy": "submittedDate", "sortOrder": "descending"}))
-    return C.http_get(url, min_interval=3.1, timeout=60)
+    return C.http_get(url, min_interval=3.5, timeout=60, retries=6, backoff=20)
 
 
 def _parse_arxiv(xml_text, label):
@@ -50,16 +50,18 @@ def _parse_arxiv(xml_text, label):
 
 def collect_arxiv(src, cutoff, limits):
     docs, stats = [], {}
-    kw = src["filter_keywords"]
-    kw_re = re.compile("|".join(re.escape(k.lower()) for k in kw))
-    jobs = [(c, "cat:" + c, False) for c in src["take_all"]]
+    cap = limits["arxiv_per_category"]
+    jobs = [(c, "cat:" + c, None) for c in src["take_all"]]
+    strict = set(src.get("strict_categories", []))
     for c in src["filtered"]:
+        kw = src["strict_keywords"] if c in strict else src["filter_keywords"]
+        kw_re = re.compile("|".join(re.escape(k.lower()) for k in kw))
         for i in range(0, len(kw), 10):
             part = " OR ".join('abs:"%s"' % k if " " in k else "abs:" + k for k in kw[i:i + 10])
-            jobs.append((c, "cat:%s AND (%s)" % (c, part), True))
-    for label, q, filtered in jobs:
+            jobs.append((c, "cat:%s AND (%s)" % (c, part), kw_re))
+    for label, q, kw_re in jobs:
         got, start = 0, 0
-        while got < limits["arxiv_per_category"]:
+        while stats.get(label, 0) + got < cap:
             text = _arxiv_query(q, start, 200)
             if not text:
                 break
@@ -69,7 +71,7 @@ def collect_arxiv(src, cutoff, limits):
             for d in batch:
                 if d["date"] < cutoff:
                     continue
-                if filtered and not kw_re.search((d["title"] + " " + d["summary"]).lower()):
+                if kw_re is not None and not kw_re.search((d["title"] + " " + d["summary"]).lower()):
                     continue
                 docs.append(d)
                 got += 1
@@ -77,7 +79,7 @@ def collect_arxiv(src, cutoff, limits):
             if oldest and oldest < cutoff:
                 break
         stats[label] = stats.get(label, 0) + got
-        C.log(f"  arXiv {label}: {got}")
+        C.log(f"  arXiv {label}: +{got} (total {stats[label]})")
     return docs, stats
 
 
@@ -96,6 +98,7 @@ def _abstract(inv):
 def collect_openalex(taxonomy, cutoff, limits, email):
     docs, stats = [], {}
     key = os.environ.get("OPENALEX_API_KEY", "")
+    email = email or os.environ.get("OPENALEX_EMAIL", "")
     for layer in taxonomy["layers"]:
         n_layer = 0
         for q in layer["queries"]:
@@ -111,7 +114,7 @@ def collect_openalex(taxonomy, cutoff, limits, email):
                     params["mailto"] = email
                 if key:
                     params["api_key"] = key
-                text = C.http_get("https://api.openalex.org/works?" + urllib.parse.urlencode(params), min_interval=0.25)
+                text = C.http_get("https://api.openalex.org/works?" + urllib.parse.urlencode(params), min_interval=1.0, retries=6, backoff=15)
                 if not text:
                     break
                 try:

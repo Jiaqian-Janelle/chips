@@ -15,7 +15,6 @@ import argparse
 import datetime as dt
 import json
 import os
-import random
 import re
 import sys
 from collections import Counter, defaultdict
@@ -31,27 +30,28 @@ STYLE = ("Write in English. Professional, plain, short sentences. Never use semi
 
 # ---------------------------------------------------------------- 0. corpus
 
-def load_corpus(days, cap, seed=7):
+def load_corpus(days, cap, cached=()):
+    """Documents in the window, capped for cost.
+
+    Sampling is stable from run to run: company posts and press are always kept, documents already
+    analysed are always kept (they cost nothing), and the rest are picked by a hash of their id,
+    so next week's run reuses this week's work and only pays for genuinely new documents.
+    """
     cutoff = (C.today() - dt.timedelta(days=days)).isoformat()
     docs = [d for d in C.read_jsonl(os.path.join(C.DATA, "corpus.jsonl")) if d.get("date", "") >= cutoff]
     docs.sort(key=lambda d: d["date"], reverse=True)
     total = len(docs)
     if total <= cap:
         return docs, total, cutoff
-    # Keep every company post and press article. Sample the rest by month and channel so no month dominates.
-    keep = [d for d in docs if d["channel"] in ("company", "press")]
-    rest = [d for d in docs if d["channel"] not in ("company", "press")]
+    cached = set(cached)
+    keep = [d for d in docs if d["channel"] in ("company", "press") or d["id"] in cached]
+    kept = {d["id"] for d in keep}
+    rest = [d for d in docs if d["id"] not in kept]
     room = max(0, cap - len(keep))
-    strata = defaultdict(list)
-    for d in rest:
-        strata[(d["channel"], d["date"][:7])].append(d)
-    rnd = random.Random(seed)
     share = room / max(1, len(rest))
-    for k, items in strata.items():
-        rnd.shuffle(items)
-        keep += items[:max(1, round(len(items) * share))]
+    keep += [d for d in rest if int(d["id"][:8], 16) / 0xFFFFFFFF < share]
     keep.sort(key=lambda d: d["date"], reverse=True)
-    return keep[:cap], total, cutoff
+    return keep[:max(cap, len(kept))], total, cutoff
 
 
 # ---------------------------------------------------------------- 1. extract
@@ -478,7 +478,8 @@ def main(argv=None):
         from . import fake
         llm.set_fake_handler(fake.handler)
     layers = C.load_json("taxonomy.json")["layers"]
-    docs, total, cutoff = load_corpus(st["window_days"], st["limits"]["max_docs_for_analysis"])
+    cached = [r["id"] for r in C.read_jsonl(os.path.join(C.DATA, "extract_cache.jsonl")) if r.get("v") == EXTRACT_VERSION]
+    docs, total, cutoff = load_corpus(st["window_days"], st["limits"]["max_docs_for_analysis"], cached)
     if not docs:
         C.die("The corpus is empty. Run the collector first: python3 -m directions.collect")
     C.log(f"Analysing {len(docs)} of {total} documents since {cutoff}")

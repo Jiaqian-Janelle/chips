@@ -1,35 +1,39 @@
 {
   "window_days": 365,
   "momentum_recent_days": 90,
-
-  "contact_email": "",
+  "contact_email": "Jiaqian-Janelle@users.noreply.github.com",
   "note_contact_email": "Optional. OpenAlex and arXiv ask crawlers for a contact address. Filling it in gives faster, more reliable OpenAlex access.",
-
   "limits": {
     "arxiv_per_category": 1500,
-    "openalex_per_query": 120,
+    "openalex_per_query": 100,
     "feed_pages_wordpress": 12,
     "google_news_months": 12,
     "max_docs_for_analysis": 6000
   },
-
   "models": {
     "extract": "claude-haiku-5-5",
     "synthesize": "claude-opus-5-5",
     "note": "extract reads every document (many calls, short answers). synthesize writes the commentary (about 30 calls). Any Claude model string works here."
   },
-
   "llm": {
     "extract_batch": 25,
     "map_batch": 150,
     "concurrency": 4,
     "max_retries": 6
   },
-
   "price_per_million_tokens": {
     "note": "Used only for the cost estimate printed before analysis. Check current prices at https://docs.claude.com and edit these numbers.",
-    "claude-haiku-5-5": {"input": 1.0, "output": 5.0},
-    "claude-sonnet-5-5": {"input": 3.0, "output": 15.0},
-    "claude-opus-5-5": {"input": 5.0, "output": 25.0}
+    "claude-haiku-5-5": {
+      "input": 1.0,
+      "output": 5.0
+    },
+    "claude-sonnet-5-5": {
+      "input": 3.0,
+      "output": 15.0
+    },
+    "claude-opus-5-5": {
+      "input": 5.0,
+      "output": 25.0
+    }
   }
 }

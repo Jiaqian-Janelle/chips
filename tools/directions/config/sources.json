@@ -1,61 +1,301 @@
 {
   "note": "Where the collector reads from. 'feed' is optional: when it is missing or broken, the collector looks for an RSS link on 'home', then falls back to Google News for 'news_query'. Add or remove entries freely.",
-
   "arxiv": {
-    "take_all": ["cs.AR", "cs.ET"],
-    "filtered": ["cs.DC", "cs.PF", "cs.LG", "eess.SY", "physics.app-ph", "physics.optics", "cond-mat.mes-hall"],
-    "filter_keywords": ["accelerator", "hardware", "chip", "GPU", "TPU", "NPU", "FPGA", "ASIC", "kernel", "inference serving", "KV cache", "scheduler", "scheduling", "runtime", "compiler", "quantization", "attention", "memory bandwidth", "HBM", "DRAM", "interconnect", "photonic", "chiplet", "packaging", "transistor", "lithography", "in-memory", "neuromorphic", "spiking", "energy efficiency", "datacenter", "data center", "cluster", "throughput", "latency", "FlashAttention", "CUDA", "Triton", "RISC-V", "SRAM", "systolic"]
+    "take_all": [
+      "cs.AR",
+      "cs.ET"
+    ],
+    "filtered": [
+      "cs.DC",
+      "cs.PF",
+      "cs.LG",
+      "eess.SY",
+      "physics.app-ph",
+      "physics.optics",
+      "cond-mat.mes-hall"
+    ],
+    "filter_keywords": [
+      "accelerator",
+      "hardware",
+      "chip",
+      "GPU",
+      "TPU",
+      "NPU",
+      "FPGA",
+      "ASIC",
+      "KV cache",
+      "inference serving",
+      "LLM serving",
+      "LLM inference",
+      "scheduler",
+      "kernel",
+      "HBM",
+      "DRAM",
+      "memory bandwidth",
+      "interconnect",
+      "photonic",
+      "chiplet",
+      "packaging",
+      "transistor",
+      "lithography",
+      "in-memory",
+      "neuromorphic",
+      "spiking",
+      "datacenter",
+      "data center",
+      "FlashAttention",
+      "CUDA",
+      "Triton",
+      "RISC-V",
+      "SRAM",
+      "systolic"
+    ],
+    "strict_categories": [
+      "cs.LG"
+    ],
+    "strict_keywords": [
+      "GPU",
+      "TPU",
+      "FPGA",
+      "ASIC",
+      "accelerator",
+      "hardware",
+      "KV cache",
+      "LLM serving",
+      "inference serving",
+      "FlashAttention",
+      "CUDA",
+      "Triton kernel",
+      "memory bandwidth",
+      "HBM",
+      "on-chip",
+      "chip"
+    ]
   },
-
   "openalex": {
     "note": "Searches title and abstract for each layer's queries in config/taxonomy.json. Records the type of each author's institution (education, company, government) so the page can show how much research comes from companies.",
-    "types": ["article", "preprint", "proceedings-article"]
+    "types": [
+      "article",
+      "preprint",
+      "proceedings-article"
+    ]
   },
-
   "industry": [
-    {"name": "NVIDIA", "home": "https://developer.nvidia.com/blog/", "feed": "https://developer.nvidia.com/blog/feed", "news_query": "NVIDIA (GPU OR inference OR datacenter OR NVLink OR CUDA)"},
-    {"name": "NVIDIA newsroom", "home": "https://nvidianews.nvidia.com/", "feed": "https://nvidianews.nvidia.com/releases.xml"},
-    {"name": "AMD", "home": "https://rocm.blogs.amd.com/", "news_query": "AMD (Instinct OR ROCm OR EPYC OR chiplet)"},
-    {"name": "Intel", "home": "https://www.intel.com/content/www/us/en/newsroom/home.html", "news_query": "Intel (foundry OR 18A OR 14A OR Gaudi OR packaging)"},
-    {"name": "Google", "home": "https://research.google/blog/", "news_query": "Google TPU"},
-    {"name": "Google Cloud", "home": "https://cloud.google.com/blog/", "feed": "https://cloudblog.withgoogle.com/rss/"},
-    {"name": "Meta", "home": "https://engineering.fb.com/", "feed": "https://engineering.fb.com/feed/", "news_query": "Meta MTIA chip"},
-    {"name": "Microsoft", "home": "https://www.microsoft.com/en-us/research/blog/", "feed": "https://www.microsoft.com/en-us/research/feed/", "news_query": "Microsoft Maia chip"},
-    {"name": "AWS", "home": "https://aws.amazon.com/blogs/machine-learning/", "feed": "https://aws.amazon.com/blogs/machine-learning/feed/", "news_query": "AWS Trainium"},
-    {"name": "AWS HPC", "home": "https://aws.amazon.com/blogs/hpc/", "feed": "https://aws.amazon.com/blogs/hpc/feed/"},
-    {"name": "Arm", "home": "https://newsroom.arm.com/", "news_query": "Arm (Neoverse OR chiplet OR CSS)"},
-    {"name": "Qualcomm", "home": "https://www.qualcomm.com/news/onq", "news_query": "Qualcomm (AI200 OR inference OR Snapdragon NPU)"},
-    {"name": "Broadcom", "home": "https://www.broadcom.com/blog", "news_query": "Broadcom (Tomahawk OR XPU OR co-packaged optics)"},
-    {"name": "Marvell", "home": "https://www.marvell.com/blogs.html", "news_query": "Marvell (custom silicon OR optical DSP OR XPU)"},
-    {"name": "TSMC", "home": "https://pr.tsmc.com/english/latest-news", "news_query": "TSMC (CoWoS OR A16 OR N2 OR SoIC OR packaging)"},
-    {"name": "Samsung Semiconductor", "home": "https://news.samsungsemiconductor.com/global/", "news_query": "Samsung (HBM4 OR foundry OR 2nm)"},
-    {"name": "SK hynix", "home": "https://news.skhynix.com/", "feed": "https://news.skhynix.com/feed/", "news_query": "SK hynix (HBM OR CXL OR PIM)"},
-    {"name": "Micron", "home": "https://www.micron.com/about/blog", "news_query": "Micron (HBM OR memory AI)"},
-    {"name": "ASML", "home": "https://www.asml.com/en/news", "news_query": "ASML (High-NA OR EUV)"},
-    {"name": "Applied Materials", "home": "https://www.appliedmaterials.com/us/en/blog.html", "news_query": "Applied Materials (hybrid bonding OR GAA OR backside power)"},
-    {"name": "Lam Research", "home": "https://newsroom.lamresearch.com/", "news_query": "Lam Research (etch OR deposition OR 3D NAND)"},
-    {"name": "imec", "home": "https://www.imec-int.com/en/press", "news_query": "imec (CFET OR 2D materials OR chiplet OR photonics)"},
-    {"name": "Synopsys", "home": "https://www.synopsys.com/blogs/chip-design.html", "news_query": "Synopsys (AI OR multi-die OR verification)"},
-    {"name": "Cadence", "home": "https://community.cadence.com/cadence_blogs_8/", "news_query": "Cadence (AI design OR Cerebrus OR verification)"},
-    {"name": "Cerebras", "home": "https://www.cerebras.ai/blog", "news_query": "Cerebras"},
-    {"name": "Groq", "home": "https://groq.com/blog", "news_query": "Groq LPU"},
-    {"name": "SambaNova", "home": "https://sambanova.ai/blog", "news_query": "SambaNova"},
-    {"name": "Tenstorrent", "home": "https://tenstorrent.com/en/vision", "news_query": "Tenstorrent"},
-    {"name": "Lightmatter", "home": "https://lightmatter.co/blog/", "news_query": "Lightmatter photonic"},
-    {"name": "Ayar Labs", "home": "https://ayarlabs.com/blog/", "news_query": "Ayar Labs optical I/O"},
-    {"name": "PyTorch", "home": "https://pytorch.org/blog/", "feed": "https://pytorch.org/feed.xml"},
-    {"name": "vLLM", "home": "https://blog.vllm.ai/", "feed": "https://blog.vllm.ai/feed.xml"},
-    {"name": "LMSYS / SGLang", "home": "https://lmsys.org/blog/", "feed": "https://lmsys.org/rss.xml"},
-    {"name": "Together AI", "home": "https://www.together.ai/blog", "news_query": "Together AI kernel OR inference"},
-    {"name": "Hugging Face", "home": "https://huggingface.co/blog", "feed": "https://huggingface.co/blog/feed.xml"}
+    {
+      "name": "NVIDIA",
+      "home": "https://developer.nvidia.com/blog/",
+      "feed": "https://developer.nvidia.com/blog/feed",
+      "news_query": "NVIDIA (GPU OR inference OR datacenter OR NVLink OR CUDA)"
+    },
+    {
+      "name": "NVIDIA newsroom",
+      "home": "https://nvidianews.nvidia.com/",
+      "feed": "https://nvidianews.nvidia.com/releases.xml"
+    },
+    {
+      "name": "AMD",
+      "home": "https://rocm.blogs.amd.com/",
+      "news_query": "AMD (Instinct OR ROCm OR EPYC OR chiplet)"
+    },
+    {
+      "name": "Intel",
+      "home": "https://www.intel.com/content/www/us/en/newsroom/home.html",
+      "news_query": "Intel (foundry OR 18A OR 14A OR Gaudi OR packaging)"
+    },
+    {
+      "name": "Google",
+      "home": "https://research.google/blog/",
+      "news_query": "Google TPU"
+    },
+    {
+      "name": "Google Cloud",
+      "home": "https://cloud.google.com/blog/",
+      "feed": "https://cloudblog.withgoogle.com/rss/"
+    },
+    {
+      "name": "Meta",
+      "home": "https://engineering.fb.com/",
+      "feed": "https://engineering.fb.com/feed/",
+      "news_query": "Meta MTIA chip"
+    },
+    {
+      "name": "Microsoft",
+      "home": "https://www.microsoft.com/en-us/research/blog/",
+      "feed": "https://www.microsoft.com/en-us/research/feed/",
+      "news_query": "Microsoft Maia chip"
+    },
+    {
+      "name": "AWS",
+      "home": "https://aws.amazon.com/blogs/machine-learning/",
+      "feed": "https://aws.amazon.com/blogs/machine-learning/feed/",
+      "news_query": "AWS Trainium"
+    },
+    {
+      "name": "AWS HPC",
+      "home": "https://aws.amazon.com/blogs/hpc/",
+      "feed": "https://aws.amazon.com/blogs/hpc/feed/"
+    },
+    {
+      "name": "Arm",
+      "home": "https://newsroom.arm.com/",
+      "news_query": "Arm (Neoverse OR chiplet OR CSS)"
+    },
+    {
+      "name": "Qualcomm",
+      "home": "https://www.qualcomm.com/news/onq",
+      "news_query": "Qualcomm (AI200 OR inference OR Snapdragon NPU)"
+    },
+    {
+      "name": "Broadcom",
+      "home": "https://www.broadcom.com/blog",
+      "news_query": "Broadcom (Tomahawk OR XPU OR co-packaged optics)"
+    },
+    {
+      "name": "Marvell",
+      "home": "https://www.marvell.com/blogs.html",
+      "news_query": "Marvell (custom silicon OR optical DSP OR XPU)"
+    },
+    {
+      "name": "TSMC",
+      "home": "https://pr.tsmc.com/english/latest-news",
+      "news_query": "TSMC (CoWoS OR A16 OR N2 OR SoIC OR packaging)"
+    },
+    {
+      "name": "Samsung Semiconductor",
+      "home": "https://news.samsungsemiconductor.com/global/",
+      "news_query": "Samsung (HBM4 OR foundry OR 2nm)"
+    },
+    {
+      "name": "SK hynix",
+      "home": "https://news.skhynix.com/",
+      "feed": "https://news.skhynix.com/feed/",
+      "news_query": "SK hynix (HBM OR CXL OR PIM)"
+    },
+    {
+      "name": "Micron",
+      "home": "https://www.micron.com/about/blog",
+      "news_query": "Micron (HBM OR memory AI)"
+    },
+    {
+      "name": "ASML",
+      "home": "https://www.asml.com/en/news",
+      "news_query": "ASML (High-NA OR EUV)"
+    },
+    {
+      "name": "Applied Materials",
+      "home": "https://www.appliedmaterials.com/us/en/blog.html",
+      "news_query": "Applied Materials (hybrid bonding OR GAA OR backside power)"
+    },
+    {
+      "name": "Lam Research",
+      "home": "https://newsroom.lamresearch.com/",
+      "news_query": "Lam Research (etch OR deposition OR 3D NAND)"
+    },
+    {
+      "name": "imec",
+      "home": "https://www.imec-int.com/en/press",
+      "news_query": "imec (CFET OR 2D materials OR chiplet OR photonics)"
+    },
+    {
+      "name": "Synopsys",
+      "home": "https://www.synopsys.com/blogs/chip-design.html",
+      "news_query": "Synopsys (AI OR multi-die OR verification)"
+    },
+    {
+      "name": "Cadence",
+      "home": "https://community.cadence.com/cadence_blogs_8/",
+      "news_query": "Cadence (AI design OR Cerebrus OR verification)"
+    },
+    {
+      "name": "Cerebras",
+      "home": "https://www.cerebras.ai/blog",
+      "news_query": "Cerebras"
+    },
+    {
+      "name": "Groq",
+      "home": "https://groq.com/blog",
+      "news_query": "Groq LPU"
+    },
+    {
+      "name": "SambaNova",
+      "home": "https://sambanova.ai/blog",
+      "news_query": "SambaNova"
+    },
+    {
+      "name": "Tenstorrent",
+      "home": "https://tenstorrent.com/en/vision",
+      "news_query": "Tenstorrent"
+    },
+    {
+      "name": "Lightmatter",
+      "home": "https://lightmatter.co/blog/",
+      "news_query": "Lightmatter photonic"
+    },
+    {
+      "name": "Ayar Labs",
+      "home": "https://ayarlabs.com/blog/",
+      "news_query": "Ayar Labs optical I/O"
+    },
+    {
+      "name": "PyTorch",
+      "home": "https://pytorch.org/blog/",
+      "feed": "https://pytorch.org/feed.xml"
+    },
+    {
+      "name": "vLLM",
+      "home": "https://blog.vllm.ai/",
+      "feed": "https://blog.vllm.ai/feed.xml"
+    },
+    {
+      "name": "LMSYS / SGLang",
+      "home": "https://lmsys.org/blog/",
+      "feed": "https://lmsys.org/rss.xml"
+    },
+    {
+      "name": "Together AI",
+      "home": "https://www.together.ai/blog",
+      "news_query": "Together AI kernel OR inference"
+    },
+    {
+      "name": "Hugging Face",
+      "home": "https://huggingface.co/blog",
+      "feed": "https://huggingface.co/blog/feed.xml"
+    }
   ],
-
   "press": [
-    {"name": "Semiconductor Engineering", "home": "https://semiengineering.com/", "feed": "https://semiengineering.com/feed/", "wordpress": true},
-    {"name": "IEEE Spectrum", "home": "https://spectrum.ieee.org/", "feed": "https://spectrum.ieee.org/feeds/topic/semiconductors.rss"},
-    {"name": "The Next Platform", "home": "https://www.nextplatform.com/", "feed": "https://www.nextplatform.com/feed/", "wordpress": true},
-    {"name": "ServeTheHome", "home": "https://www.servethehome.com/", "feed": "https://www.servethehome.com/feed/", "wordpress": true},
-    {"name": "Chips and Cheese", "home": "https://chipsandcheese.com/", "feed": "https://chipsandcheese.com/feed/", "wordpress": true},
-    {"name": "SemiAnalysis", "home": "https://newsletter.semianalysis.com/", "feed": "https://newsletter.semianalysis.com/feed"}
+    {
+      "name": "Semiconductor Engineering",
+      "home": "https://semiengineering.com/",
+      "feed": "https://semiengineering.com/feed/",
+      "wordpress": true
+    },
+    {
+      "name": "IEEE Spectrum",
+      "home": "https://spectrum.ieee.org/",
+      "feed": "https://spectrum.ieee.org/feeds/topic/semiconductors.rss"
+    },
+    {
+      "name": "The Next Platform",
+      "home": "https://www.nextplatform.com/",
+      "feed": "https://www.nextplatform.com/feed/",
+      "wordpress": true
+    },
+    {
+      "name": "ServeTheHome",
+      "home": "https://www.servethehome.com/",
+      "feed": "https://www.servethehome.com/feed/",
+      "wordpress": true
+    },
+    {
+      "name": "Chips and Cheese",
+      "home": "https://chipsandcheese.com/",
+      "feed": "https://chipsandcheese.com/feed/",
+      "wordpress": true
+    },
+    {
+      "name": "SemiAnalysis",
+      "home": "https://newsletter.semianalysis.com/",
+      "feed": "https://newsletter.semianalysis.com/feed"
+    }
   ]
 }

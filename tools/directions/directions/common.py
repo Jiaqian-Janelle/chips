@@ -63,7 +63,7 @@ _CTX = _ssl_context()
 _last_call = {}
 
 
-def http_get(url, headers=None, timeout=30, retries=3, min_interval=0.0, host_key=None):
+def http_get(url, headers=None, timeout=30, retries=3, min_interval=0.0, host_key=None, backoff=5):
     """GET a URL and return text. Retries on 429/5xx and network errors.
 
     min_interval spaces calls to the same host (arXiv asks for 3 s).
@@ -85,7 +85,11 @@ def http_get(url, headers=None, timeout=30, retries=3, min_interval=0.0, host_ke
                 return raw.decode(charset, errors="replace")
         except urllib.error.HTTPError as e:
             if e.code in (429, 500, 502, 503, 504) and attempt < retries - 1:
-                time.sleep(5 * (attempt + 1))
+                ra = e.headers.get("Retry-After") if e.headers else None
+                wait = backoff * (attempt + 1)
+                if ra and ra.isdigit():
+                    wait = max(wait, min(int(ra), 300))
+                time.sleep(wait)
                 continue
             log(f"    http {e.code}: {url[:120]}")
             return None
