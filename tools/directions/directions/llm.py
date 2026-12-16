@@ -41,6 +41,41 @@ def api_key():
     return ""
 
 
+_tok = {"value": "", "at": 0.0}
+
+
+def cli_token(force=False):
+    """Short-lived token from a Claude Console sign-in (`ant auth login`), refreshed every 5 minutes.
+    `ant auth print-credentials` renews the token itself when it is about to expire."""
+    import shutil
+    import subprocess
+    with _lock:
+        if not force and _tok["value"] and time.time() - _tok["at"] < 300:
+            return _tok["value"]
+        if not shutil.which("ant"):
+            return ""
+        try:
+            out = subprocess.run(["ant", "auth", "print-credentials", "--access-token"],
+                                 capture_output=True, text=True, timeout=60)
+        except Exception:
+            return ""
+        t = (out.stdout or "").strip().splitlines()
+        _tok["value"] = t[-1].strip() if out.returncode == 0 and t else ""
+        _tok["at"] = time.time()
+        return _tok["value"]
+
+
+def _auth_headers(force=False):
+    key = api_key()
+    if key:
+        return {"x-api-key": key}
+    tok = cli_token(force)
+    if tok:
+        return {"Authorization": "Bearer " + tok}
+    C.die("No Claude credentials. Either sign in with `ant auth login` (no key needed), "
+          "or run: export ANTHROPIC_API_KEY=sk-ant-...")
+
+
 def _record(model, u):
     with _lock:
         d = usage.setdefault(model, {"input": 0, "output": 0})
@@ -56,9 +91,7 @@ def call(task, system, user, model, max_tokens=4000, retries=6):
         out = _fake_handler(task, user)
         _record(model, {"input_tokens": len(system + user) // 4, "output_tokens": len(out) // 4})
         return out
-    key = api_key()
-    if not key:
-        C.die("No Claude API key. Run: export ANTHROPIC_API_KEY=sk-ant-...   (or put that line in ~/.chips-directions.env)")
+    headers = _auth_headers()
     body = json.dumps({
         "model": model, "max_tokens": max_tokens, "system": system,
         "messages": [{"role": "user", "content": user}],
@@ -72,7 +105,7 @@ def call(task, system, user, model, max_tokens=4000, retries=6):
     last = ""
     for attempt in range(retries):
         req = urllib.request.Request(API, data=body, method="POST", headers={
-            "x-api-key": key, "anthropic-version": "2023-06-01", "content-type": "application/json"})
+            **headers, "anthropic-version": "2023-06-01", "content-type": "application/json"})
         try:
             with urllib.request.urlopen(req, timeout=300, context=ctx) as r:
                 res = json.loads(r.read().decode("utf-8"))
@@ -80,8 +113,11 @@ def call(task, system, user, model, max_tokens=4000, retries=6):
             return "".join(b.get("text", "") for b in res.get("content", []) if b.get("type") == "text")
         except urllib.error.HTTPError as e:
             last = e.read().decode("utf-8", "replace")[:300]
+            if e.code == 401 and "Authorization" in headers and attempt < retries - 1:
+                headers = _auth_headers(force=True)  # sign-in token expired: renew once and retry
+                continue
             if e.code in (401, 403):
-                C.die("Claude API rejected the key (HTTP %d). Check ANTHROPIC_API_KEY. %s" % (e.code, last))
+                C.die("Claude API rejected the credentials (HTTP %d). Check ANTHROPIC_API_KEY, or run `ant auth login` again. %s" % (e.code, last))
             if e.code == 404 or (e.code == 400 and "model" in last):
                 C.die("Model '%s' was not found. Change 'models' in config/settings.json. %s" % (model, last))
             if e.code in (429, 500, 502, 503, 529):

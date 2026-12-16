@@ -21,12 +21,27 @@ G="git -C $REPO -c user.name=Jiaqian-Janelle -c user.email=Jiaqian-Janelle@users
 command -v python3 >/dev/null || { echo "python3 not found. Install it with: xcode-select --install"; exit 1; }
 python3 -c 'import sys; sys.exit(0 if sys.version_info >= (3, 9) else 1)' || { echo "Python 3.9 or newer is needed."; exit 1; }
 
+# Claude credentials: an API key if one is set or saved, otherwise sign in with the Claude Console (no key needed).
 if [ -z "${ANTHROPIC_API_KEY:-}" ] && ! grep -qs ANTHROPIC_API_KEY "$HOME/.chips-directions.env"; then
-  printf "Paste your Claude API key (input hidden): "; read -rs KEY; echo
-  [ -n "$KEY" ] || { echo "No key given. Stopping."; exit 1; }
-  export ANTHROPIC_API_KEY="$KEY"
-  printf "Save it to ~/.chips-directions.env for next time? [y/N] "; read -r SAVE
-  if [ "$SAVE" = "y" ] || [ "$SAVE" = "Y" ]; then (umask 077; echo "ANTHROPIC_API_KEY=$KEY" > "$HOME/.chips-directions.env"); echo "Saved (readable only by you)."; fi
+  if ! command -v ant >/dev/null; then
+    if command -v brew >/dev/null; then
+      echo "== Installing the Claude command-line tool (ant) =="
+      brew install anthropics/tap/ant
+    else
+      echo "Homebrew is not installed, so the no-key sign-in is not available."
+      printf "Paste a Claude API key instead (input hidden), or press Enter to stop: "; read -rs KEY; echo
+      [ -n "$KEY" ] || { echo "Stopped. Install Homebrew from https://brew.sh and run this again to sign in without a key."; exit 1; }
+      export ANTHROPIC_API_KEY="$KEY"
+    fi
+  fi
+  if [ -z "${ANTHROPIC_API_KEY:-}" ]; then
+    if ! ant auth print-credentials --access-token >/dev/null 2>&1; then
+      echo "== Sign in to Claude in the browser window that opens (choose your organization and workspace) =="
+      ant auth login
+    fi
+    ant auth print-credentials --access-token >/dev/null 2>&1 || { echo "Sign-in did not complete. Run this again."; exit 1; }
+    echo "Signed in to Claude. No API key needed."
+  fi
 fi
 
 echo "== Updating the code =="
