@@ -18,6 +18,10 @@ on:
         description: "Rebuild the problem lists (true/false)"
         required: false
         default: "false"
+      collect:
+        description: "Collect new documents first (true/false). false = analyse the saved data only"
+        required: false
+        default: "true"
 
 permissions:
   contents: write
@@ -53,6 +57,7 @@ jobs:
           ls -la "$TOOL/data"
 
       - name: Collect
+        if: github.event.inputs.collect != 'false'
         working-directory: tools/directions
         run: python -m directions.collect --days "${{ github.event.inputs.days || '365' }}"
 
