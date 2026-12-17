@@ -1,0 +1,286 @@
+{
+ "note": "Tickers on Yahoo Finance symbols (local listings, local currency). 'name' must match the Silicon Atlas market map so revenue data joins. 'news' is the company name used by the Directions collector.",
+ "indices": [
+  {
+   "sym": "^SOX",
+   "name": "PHLX Semiconductor",
+   "fallback": "SOXX"
+  },
+  {
+   "sym": "^NDX",
+   "name": "Nasdaq-100"
+  },
+  {
+   "sym": "^GSPC",
+   "name": "S&P 500"
+  },
+  {
+   "sym": "^TNX",
+   "name": "US 10Y yield"
+  },
+  {
+   "sym": "^VIX",
+   "name": "VIX"
+  }
+ ],
+ "companies": [
+  {
+   "name": "NVIDIA",
+   "sym": "NVDA",
+   "segment": "Chip design",
+   "news": "NVIDIA"
+  },
+  {
+   "name": "Broadcom",
+   "sym": "AVGO",
+   "segment": "Chip design",
+   "news": "Broadcom"
+  },
+  {
+   "name": "AMD",
+   "sym": "AMD",
+   "segment": "Chip design",
+   "news": "AMD"
+  },
+  {
+   "name": "Qualcomm",
+   "sym": "QCOM",
+   "segment": "Chip design",
+   "news": "Qualcomm"
+  },
+  {
+   "name": "MediaTek",
+   "sym": "2454.TW",
+   "segment": "Chip design",
+   "news": "MediaTek"
+  },
+  {
+   "name": "Marvell",
+   "sym": "MRVL",
+   "segment": "Chip design",
+   "news": "Marvell"
+  },
+  {
+   "name": "Realtek",
+   "sym": "2379.TW",
+   "segment": "Chip design",
+   "news": "Realtek"
+  },
+  {
+   "name": "Astera Labs",
+   "sym": "ALAB",
+   "segment": "Chip design",
+   "news": "Astera Labs"
+  },
+  {
+   "name": "Credo",
+   "sym": "CRDO",
+   "segment": "Chip design",
+   "news": "Credo"
+  },
+  {
+   "name": "Cerebras",
+   "sym": "CBRS",
+   "segment": "Chip design",
+   "news": "Cerebras"
+  },
+  {
+   "name": "Samsung (chips)",
+   "sym": "005930.KS",
+   "segment": "Memory",
+   "news": "Samsung Semiconductor"
+  },
+  {
+   "name": "SK hynix",
+   "sym": "000660.KS",
+   "segment": "Memory",
+   "news": "SK hynix"
+  },
+  {
+   "name": "Micron",
+   "sym": "MU",
+   "segment": "Memory",
+   "news": "Micron"
+  },
+  {
+   "name": "Kioxia",
+   "sym": "285A.T",
+   "segment": "Memory",
+   "news": "Kioxia"
+  },
+  {
+   "name": "Sandisk",
+   "sym": "SNDK",
+   "segment": "Memory",
+   "news": "Sandisk"
+  },
+  {
+   "name": "Nanya",
+   "sym": "2408.TW",
+   "segment": "Memory",
+   "news": "Nanya"
+  },
+  {
+   "name": "TSMC",
+   "sym": "2330.TW",
+   "segment": "Foundry & IDM",
+   "news": "TSMC"
+  },
+  {
+   "name": "Intel",
+   "sym": "INTC",
+   "segment": "Foundry & IDM",
+   "news": "Intel"
+  },
+  {
+   "name": "SMIC",
+   "sym": "0981.HK",
+   "segment": "Foundry & IDM",
+   "news": "SMIC"
+  },
+  {
+   "name": "UMC",
+   "sym": "2303.TW",
+   "segment": "Foundry & IDM",
+   "news": "UMC"
+  },
+  {
+   "name": "GlobalFoundries",
+   "sym": "GFS",
+   "segment": "Foundry & IDM",
+   "news": "GlobalFoundries"
+  },
+  {
+   "name": "Hua Hong",
+   "sym": "1347.HK",
+   "segment": "Foundry & IDM",
+   "news": "Hua Hong"
+  },
+  {
+   "name": "ASML",
+   "sym": "ASML.AS",
+   "segment": "Equipment",
+   "news": "ASML"
+  },
+  {
+   "name": "Applied Materials",
+   "sym": "AMAT",
+   "segment": "Equipment",
+   "news": "Applied Materials"
+  },
+  {
+   "name": "Lam Research",
+   "sym": "LRCX",
+   "segment": "Equipment",
+   "news": "Lam Research"
+  },
+  {
+   "name": "Tokyo Electron",
+   "sym": "8035.T",
+   "segment": "Equipment",
+   "news": "Tokyo Electron"
+  },
+  {
+   "name": "KLA",
+   "sym": "KLAC",
+   "segment": "Equipment",
+   "news": "KLA"
+  },
+  {
+   "name": "Texas Instruments",
+   "sym": "TXN",
+   "segment": "Analog, MCU & power",
+   "news": "Texas Instruments"
+  },
+  {
+   "name": "Infineon",
+   "sym": "IFX.DE",
+   "segment": "Analog, MCU & power",
+   "news": "Infineon"
+  },
+  {
+   "name": "Analog Devices",
+   "sym": "ADI",
+   "segment": "Analog, MCU & power",
+   "news": "Analog Devices"
+  },
+  {
+   "name": "NXP",
+   "sym": "NXPI",
+   "segment": "Analog, MCU & power",
+   "news": "NXP"
+  },
+  {
+   "name": "STMicroelectronics",
+   "sym": "STM",
+   "segment": "Analog, MCU & power",
+   "news": "STMicroelectronics"
+  },
+  {
+   "name": "Renesas",
+   "sym": "6723.T",
+   "segment": "Analog, MCU & power",
+   "news": "Renesas"
+  },
+  {
+   "name": "onsemi",
+   "sym": "ON",
+   "segment": "Analog, MCU & power",
+   "news": "onsemi"
+  },
+  {
+   "name": "Microchip",
+   "sym": "MCHP",
+   "segment": "Analog, MCU & power",
+   "news": "Microchip"
+  },
+  {
+   "name": "Monolithic Power",
+   "sym": "MPWR",
+   "segment": "Analog, MCU & power",
+   "news": "Monolithic Power"
+  },
+  {
+   "name": "ASE",
+   "sym": "3711.TW",
+   "segment": "Packaging & test",
+   "news": "ASE"
+  },
+  {
+   "name": "Advantest",
+   "sym": "6857.T",
+   "segment": "Packaging & test",
+   "news": "Advantest"
+  },
+  {
+   "name": "Amkor",
+   "sym": "AMKR",
+   "segment": "Packaging & test",
+   "news": "Amkor"
+  },
+  {
+   "name": "Teradyne",
+   "sym": "TER",
+   "segment": "Packaging & test",
+   "news": "Teradyne"
+  },
+  {
+   "name": "Synopsys",
+   "sym": "SNPS",
+   "segment": "EDA & IP",
+   "news": "Synopsys"
+  },
+  {
+   "name": "Cadence",
+   "sym": "CDNS",
+   "segment": "EDA & IP",
+   "news": "Cadence"
+  },
+  {
+   "name": "Arm",
+   "sym": "ARM",
+   "segment": "EDA & IP",
+   "news": "Arm"
+  }
+ ]
+}

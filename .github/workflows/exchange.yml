@@ -1,0 +1,60 @@
+name: exchange
+
+# Silicon Exchange: end-of-day prices for listed chip companies, published at
+# https://jiaqian-janelle.github.io/chips/exchange/
+# Runs after the US close on weekdays. The market note uses ANTHROPIC_API_KEY when set.
+
+on:
+  schedule:
+    - cron: "37 22 * * 1-5"   # 22:37 UTC, after the US close
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pages: write
+
+concurrency:
+  group: exchange
+  cancel-in-progress: false
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Headlines from Directions
+        run: |
+          mkdir -p /tmp/dir
+          if git ls-remote --exit-code --heads origin directions-data >/dev/null; then
+            git fetch -q origin directions-data
+            git archive origin/directions-data data/corpus.jsonl | tar -x -C /tmp/dir || true
+          fi
+          ls -la /tmp/dir/data 2>/dev/null || echo "no Directions corpus yet"
+
+      - name: Collect prices
+        run: python tools/exchange/collect.py
+
+      - name: Build data and market note
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: python tools/exchange/build.py --corpus /tmp/dir/data/corpus.jsonl
+
+      - name: Publish
+        run: |
+          set -e
+          git config user.name "Jiaqian-Janelle"
+          git config user.email "Jiaqian-Janelle@users.noreply.github.com"
+          git add exchange/data.json tools/exchange/prices.json
+          if git diff --cached --quiet; then echo "No change."; exit 0; fi
+          git commit -q -m "Exchange data $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done
+          curl -s -X POST -H "Authorization: Bearer ${{ github.token }}" -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/pages/builds" || true

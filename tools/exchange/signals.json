@@ -1,0 +1,32 @@
+{
+  "note": "Physical market signals shown beside the share prices. Maintained by the weekly chips task from the same register as Silicon Atlas (UPDATE.md). Keep values in step with the pages. 'dir' is the direction of the latest change: up, down or flat.",
+  "groups": [
+    {"name": "Compute rental", "items": [
+      {"item": "H100 rental", "value": "$2.98", "unit": "per GPU-hour", "dir": "up", "asof": "2026-12-02", "source": "Ornn index", "url": "https://data.ornn.com/gpu-cloud-price-comparison"},
+      {"item": "H200 rental", "value": "$6.69", "unit": "per GPU-hour", "dir": "flat", "asof": "2026-12-02", "source": "Ornn index", "url": "https://data.ornn.com/gpu-cloud-price-comparison"},
+      {"item": "B200 rental", "value": "$8.92", "unit": "per GPU-hour", "dir": "up", "asof": "2026-12-02", "source": "Ornn index", "url": "https://data.ornn.com/gpu-cloud-price-comparison"},
+      {"item": "B300 rental", "value": "$10.76", "unit": "per GPU-hour", "dir": "flat", "asof": "2026-12-02", "source": "Ornn index", "url": "https://data.ornn.com/gpu-cloud-price-comparison"},
+      {"item": "H100 rental index", "value": "$3.18", "unit": "per GPU-hour, +61% y/y", "dir": "up", "asof": "2026-12-05", "source": "Silicon Data", "url": "https://www.silicondata.com/products/silicon-index"}
+    ]},
+    {"name": "Tokens", "items": [
+      {"item": "gpt-oss-120b on Cerebras", "value": "$0.75", "unit": "per 1M output tokens", "dir": "flat", "asof": "2026-12-14", "source": "OpenRouter, Artificial Analysis", "url": "https://openrouter.ai/models/openai/gpt-oss-120b"},
+      {"item": "gpt-oss-120b on Groq", "value": "$0.71", "unit": "per 1M output tokens", "dir": "up", "asof": "2026-12-01", "source": "Groq, OpenRouter", "url": "https://openrouter.ai/models/openai/gpt-oss-120b"},
+      {"item": "gpt-oss-120b on CoreWeave", "value": "$0.17", "unit": "per 1M output tokens", "dir": "flat", "asof": "2026-12-14", "source": "OpenRouter", "url": "https://openrouter.ai/models/openai/gpt-oss-120b"}
+    ]},
+    {"name": "Memory", "items": [
+      {"item": "HBM4 cost to NVIDIA", "value": "$31–32", "unit": "per GB, est.", "dir": "up", "asof": "2026-11", "source": "Fubon Research via TrendForce", "url": "https://www.trendforce.com/news/?p=62555"},
+      {"item": "Blended HBM price, 2027", "value": "+121%", "unit": "forecast", "dir": "up", "asof": "2026-09-29", "source": "TrendForce", "url": "https://www.trendforce.com/presscenter/news/20260929-13255.html"}
+    ]},
+    {"name": "Materials", "items": [
+      {"item": "Gallium outside vs inside China", "value": "~$2,100 vs ~$300", "unit": "per kg", "dir": "flat", "asof": "2026-08", "source": "S&P Global", "url": "https://www.metaltechnews.com/story/2026/08/12/tech-metals/sandp-illuminates-critical-mineral-markets/2881.html"},
+      {"item": "Germanium ingot, China", "value": "27,250", "unit": "yuan per kg, +102% in 2026", "dir": "up", "asof": "2026-10-13", "source": "SMM", "url": "https://news.metal.com/newscontent/104154997-germanium-prices-have-risen-nearly-102-this-year-minor-metals-sector-active-yunnan-germanium-and-china-northern-rare-earth-lead-gains-smm-flash"},
+      {"item": "Tungsten APT, Rotterdam", "value": "$2,600–2,930", "unit": "per mtu", "dir": "down", "asof": "2026-12-04", "source": "Fastmarkets", "url": "https://www.fastmarkets.com/insights/tungsten-markets-navigate-challenging-times-as-2026-ends-headwinds-tailwinds-on-the-horizon-2027-preview/"},
+      {"item": "Helium spot vs contract", "value": "$1,000–1,200 vs $500–550", "unit": "per Mcf", "dir": "flat", "asof": "2026", "source": "Fusion Worldwide, Barron's", "url": "https://info.fusionww.com/blog/helium-shortage-2026?hs_amp=true"},
+      {"item": "300 mm wafer contracts, 2027", "value": "+15–40%", "unit": "long-term agreements", "dir": "up", "asof": "2026-09-25", "source": "TrendForce", "url": "https://www.trendforce.com/news/2026/09/25/news-12-inch-wafer-price-hikes-loom-for-2027-as-ai-demand-tightens-supply-with-ltas-reportedly-up-15-40/"}
+    ]},
+    {"name": "Capacity and spend", "items": [
+      {"item": "Wafer fab equipment, 2026", "value": "$156.7B", "unit": "+34%, then +32% in 2027", "dir": "up", "asof": "2026-12-09", "source": "SEMI", "url": "https://www.semi.org/en/semi-press-release/global-semiconductor-equipment-sales-projected-to-reach-a-record-of-279-billion-dollars-in-2028-semi-reports"},
+      {"item": "Big-four cloud capex, 2026", "value": "~$725B", "unit": "+77% on 2025", "dir": "up", "asof": "2026", "source": "Tom's Hardware", "url": "https://www.tomshardware.com/tech-industry/big-tech/big-techs-ai-spending-plans-reach-725-billion"}
+    ]}
+  ]
+}

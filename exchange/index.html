@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Silicon Exchange</title>
+<meta name="description" content="Silicon Exchange: end-of-day market screen for 42 listed chip companies, the PHLX Semiconductor index, segment indices, breadth, movers, revenue, headlines and physical price signals. Part of Silicon Atlas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap">
+<style>
+/* VOICE: an exchange screen for the chip sector: dense, numeric, every figure dated, no predictions.
+   IDEA: the Physical AI Exchange layout, fed by real end-of-day prices instead of a simulation.
+   COLOUR: Silicon Atlas graphite and cyan, green for up, red for down, copper for physical signals. */
+:root{color-scheme:dark;--bg:#06090D;--p1:#0C1218;--p2:#111921;--ln:#1C2833;--ink:#E8EEF2;--mu:#8496A5;--te:#3DD6C8;--cu:#E8915A;--up:#2ECC71;--dn:#F05252;
+--fb:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--fm:"IBM Plex Mono",ui-monospace,Menlo,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:56px}
+body{margin:0;background:radial-gradient(1100px 480px at 75% -10%,#0B1C24aa,transparent),var(--bg);color:var(--ink);font:13.5px/1.5 var(--fb);overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--te)}
+.m{font-family:var(--fm);font-variant-numeric:tabular-nums}
+.up{color:var(--up)}.dn{color:var(--dn)}.mu{color:var(--mu)}.flat{color:var(--mu)}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(2vw,14px)}
+header.bar{position:sticky;top:0;z-index:30;background:rgba(6,9,13,.94);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--ln)}
+header.bar .wrap{display:flex;align-items:center;gap:14px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.logo{font-weight:700;letter-spacing:.16em;font-size:14px;white-space:nowrap}.logo b{color:var(--te);font-weight:700}
+.pill{font:600 10.5px/1 var(--fb);letter-spacing:.12em;padding:5px 9px;border-radius:999px;border:1px solid var(--ln);color:var(--mu);white-space:nowrap}
+.pill.eod{color:var(--te);border-color:#164a46}
+.nav{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.nav a{flex:none;color:var(--mu);text-decoration:none;font-weight:500;font-size:13px;padding:5px 9px;border-radius:7px;white-space:nowrap}
+@media (max-width:900px){.nav{order:3;flex:1 1 100%}.asof{margin-left:auto}}
+.nav a:hover{color:var(--ink);background:var(--p2)}
+.asof{margin-left:auto;color:var(--mu);font-size:12px;white-space:nowrap}
+.tape{margin:12px 0 0;border:1px solid var(--ln);border-radius:10px;background:var(--p1);overflow:hidden;white-space:nowrap}
+.tape .track{display:inline-block;padding:8px 0;animation:scroll 90s linear infinite}
+.tape:hover .track{animation-play-state:paused}
+@keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.tape .track{animation:none}}
+.tk{display:inline-block;padding:0 16px;border-right:1px solid var(--ln);font-size:12.5px}
+.tk b{color:var(--mu);font-weight:600;margin-right:6px}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:12px}
+.cell{background:var(--p1);border:1px solid var(--ln);border-radius:10px;padding:10px 12px;display:grid;gap:2px}
+.cell .l{font-size:11.5px;color:var(--mu);letter-spacing:.03em}
+.cell .v{font:500 20px/1.2 var(--fm)}
+.cell .s{font:500 12px/1.3 var(--fm)}
+.cell svg{height:26px;margin-top:2px}
+.note{margin-top:12px;background:linear-gradient(180deg,#0E1820,var(--p1));border:1px solid var(--ln);border-radius:12px;padding:14px 16px;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:18px}
+.note h1{font-size:clamp(18px,2.2vw,24px);line-height:1.25;margin:4px 0 8px;letter-spacing:-.01em}
+.note p{margin:0;color:#C9D3DB;font-size:14.5px;line-height:1.6}
+.note ul{margin:6px 0 0;padding-left:18px;color:#C9D3DB;font-size:13.5px}
+.k{font-size:11px;letter-spacing:.14em;color:var(--mu);font-weight:600;text-transform:uppercase}
+@media (max-width:820px){.note{grid-template-columns:1fr}}
+.grid{display:grid;grid-template-columns:minmax(0,330px) minmax(0,1fr) minmax(0,310px);gap:12px;margin-top:12px;align-items:start}
+@media (max-width:1180px){.grid{grid-template-columns:minmax(0,300px) minmax(0,1fr)}.grid>.right{grid-column:1/-1}}
+@media (max-width:760px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--p1);border:1px solid var(--ln);border-radius:12px;overflow:hidden}
+.ph{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid var(--ln)}
+.ph .k{margin-right:auto}
+.seg{display:flex;gap:3px;flex-wrap:wrap}
+.seg button{font:500 12px/1 var(--fb);color:var(--mu);background:transparent;border:1px solid var(--ln);border-radius:6px;padding:6px 8px;min-height:30px;cursor:pointer}
+.seg button[aria-pressed=true]{color:var(--bg);background:var(--te);border-color:var(--te)}
+select,input[type=search]{font:inherit;font-size:12.5px;color:var(--ink);background:var(--p2);border:1px solid var(--ln);border-radius:6px;padding:6px 8px;min-height:30px}
+.wl{max-height:690px;overflow:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:7px 10px;border-bottom:1px solid var(--ln);text-align:left;white-space:nowrap}
+th{font-size:11px;font-weight:600;color:var(--mu);letter-spacing:.06em;text-transform:uppercase;background:var(--p2);position:sticky;top:0;cursor:pointer;user-select:none}
+td.n,th.n{text-align:right}
+.wl tr{cursor:pointer}.wl tbody tr:hover{background:var(--p2)}.wl tr[aria-selected=true]{background:#0F2026;box-shadow:inset 3px 0 0 var(--te)}
+.sym{font:600 12.5px/1.2 var(--fm)}.nm{color:var(--mu);font-size:11.5px;display:block;overflow:hidden;text-overflow:ellipsis;max-width:150px}
+.chead{padding:12px 14px;border-bottom:1px solid var(--ln);display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline}
+.chead .big{font:600 26px/1 var(--fm)}
+.chead .nm2{font-size:15px;font-weight:600}
+.chart{padding:6px 8px 0}
+.chart svg text{font:11px var(--fm);fill:var(--mu)}
+.grid-l line{stroke:var(--ln)}
+.stats{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,120px),1fr));border-top:1px solid var(--ln)}
+.stats>div{padding:8px 12px;border-right:1px solid var(--ln);border-bottom:1px solid var(--ln)}
+.stats .l{font-size:11px;color:var(--mu)}.stats .v{font:500 14px/1.3 var(--fm)}
+.rng{position:relative;height:6px;border-radius:3px;background:linear-gradient(90deg,#8a2d2d,#3a4b58,#24804f);margin-top:7px}
+.rng i{position:absolute;top:-4px;width:3px;height:14px;background:var(--ink);border-radius:2px}
+.news{list-style:none;margin:0;padding:6px 12px 10px;display:grid;gap:9px}
+.news li{font-size:13px;line-height:1.4}.news .s{display:block;color:var(--mu);font-size:11.5px;margin-top:2px}
+.news a{color:var(--ink);text-decoration:none}.news a:hover{color:var(--te)}
+.mv{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--ln)}
+.mv>div{background:var(--p1);padding:8px 12px}
+.mv ol{margin:4px 0 0;padding:0;list-style:none;display:grid;gap:3px}
+.mv li{display:flex;justify-content:space-between;gap:8px;font-size:12.5px}
+section.band{margin-top:22px}
+section.band>h2{font-size:clamp(18px,2vw,22px);margin:0 0 4px;letter-spacing:-.01em}
+.lead{color:var(--mu);font-size:13.5px;max-width:90ch;margin:0 0 10px}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:12px}
+@media (max-width:980px){.two{grid-template-columns:1fr}}
+.lg{display:flex;flex-wrap:wrap;gap:6px 14px;padding:8px 12px;font-size:12px;color:var(--mu)}
+.lg span{cursor:pointer}.lg i{display:inline-block;width:10px;height:3px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.lg span[aria-pressed=false]{opacity:.35}
+.heat{display:flex;flex-wrap:wrap;gap:3px;padding:10px}
+.tile{flex:1 1 auto;min-width:76px;min-height:58px;border-radius:6px;padding:6px 8px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;border:1px solid rgba(255,255,255,.04)}
+.tile b{font:600 12px/1.2 var(--fm)}.tile span{font:500 12px/1.2 var(--fm)}.tile small{font-size:10.5px;opacity:.8;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sigs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:12px}
+.sig h3{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--cu);margin:0;padding:10px 12px;border-bottom:1px solid var(--ln)}
+.sig ul{list-style:none;margin:0;padding:4px 12px 10px}
+.sig li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:7px 0;border-bottom:1px solid var(--ln)}
+.sig li:last-child{border-bottom:0}
+.sig .it{font-size:13px}.sig .val{font:600 13.5px/1.3 var(--fm);text-align:right}
+.sig .meta{grid-column:1/-1;font-size:11.5px;color:var(--mu)}
+.ntape{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,380px),1fr));gap:0 18px;padding:6px 12px 10px}
+.ntape div{display:grid;grid-template-columns:84px 1fr;gap:8px;padding:7px 0;border-bottom:1px solid var(--ln);font-size:13px}
+.ntape a{color:var(--ink);text-decoration:none}.ntape a:hover{color:var(--te)}
+.src{font-size:12px;color:var(--mu);line-height:1.55}
+#tip{position:fixed;z-index:50;pointer-events:none;background:#0A1016;border:1px solid var(--ln);border-radius:8px;padding:7px 9px;font-size:12px;max-width:280px;opacity:0;line-height:1.45}
+footer{border-top:1px solid var(--ln);margin-top:28px;padding:18px 0 36px;color:var(--mu);font-size:12.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:8px 18px;justify-content:space-between}
+.empty{padding:40px 16px;color:var(--mu);text-align:center}
+:focus-visible{outline:2px solid var(--te);outline-offset:2px}
+</style>
+</head>
+<body>
+<header class="bar"><div class="wrap">
+ <div class="logo">SILICON <b>EXCHANGE</b></div>
+ <span class="pill eod">END OF DAY</span>
+ <nav class="nav" aria-label="Sections"><a href="#screen">Screen</a><a href="#segments">Segments</a><a href="#heat">Heat map</a><a href="#growth">Growth vs price</a><a href="#signals">Physical signals</a><a href="#tape">Headlines</a><a href="#method">Method</a><a href="../">Silicon Atlas</a><a href="../directions/">Directions</a></nav>
+ <span class="asof m" id="asof"></span>
+</div></header>
+<main class="wrap" id="screen">
+ <div class="tape" aria-label="Ticker tape"><div class="track m" id="tape"></div></div>
+ <div class="strip" id="strip"></div>
+ <div class="note" id="note"></div>
+ <div class="grid">
+  <div class="panel">
+   <div class="ph"><span class="k">Watchlist</span><select id="segF" aria-label="Segment"></select></div>
+   <div class="ph" style="padding-top:6px;padding-bottom:8px"><div class="seg" id="perB" role="group" aria-label="Period"></div><input type="search" id="q" placeholder="Filter" aria-label="Filter companies" style="width:90px"></div>
+   <div class="wl"><table><thead><tr><th data-s="sym">Symbol</th><th class="n" data-s="last">Last</th><th class="n" data-s="chg">Chg %</th></tr></thead><tbody id="wl"></tbody></table></div>
+  </div>
+  <div class="panel">
+   <div class="chead" id="chead"></div>
+   <div class="ph" style="border-top:0"><div class="seg" id="rngB" role="group" aria-label="Chart range"></div><div class="seg" id="optB" role="group" aria-label="Chart options"></div></div>
+   <div class="chart" id="chart"></div>
+   <div class="stats" id="stats"></div>
+  </div>
+  <div class="right" style="display:grid;gap:12px">
+   <div class="panel"><div class="ph"><span class="k">Movers</span><div class="seg" id="mvB" role="group" aria-label="Movers period"></div></div><div class="mv" id="movers"></div></div>
+   <div class="panel"><div class="ph"><span class="k">Headlines</span><span class="mu" id="newsFor"></span></div><ul class="news" id="news"></ul></div>
+  </div>
+ </div>
+
+ <section class="band" id="segments">
+  <h2>Segments</h2>
+  <p class="lead">Equal-weighted index of each segment, rebased to 100 one year ago, against the PHLX Semiconductor index. Select a segment in the legend to hide or show it.</p>
+  <div class="two">
+   <div class="panel"><div class="lg" id="segLg"></div><div class="chart" id="segChart"></div></div>
+   <div class="panel"><div style="overflow-x:auto"><table><thead><tr><th>Segment</th><th class="n">Names</th><th class="n">1D</th><th class="n">1W</th><th class="n">1M</th><th class="n">YTD</th><th class="n">1Y</th><th class="n">Revenue, latest qtr</th></tr></thead><tbody id="segT"></tbody></table></div>
+    <div class="lg" id="breadth" style="border-top:1px solid var(--ln)"></div></div>
+  </div>
+ </section>
+
+ <section class="band" id="heat">
+  <h2>Heat map</h2>
+  <p class="lead">Tile size follows latest-quarter revenue from the Silicon Atlas market map. Colour shows the price change over the chosen period. Select a tile to open the company above.</p>
+  <div class="panel"><div class="ph"><span class="k">Colour by</span><div class="seg" id="heatB" role="group" aria-label="Heat map period"></div></div><div class="heat" id="heatG"></div></div>
+ </section>
+
+ <section class="band" id="growth">
+  <h2>Revenue growth against share-price move</h2>
+  <p class="lead">Each dot is a company. Across is year-on-year growth in latest-quarter revenue. Up is the share-price change over three months. Names far right and low have growing sales that the share price has not followed. Names high and left have moved ahead of sales.</p>
+  <div class="panel"><div class="chart" id="scatter"></div></div>
+ </section>
+
+ <section class="band" id="signals">
+  <h2>Physical signals</h2>
+  <p class="lead">Prices in the physical chip market that move before earnings do: compute rental, token prices, memory, materials and capacity spend. Updated weekly with Silicon Atlas.</p>
+  <div class="sigs" id="sigs"></div>
+ </section>
+
+ <section class="band" id="tape">
+  <h2>Headlines, past 30 days</h2>
+  <p class="lead">Company announcements, engineering posts, trade press and news about the tracked companies, collected weekly by <a href="../directions/">Directions</a>.</p>
+  <div class="panel"><div class="ntape" id="ntape"></div></div>
+ </section>
+
+ <section class="band" id="method">
+  <h2>Method</h2>
+  <div class="panel" style="padding:14px 16px"><p class="src" id="meth"></p></div>
+ </section>
+</main>
+<footer><div class="wrap"><span>Silicon Exchange · part of <a href="../">Silicon Atlas</a> · <a href="../directions/">Directions</a> · <a href="https://jiaqian-janelle.github.io/MARKET/exchange.html">Physical AI Exchange</a></span><span>End-of-day data · local currencies · not investment advice</span></div></footer>
+<div id="tip" role="tooltip"></div>
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const f2=(v,d=2)=>v==null?"–":Number(v).toLocaleString("en-US",{minimumFractionDigits:d,maximumFractionDigits:d});
+const fp=v=>v==null?"–":(v>0?"+":"")+Number(v).toFixed(2)+"%";
+const cls=v=>v==null?"flat":v>0?"up":v<0?"dn":"flat";
+const PER=[["d1","1D"],["w1","1W"],["m1","1M"],["m3","3M"],["ytd","YTD"],["y1","1Y"]];
+const tip=$("#tip");
+function showTip(e,h){tip.innerHTML=h;tip.style.opacity=1;const r=tip.getBoundingClientRect();let x=e.clientX+14,y=e.clientY+14;if(x+r.width>innerWidth-8)x=e.clientX-r.width-14;if(y+r.height>innerHeight-8)y=e.clientY-r.height-14;tip.style.left=x+"px";tip.style.top=y+"px"}
+function tips(root){root.querySelectorAll("[data-tip]").forEach(el=>{el.addEventListener("mousemove",e=>showTip(e,el.dataset.tip));el.addEventListener("mouseleave",()=>tip.style.opacity=0)})}
+function spark(v,w,h,c){v=v.filter(x=>x!=null);if(v.length<2)return"";const mn=Math.min(...v),mx=Math.max(...v),X=i=>i*w/(v.length-1),Y=x=>h-2-(h-4)*(x-mn)/((mx-mn)||1);
+ return `<svg viewBox="0 0 ${w} ${h}" preserveAspectRatio="none" aria-hidden="true"><path d="${v.map((x,i)=>(i?"L":"M")+X(i).toFixed(1)+","+Y(x).toFixed(1)).join("")}" fill="none" stroke="${c}" stroke-width="1.5"/></svg>`}
+function segBtns(el,opts,cur,fn){el.innerHTML=opts.map(([k,l])=>`<button aria-pressed="${k===cur}" data-k="${k}">${l}</button>`).join("");el.onclick=e=>{const b=e.target.closest("button");if(!b)return;el.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));fn(b.dataset.k)}}
+
+fetch("data.json",{cache:"no-cache"}).then(r=>r.json()).then(init).catch(()=>{$("#screen").innerHTML='<div class="empty">Market data is not available yet. It is collected after each trading day.</div>'});
+
+function init(D){
+ const C=D.companies,BY=Object.fromEntries(C.map(c=>[c.sym,c])),I=D.indices,SOX=I["^SOX"]||{};
+ const ad=new Date(D.as_of+"T00:00:00");
+ $("#asof").textContent="Close "+ad.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+ const short=c=>/^\d/.test(c.sym)?(c.name||c.sym).replace(/ \(.*\)$/,""):c.sym.replace(/\.(TW|KS|T|HK|AS|DE)$/,"");
+ /* tape */
+ const tk=C.slice().sort((a,b)=>(b.rev_q||0)-(a.rev_q||0)).map(c=>`<span class="tk"><b>${esc(short(c))}</b>${f2(c.last)} <span class="${cls(c.d1)}">${fp(c.d1)}</span></span>`).join("");
+ $("#tape").innerHTML=tk+tk;
+ /* strip */
+ const cells=[];
+ for(const [sym,ix] of Object.entries(I)){const yld=sym==="^TNX";cells.push(`<div class="cell"><span class="l">${esc(ix.name)}${ix.proxy?" ("+esc(ix.proxy)+")":""}</span><span class="v">${f2(ix.last)}${yld?"%":""}</span><span class="s"><span class="${cls(ix.d1)}">${fp(ix.d1)}</span> <span class="mu">· YTD</span> <span class="${cls(ix.ytd)}">${fp(ix.ytd)}</span></span>${spark(ix.spark||[],160,26,(ix.m3||0)>=0?"var(--up)":"var(--dn)")}</div>`)}
+ const B=D.breadth;
+ cells.push(`<div class="cell"><span class="l">Breadth, ${C.length} names</span><span class="v"><span class="up">${B.advancers}</span> <span class="mu">/</span> <span class="dn">${B.decliners}</span></span><span class="s mu">up / down today</span></div>`);
+ cells.push(`<div class="cell"><span class="l">Above 50-day average</span><span class="v">${B.above50_pct}%</span><span class="s mu">${B.above200_pct}% above 200-day · ${B.near_high} near 52-week high</span></div>`);
+ $("#strip").innerHTML=cells.join("");
+ /* note */
+ const N=D.note||{};
+ $("#note").innerHTML=`<div><span class="k">Market note · ${esc(D.as_of)}</span><h1>${esc(N.headline||"")}</h1><p>${esc(N.note||"")}</p></div><div>${(N.watch||[]).length?`<span class="k">What to watch</span><ul>${N.watch.map(w=>"<li>"+esc(w)+"</li>").join("")}</ul>`:""}${N.plain?'<p class="mu" style="font-size:12px;margin-top:8px">Numbers-only note. The written note returns once the daily analysis runs.</p>':""}</div>`;
+
+ /* watchlist */
+ let per="d1",seg="all",sel=(C.find(c=>c.sym==="NVDA")||C[0]).sym,sortK="chg",sortD=-1,q="";
+ $("#segF").innerHTML=`<option value="all">All segments</option>`+D.segments.map(s=>`<option>${esc(s.name)}</option>`).join("");
+ $("#segF").onchange=e=>{seg=e.target.value;drawWL()};
+ $("#q").oninput=e=>{q=e.target.value.toLowerCase();drawWL()};
+ segBtns($("#perB"),PER,per,k=>{per=k;drawWL()});
+ document.querySelectorAll(".wl th").forEach(th=>th.onclick=()=>{const k=th.dataset.s;sortD=k===sortK?-sortD:-1;sortK=k;drawWL()});
+ function drawWL(){let rows=C.filter(c=>(seg==="all"||c.segment===seg)&&(!q||(c.sym+" "+c.name).toLowerCase().includes(q)));
+  const key=c=>sortK==="sym"?c.sym:sortK==="last"?c.last:(c[per]??-1e9);
+  rows.sort((a,b)=>{const x=key(a),y=key(b);return (x>y?1:x<y?-1:0)*sortD});
+  $("#wl").innerHTML=rows.map(c=>`<tr data-s="${c.sym}" aria-selected="${c.sym===sel}"><td><span class="sym">${esc(short(c))}</span><span class="nm">${esc(c.name)}</span></td><td class="n m">${f2(c.last)}</td><td class="n m ${cls(c[per])}">${fp(c[per])}</td></tr>`).join("")}
+ $("#wl").onclick=e=>{const tr=e.target.closest("tr");if(tr){sel=tr.dataset.s;drawWL();drawCo()}};
+ drawWL();
+
+ /* chart */
+ let rng=126,ovl={sox:true,ma:true};
+ segBtns($("#rngB"),[["21","1M"],["63","3M"],["126","6M"],["260","1Y"]],"126",k=>{rng=+k;drawCo()});
+ $("#optB").innerHTML=`<button aria-pressed="true" data-k="sox">vs SOX</button><button aria-pressed="true" data-k="ma">50 / 200-day</button>`;
+ $("#optB").onclick=e=>{const b=e.target.closest("button");if(!b)return;ovl[b.dataset.k]=!ovl[b.dataset.k];b.setAttribute("aria-pressed",ovl[b.dataset.k]);drawCo()};
+ function sma(arr,n,i){if(i<n-1)return null;let s=0;for(let k=i-n+1;k<=i;k++)s+=arr[k];return s/n}
+ function drawCo(){const c=BY[sel];if(!c)return;
+  $("#chead").innerHTML=`<span class="sym" style="font-size:16px">${esc(short(c))}</span><span class="nm2">${esc(c.name)}</span><span class="mu">${esc(c.segment)} · ${esc(c.exch)} · ${esc(c.ccy)}</span><span class="big">${f2(c.last)}</span><span class="m ${cls(c.d1)}" style="font-size:15px">${fp(c.d1)}</span><span class="mu m" style="margin-left:auto">${esc(c.date)}</span>`;
+  const all=c.bars,closes=all.map(b=>b[4]),start=Math.max(0,all.length-rng),bars=all.slice(start);
+  const w=860,h=330,vh=56,pl=8,pr=58,pt=10,pb=22,cw=(w-pl-pr)/bars.length;
+  let lo=Math.min(...bars.map(b=>b[3])),hi=Math.max(...bars.map(b=>b[2]));
+  const soxB=(SOX.bars||[]),soxMap=Object.fromEntries(soxB.map(b=>[b[0],b[4]]));
+  let soxL=null;if(ovl.sox&&soxB.length){let base=null,last=null;soxL=bars.map(b=>{const v=soxMap[b[0]]??last;last=v;if(base==null&&v!=null)base=v;return v!=null&&base?bars[0][4]*v/base:null});const sv=soxL.filter(x=>x!=null);if(sv.length){lo=Math.min(lo,...sv);hi=Math.max(hi,...sv)}}
+  const pad=(hi-lo)*.06;lo-=pad;hi+=pad;
+  const Y=v=>pt+(h-vh-pt-pb)*(1-(v-lo)/(hi-lo)),X=i=>pl+cw*(i+.5);
+  let g="";for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4;g+=`<g class="grid-l"><line x1="${pl}" x2="${w-pr}" y1="${Y(v)}" y2="${Y(v)}"/></g><text x="${w-pr+6}" y="${Y(v)+4}">${f2(v,v>=1000?0:2)}</text>`}
+  const step=Math.max(1,Math.floor(bars.length/6));bars.forEach((b,i)=>{if(i%step===0)g+=`<text x="${X(i)}" y="${h-6}" text-anchor="middle">${b[0].slice(5)}</text>`});
+  const vmax=Math.max(1,...bars.map(b=>b[5]));let vol="",cand="";
+  bars.forEach((b,i)=>{const up=b[4]>=b[1],col=up?"var(--up)":"var(--dn)",x=X(i),bw=Math.max(1,cw*.62);
+   vol+=`<rect x="${x-bw/2}" y="${h-pb-vh*b[5]/vmax}" width="${bw}" height="${vh*b[5]/vmax}" fill="${col}" opacity=".28"/>`;
+   cand+=`<line x1="${x}" x2="${x}" y1="${Y(b[2])}" y2="${Y(b[3])}" stroke="${col}" stroke-width="1"/><rect x="${x-bw/2}" y="${Y(Math.max(b[1],b[4]))}" width="${bw}" height="${Math.max(1,Math.abs(Y(b[1])-Y(b[4])))}" fill="${col}"/>`});
+  let lines="";const path=(arr,col,dash)=>{let d="";arr.forEach((v,i)=>{if(v==null)return;d+=(d?"L":"M")+X(i).toFixed(1)+","+Y(v).toFixed(1)});return d?`<path d="${d}" fill="none" stroke="${col}" stroke-width="1.4" ${dash?'stroke-dasharray="4 3"':""}/>`:""};
+  if(ovl.ma){lines+=path(bars.map((b,i)=>sma(closes,50,start+i)),"#C9A227")+path(bars.map((b,i)=>sma(closes,200,start+i)),"#7FA7FF")}
+  if(soxL)lines+=path(soxL,"var(--te)",true);
+  const hits=bars.map((b,i)=>`<rect x="${X(i)-cw/2}" y="${pt}" width="${cw}" height="${h-pt-pb}" fill="transparent" data-tip="<b>${b[0]}</b><br>O ${f2(b[1])} H ${f2(b[2])}<br>L ${f2(b[3])} C ${f2(b[4])}<br>Vol ${Number(b[5]).toLocaleString('en-US')}"/>`).join("");
+  $("#chart").innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="${esc(c.name)} daily price">${g}${vol}${cand}${lines}${hits}</svg><div class="lg" style="padding:2px 4px 6px"><span><i style="background:#C9A227"></i>50-day</span><span><i style="background:#7FA7FF"></i>200-day</span><span><i style="background:var(--te)"></i>SOX, rebased to the first bar</span></div>`;
+  tips($("#chart"));
+  const pos=c.hi52>c.lo52?100*(c.last-c.lo52)/(c.hi52-c.lo52):50;
+  $("#stats").innerHTML=PER.map(([k,l])=>`<div><div class="l">${l}</div><div class="v ${cls(c[k])}">${fp(c[k])}</div></div>`).join("")+
+   `<div style="grid-column:span 2"><div class="l">52-week range</div><div class="v">${f2(c.lo52)} – ${f2(c.hi52)} <span class="${cls(c.off_hi)}" style="font-size:12px">${fp(c.off_hi)} from high</span></div><div class="rng"><i style="left:calc(${pos.toFixed(1)}% - 1px)"></i></div></div>`+
+   `<div><div class="l">20-day volatility</div><div class="v">${c.vol20==null?"–":c.vol20+"%"}</div></div><div><div class="l">RSI 14</div><div class="v">${c.rsi14??"–"}</div></div>`+
+   `<div><div class="l">3M vs SOX</div><div class="v ${cls(c.rs_m3)}">${c.rs_m3==null?"–":(c.rs_m3>0?"+":"")+c.rs_m3+" pts"}</div></div><div><div class="l">Volume vs 20-day</div><div class="v">${c.vol_ratio==null?"–":c.vol_ratio+"×"}</div></div>`+
+   `<div><div class="l">Revenue, latest qtr</div><div class="v">${c.rev_q==null?"–":"$"+f2(c.rev_q)+"B"}</div></div><div><div class="l">Revenue growth y/y</div><div class="v ${cls(c.rev_growth)}">${c.rev_growth==null?"–":(c.rev_growth>0?"+":"")+c.rev_growth+"%"}</div></div>`;
+  $("#newsFor").textContent=c.name;
+  $("#news").innerHTML=(c.news||[]).length?c.news.map(n=>`<li><a href="${esc(n.u)}" rel="noopener">${esc(n.t)}</a><span class="s">${esc(n.src)} · ${esc(n.d)}</span></li>`).join(""):'<li class="mu">No headlines in the past 30 days.</li>'}
+ drawCo();
+
+ /* movers */
+ segBtns($("#mvB"),[["d1","1D"],["m1","1M"],["ytd","YTD"]],"d1",k=>drawMv(k));
+ function drawMv(k){const v=C.filter(c=>c[k]!=null).sort((a,b)=>b[k]-a[k]);const li=c=>`<li data-s="${c.sym}" style="cursor:pointer"><span><span class="sym">${esc(short(c))}</span></span><span class="m ${cls(c[k])}">${fp(c[k])}</span></li>`;
+  $("#movers").innerHTML=`<div><span class="k up">Up</span><ol>${v.slice(0,6).map(li).join("")}</ol></div><div><span class="k dn">Down</span><ol>${v.slice(-6).reverse().map(li).join("")}</ol></div>`;
+  const sp=(D.movers.vol_spikes||[]);if(sp.length)$("#movers").innerHTML+=`<div style="grid-column:1/-1"><span class="k">Volume spikes</span><ol>${sp.map(s=>`<li data-s="${s.sym}" style="cursor:pointer"><span class="sym">${esc(short(BY[s.sym]||{sym:s.sym}))}</span><span class="m">${s.vol_ratio}× · <span class="${cls(s.d1)}">${fp(s.d1)}</span></span></li>`).join("")}</ol></div>`}
+ $("#movers").onclick=e=>{const li=e.target.closest("[data-s]");if(li){sel=li.dataset.s;drawWL();drawCo();$("#chead").scrollIntoView({behavior:"smooth",block:"center"})}};
+ drawMv("d1");
+
+ /* segments */
+ const COL=["#3DD6C8","#E8915A","#7FA7FF","#C9A227","#62D394","#D77BD0","#F05252"];const on={};
+ D.segments.forEach((s,i)=>on[s.name]=true);
+ function drawSeg(){const cal=D.calendar,w=860,h=300,pl=8,pr=46,pt=10,pb=22;const series=D.segments.map((s,i)=>({n:s.name,v:s.index,c:COL[i%COL.length]})).filter(s=>on[s.n]);
+  const soxB=SOX.bars||[];let soxV=null;if(soxB.length){const m=Object.fromEntries(soxB.map(b=>[b[0],b[4]]));let base=null,last=null;soxV=cal.map(d=>{const v=m[d]??last;last=v;if(base==null&&v!=null)base=v;return v!=null&&base?100*v/base:null})}
+  const vals=series.flatMap(s=>s.v).concat(soxV||[]).filter(x=>x!=null);const lo=Math.min(...vals)*.97,hi=Math.max(...vals)*1.03;
+  const X=i=>pl+(w-pl-pr)*i/(cal.length-1),Y=v=>pt+(h-pt-pb)*(1-(v-lo)/(hi-lo));
+  let g="";for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4;g+=`<g class="grid-l"><line x1="${pl}" x2="${w-pr}" y1="${Y(v)}" y2="${Y(v)}"/></g><text x="${w-pr+6}" y="${Y(v)+4}">${v.toFixed(0)}</text>`}
+  const step=Math.floor(cal.length/6);cal.forEach((d,i)=>{if(i%step===0)g+=`<text x="${X(i)}" y="${h-6}" text-anchor="middle">${d.slice(2,7).replace("-","/")}</text>`});
+  const p=(v,c,dash)=>{let d="";v.forEach((x,i)=>{if(x==null)return;d+=(d?"L":"M")+X(i).toFixed(1)+","+Y(x).toFixed(1)});return`<path d="${d}" fill="none" stroke="${c}" stroke-width="${dash?1.4:1.8}" ${dash?'stroke-dasharray="4 3"':""}/>`};
+  $("#segChart").innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Segment indices">${g}${series.map(s=>p(s.v,s.c)).join("")}${soxV?p(soxV,"#E8EEF2",true):""}</svg>`;
+  $("#segLg").innerHTML=D.segments.map((s,i)=>`<span data-n="${esc(s.name)}" aria-pressed="${on[s.name]}" role="button" tabindex="0"><i style="background:${COL[i%COL.length]}"></i>${esc(s.name)}</span>`).join("")+`<span><i style="background:#E8EEF2"></i>SOX</span>`}
+ $("#segLg").onclick=e=>{const s=e.target.closest("[data-n]");if(s){on[s.dataset.n]=!on[s.dataset.n];drawSeg()}};
+ drawSeg();
+ $("#segT").innerHTML=D.segments.map(s=>`<tr><td>${esc(s.name)}</td><td class="n m">${s.n}</td>${["d1","w1","m1","ytd","y1"].map(k=>`<td class="n m ${cls(s[k])}">${fp(s[k])}</td>`).join("")}<td class="n m">$${f2(s.rev_q,1)}B</td></tr>`).join("");
+ $("#breadth").innerHTML=`<span>Advancers <b class="up m">${B.advancers}</b></span><span>Decliners <b class="dn m">${B.decliners}</b></span><span>Above 50-day <b class="m">${B.above50_pct}%</b></span><span>Above 200-day <b class="m">${B.above200_pct}%</b></span><span>Within 2% of 52-week high <b class="m">${B.near_high}</b></span><span>Median 20-day volatility <b class="m">${B.median_vol20}%</b></span>`;
+
+ /* heat map */
+ function heat(k){const v=C.filter(c=>c[k]!=null),mx=Math.max(5,...v.map(c=>Math.abs(c[k])));
+  const col=x=>{const a=Math.min(1,Math.abs(x)/mx);return x>=0?`rgba(46,204,113,${.12+.6*a})`:`rgba(240,82,82,${.12+.6*a})`};
+  const order=D.segments.map(s=>s.name);
+  $("#heatG").innerHTML=v.sort((a,b)=>order.indexOf(a.segment)-order.indexOf(b.segment)||(b.rev_q||0)-(a.rev_q||0)).map(c=>{const g=Math.max(1,Math.sqrt(c.rev_q||0.3)*2);
+   return`<div class="tile" data-s="${c.sym}" style="flex-grow:${g.toFixed(2)};flex-basis:${(48+g*14).toFixed(0)}px;background:${col(c[k])}" data-tip="<b>${esc(c.name)}</b><br>${esc(c.segment)}<br>${PER.find(p=>p[0]===k)[1]} ${fp(c[k])}<br>Revenue ${c.rev_q==null?"–":"$"+c.rev_q+"B"}"><b>${esc(short(c))}</b><small>${esc(c.name)}</small><span>${fp(c[k])}</span></div>`}).join("");tips($("#heatG"))}
+ segBtns($("#heatB"),PER,"d1",heat);heat("d1");
+ $("#heatG").onclick=e=>{const t=e.target.closest("[data-s]");if(t){sel=t.dataset.s;drawWL();drawCo();$("#chead").scrollIntoView({behavior:"smooth",block:"center"})}};
+
+ /* scatter */
+ (function(){const v=C.filter(c=>c.rev_growth!=null&&c.m3!=null);if(!v.length)return;const w=860,h=380,pl=48,pr=14,pt=12,pb=36;
+  const xs=v.map(c=>c.rev_growth),ys=v.map(c=>c.m3);const xlo=Math.min(0,...xs),xhi=Math.max(...xs),ylo=Math.min(0,...ys),yhi=Math.max(...ys);
+  const X=x=>pl+(w-pl-pr)*(x-xlo)/((xhi-xlo)||1),Y=y=>pt+(h-pt-pb)*(1-(y-ylo)/((yhi-ylo)||1));
+  let g=`<g class="grid-l"><line x1="${X(0)}" x2="${X(0)}" y1="${pt}" y2="${h-pb}"/><line x1="${pl}" x2="${w-pr}" y1="${Y(0)}" y2="${Y(0)}"/></g>`;
+  for(let k=0;k<=4;k++){const xv=xlo+(xhi-xlo)*k/4,yv=ylo+(yhi-ylo)*k/4;g+=`<text x="${X(xv)}" y="${h-pb+16}" text-anchor="middle">${xv.toFixed(0)}%</text><text x="${pl-6}" y="${Y(yv)+4}" text-anchor="end">${yv.toFixed(0)}%</text>`}
+  g+=`<text x="${(w+pl)/2}" y="${h-4}" text-anchor="middle">Revenue growth, latest quarter y/y</text><text transform="translate(12,${(h-pb)/2}) rotate(-90)" text-anchor="middle">Share price, 3 months</text>`;
+  const order=D.segments.map(s=>s.name);
+  const dots=v.map(c=>`<circle cx="${X(c.rev_growth).toFixed(1)}" cy="${Y(c.m3).toFixed(1)}" r="${(4+Math.sqrt(c.rev_q||0.2)*1.1).toFixed(1)}" fill="${COL[order.indexOf(c.segment)%COL.length]}" fill-opacity=".6" stroke="${COL[order.indexOf(c.segment)%COL.length]}" data-s="${c.sym}" style="cursor:pointer" data-tip="<b>${esc(c.name)}</b><br>Revenue ${c.rev_growth>0?"+":""}${c.rev_growth}% y/y<br>Price 3M ${fp(c.m3)}"/>`).join("");
+  const lab=v.filter(c=>(c.rev_q||0)>8||Math.abs(c.m3)>40||c.rev_growth>150).map(c=>`<text x="${X(c.rev_growth)+7}" y="${Y(c.m3)-7}" style="fill:#C9D3DB;font-size:11px">${esc(short(c))}</text>`).join("");
+  $("#scatter").innerHTML=`<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Revenue growth against three-month share price change">${g}${dots}${lab}</svg><div class="lg">${D.segments.map((s,i)=>`<span><i style="background:${COL[i%COL.length]}"></i>${esc(s.name)}</span>`).join("")}</div>`;
+  tips($("#scatter"));$("#scatter").onclick=e=>{const t=e.target.closest("[data-s]");if(t){sel=t.dataset.s;drawWL();drawCo();$("#chead").scrollIntoView({behavior:"smooth",block:"center"})}}})();
+
+ /* signals */
+ const arrow={up:'<span class="up">▲</span>',down:'<span class="dn">▼</span>',flat:'<span class="mu">■</span>'};
+ $("#sigs").innerHTML=D.signals.map(g=>`<div class="panel sig"><h3>${esc(g.name)}</h3><ul>${g.items.map(i=>`<li><span class="it">${esc(i.item)}</span><span class="val">${arrow[i.dir]||""} ${esc(i.value)}</span><span class="meta">${esc(i.unit)} · <a href="${esc(i.url)}" rel="noopener">${esc(i.source)}</a> · ${esc(i.asof)}</span></li>`).join("")}</ul></div>`).join("");
+
+ /* headline tape */
+ $("#ntape").innerHTML=(D.tape||[]).length?D.tape.map(n=>`<div><span class="mu m">${esc(n.d)}</span><span><a href="${esc(n.u)}" rel="noopener">${esc(n.t)}</a> <span class="mu">· ${esc(n.co||n.src)}</span></span></div>`).join(""):'<div class="mu">No headlines yet.</div>';
+
+ /* method */
+ $("#meth").innerHTML=`Prices are daily bars (open, high, low, close, volume) for ${C.length} listed chip companies on their home exchanges, in local currency, from Yahoo Finance with Stooq as a fallback. They are collected after each trading day, last on ${esc((D.collected||"").slice(0,10))}. Returns compare the latest close with the close 1, 5, 21, 63 and about 250 trading days earlier, and with the last close of the previous year. Segment indices are equal-weighted and rebased to 100. Breadth counts the tracked companies. Revenue and growth come from the Silicon Atlas market map. Headlines come from the Directions collector. The market note is written by Claude from these figures each day and states no figure it was not given. ${D.failed&&D.failed.length?"Symbols missing from the latest run: "+esc(D.failed.join(", "))+".":""} End-of-day data, not real-time. Not investment advice.`;
+}
+</script>
+</body>
+</html>
