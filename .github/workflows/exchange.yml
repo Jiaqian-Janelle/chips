@@ -5,8 +5,9 @@ name: exchange
 # Runs after the US close on weekdays. The market note uses ANTHROPIC_API_KEY when set.
 
 on:
-  schedule:
-    - cron: "37 22 * * 1-5"   # 22:37 UTC, after the US close
+  # schedule paused until a licensed price source is chosen. Restore with:
+  # schedule:
+  #   - cron: "37 22 * * 1-5"   # 22:37 UTC, after the US close
   workflow_dispatch: {}
 
 permissions:
