@@ -8,7 +8,12 @@ on:
   # schedule paused until a licensed price source is chosen. Restore with:
   # schedule:
   #   - cron: "37 22 * * 1-5"   # 22:37 UTC, after the US close
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: "Publish to the live page (false = test run, nothing but the symbol list is committed)"
+        required: false
+        default: "true"
 
 permissions:
   contents: write
@@ -41,6 +46,8 @@ jobs:
           ls -la /tmp/dir/data 2>/dev/null || echo "no Directions corpus yet"
 
       - name: Collect prices
+        env:
+          MARKETSTACK_KEY: ${{ secrets.MARKETSTACK_KEY }}
         run: python tools/exchange/collect.py
 
       - name: Build data and market note
@@ -48,12 +55,32 @@ jobs:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: python tools/exchange/build.py --corpus /tmp/dir/data/corpus.jsonl
 
+      - name: Test run summary
+        if: github.event.inputs.publish == 'false'
+        run: |
+          python - <<'PY'
+          import json
+          d = json.load(open("exchange/data.json"))
+          print("as of", d["as_of"], "companies", len(d["companies"]), "indices", list(d["indices"]))
+          print("missing:", d.get("failed"))
+          for c in d["companies"][:60]:
+              print(f'  {c["sym"]:10} {c["date"]} last {c["last"]} 1D {c["d1"]} 1Y {c["y1"]} bars {len(c["bars"])} {c["ccy"]}')
+          print("note:", d["note"].get("headline"))
+          PY
+          git config user.name "Jiaqian-Janelle"
+          git config user.email "Jiaqian-Janelle@users.noreply.github.com"
+          git add tools/exchange/ms_symbols.json || true
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -q -m "Exchange: Marketstack symbol list from test run"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done
+
       - name: Publish
+        if: github.event.inputs.publish != 'false'
         run: |
           set -e
           git config user.name "Jiaqian-Janelle"
           git config user.email "Jiaqian-Janelle@users.noreply.github.com"
-          git add exchange/data.json tools/exchange/prices.json
+          git add exchange/data.json tools/exchange/prices.json tools/exchange/ms_symbols.json
           if git diff --cached --quiet; then echo "No change."; exit 0; fi
           git commit -q -m "Exchange data $(date -u +%Y-%m-%d)"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done

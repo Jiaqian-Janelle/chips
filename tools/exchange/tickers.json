@@ -1,26 +1,50 @@
 {
- "note": "Tickers on Yahoo Finance symbols (local listings, local currency). 'name' must match the Silicon Atlas market map so revenue data joins. 'news' is the company name used by the Directions collector.",
+ "note": "Tickers on Yahoo Finance symbols (local listings, local currency). 'name' must match the Silicon Atlas market map so revenue data joins. 'news' is the company name used by the Directions collector. 'ms_candidates' are possible Marketstack spellings. The first run tries them all in one request and saves the ones that work to ms_symbols.json.",
  "indices": [
   {
    "sym": "^SOX",
    "name": "PHLX Semiconductor",
-   "fallback": "SOXX"
+   "fallback": "SOXX",
+   "ms_candidates": [
+    "SOX.INDX",
+    "SOX-INDX",
+    "SOXX"
+   ]
   },
   {
    "sym": "^NDX",
-   "name": "Nasdaq-100"
+   "name": "Nasdaq-100",
+   "ms_candidates": [
+    "NDX.INDX",
+    "NDX-INDX",
+    "QQQ"
+   ]
   },
   {
    "sym": "^GSPC",
-   "name": "S&P 500"
+   "name": "S&P 500",
+   "ms_candidates": [
+    "GSPC.INDX",
+    "SPX.INDX",
+    "GSPC-INDX",
+    "SPY"
+   ]
   },
   {
    "sym": "^TNX",
-   "name": "US 10Y yield"
+   "name": "US 10Y yield",
+   "ms_candidates": [
+    "TNX.INDX",
+    "TNX-INDX"
+   ]
   },
   {
    "sym": "^VIX",
-   "name": "VIX"
+   "name": "VIX",
+   "ms_candidates": [
+    "VIX.INDX",
+    "VIX-INDX"
+   ]
   }
  ],
  "companies": [
@@ -52,7 +76,13 @@
    "name": "MediaTek",
    "sym": "2454.TW",
    "segment": "Chip design",
-   "news": "MediaTek"
+   "news": "MediaTek",
+   "ms_candidates": [
+    "2454.XTAI",
+    "2454-XTAI",
+    "2454.TW",
+    "2454-TW"
+   ]
   },
   {
    "name": "Marvell",
@@ -64,7 +94,13 @@
    "name": "Realtek",
    "sym": "2379.TW",
    "segment": "Chip design",
-   "news": "Realtek"
+   "news": "Realtek",
+   "ms_candidates": [
+    "2379.XTAI",
+    "2379-XTAI",
+    "2379.TW",
+    "2379-TW"
+   ]
   },
   {
    "name": "Astera Labs",
@@ -88,13 +124,25 @@
    "name": "Samsung (chips)",
    "sym": "005930.KS",
    "segment": "Memory",
-   "news": "Samsung Semiconductor"
+   "news": "Samsung Semiconductor",
+   "ms_candidates": [
+    "005930.XKRX",
+    "005930-XKRX",
+    "005930.KS",
+    "005930-KS"
+   ]
   },
   {
    "name": "SK hynix",
    "sym": "000660.KS",
    "segment": "Memory",
-   "news": "SK hynix"
+   "news": "SK hynix",
+   "ms_candidates": [
+    "000660.XKRX",
+    "000660-XKRX",
+    "000660.KS",
+    "000660-KS"
+   ]
   },
   {
    "name": "Micron",
@@ -106,7 +154,13 @@
    "name": "Kioxia",
    "sym": "285A.T",
    "segment": "Memory",
-   "news": "Kioxia"
+   "news": "Kioxia",
+   "ms_candidates": [
+    "285A.XTKS",
+    "285A-XTKS",
+    "285A.T",
+    "285A-T"
+   ]
   },
   {
    "name": "Sandisk",
@@ -118,13 +172,25 @@
    "name": "Nanya",
    "sym": "2408.TW",
    "segment": "Memory",
-   "news": "Nanya"
+   "news": "Nanya",
+   "ms_candidates": [
+    "2408.XTAI",
+    "2408-XTAI",
+    "2408.TW",
+    "2408-TW"
+   ]
   },
   {
    "name": "TSMC",
    "sym": "2330.TW",
    "segment": "Foundry & IDM",
-   "news": "TSMC"
+   "news": "TSMC",
+   "ms_candidates": [
+    "2330.XTAI",
+    "2330-XTAI",
+    "2330.TW",
+    "2330-TW"
+   ]
   },
   {
    "name": "Intel",
@@ -136,13 +202,26 @@
    "name": "SMIC",
    "sym": "0981.HK",
    "segment": "Foundry & IDM",
-   "news": "SMIC"
+   "news": "SMIC",
+   "ms_candidates": [
+    "0981.XHKG",
+    "0981-XHKG",
+    "0981.HK",
+    "0981-HK",
+    "981.XHKG"
+   ]
   },
   {
    "name": "UMC",
    "sym": "2303.TW",
    "segment": "Foundry & IDM",
-   "news": "UMC"
+   "news": "UMC",
+   "ms_candidates": [
+    "2303.XTAI",
+    "2303-XTAI",
+    "2303.TW",
+    "2303-TW"
+   ]
   },
   {
    "name": "GlobalFoundries",
@@ -154,13 +233,26 @@
    "name": "Hua Hong",
    "sym": "1347.HK",
    "segment": "Foundry & IDM",
-   "news": "Hua Hong"
+   "news": "Hua Hong",
+   "ms_candidates": [
+    "1347.XHKG",
+    "1347-XHKG",
+    "1347.HK",
+    "1347-HK",
+    "1347.XHKG"
+   ]
   },
   {
    "name": "ASML",
    "sym": "ASML.AS",
    "segment": "Equipment",
-   "news": "ASML"
+   "news": "ASML",
+   "ms_candidates": [
+    "ASML.XAMS",
+    "ASML-XAMS",
+    "ASML.AS",
+    "ASML-AS"
+   ]
   },
   {
    "name": "Applied Materials",
@@ -178,7 +270,13 @@
    "name": "Tokyo Electron",
    "sym": "8035.T",
    "segment": "Equipment",
-   "news": "Tokyo Electron"
+   "news": "Tokyo Electron",
+   "ms_candidates": [
+    "8035.XTKS",
+    "8035-XTKS",
+    "8035.T",
+    "8035-T"
+   ]
   },
   {
    "name": "KLA",
@@ -196,7 +294,15 @@
    "name": "Infineon",
    "sym": "IFX.DE",
    "segment": "Analog, MCU & power",
-   "news": "Infineon"
+   "news": "Infineon",
+   "ms_candidates": [
+    "IFX.XETRA",
+    "IFX-XETRA",
+    "IFX.DE",
+    "IFX-DE",
+    "IFX.XETR",
+    "IFX-XETR"
+   ]
   },
   {
    "name": "Analog Devices",
@@ -220,7 +326,13 @@
    "name": "Renesas",
    "sym": "6723.T",
    "segment": "Analog, MCU & power",
-   "news": "Renesas"
+   "news": "Renesas",
+   "ms_candidates": [
+    "6723.XTKS",
+    "6723-XTKS",
+    "6723.T",
+    "6723-T"
+   ]
   },
   {
    "name": "onsemi",
@@ -244,13 +356,25 @@
    "name": "ASE",
    "sym": "3711.TW",
    "segment": "Packaging & test",
-   "news": "ASE"
+   "news": "ASE",
+   "ms_candidates": [
+    "3711.XTAI",
+    "3711-XTAI",
+    "3711.TW",
+    "3711-TW"
+   ]
   },
   {
    "name": "Advantest",
    "sym": "6857.T",
    "segment": "Packaging & test",
-   "news": "Advantest"
+   "news": "Advantest",
+   "ms_candidates": [
+    "6857.XTKS",
+    "6857-XTKS",
+    "6857.T",
+    "6857-T"
+   ]
   },
   {
    "name": "Amkor",

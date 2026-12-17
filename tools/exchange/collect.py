@@ -110,6 +110,140 @@ def fetch(sym):
     return None, None
 
 
+# ---------------------------------------------------------------- Marketstack (licensed source, needs MARKETSTACK_KEY)
+
+MS = {"base": None, "requests": 0, "last_error": ""}
+MS_BASES = ["https://api.marketstack.com/v2", "http://api.marketstack.com/v2", "https://api.marketstack.com/v1", "http://api.marketstack.com/v1"]
+
+
+def ms_call(path, params, key):
+    """GET a Marketstack endpoint. Finds a working base URL on the first call (plan, version, https) and reuses it."""
+    bases = [MS["base"]] if MS["base"] else MS_BASES
+    for base in bases:
+        url = base + path + "?" + urllib.parse.urlencode({**params, "access_key": key})
+        MS["requests"] += 1
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "chips-exchange/1.0", "Accept": "application/json"})
+            with urllib.request.urlopen(req, timeout=40) as r:
+                res = json.loads(r.read().decode("utf-8", "replace"))
+        except urllib.error.HTTPError as e:
+            body = e.read().decode("utf-8", "replace")[:300]
+            MS["last_error"] = f"{base}{path}: HTTP {e.code} {body}"
+            print("    marketstack:", MS["last_error"], flush=True)
+            if e.code in (401,):
+                return None
+            continue
+        except Exception as e:
+            MS["last_error"] = f"{base}{path}: {type(e).__name__} {str(e)[:120]}"
+            print("    marketstack:", MS["last_error"], flush=True)
+            continue
+        if isinstance(res, dict) and res.get("error"):
+            MS["last_error"] = f"{base}{path}: {json.dumps(res['error'])[:300]}"
+            print("    marketstack:", MS["last_error"], flush=True)
+            continue
+        MS["base"] = base
+        return res
+    return None
+
+
+def ms_discover(cfg, key, path):
+    """Work out the Marketstack spelling of every symbol. Sends all candidate spellings in one or two requests."""
+    mapping = json.load(open(path, encoding="utf-8")) if os.path.exists(path) else {}
+    items = cfg["indices"] + cfg["companies"]
+    need = [i for i in items if i["sym"] not in mapping]
+    if not need:
+        return mapping
+    cands = []
+    for i in need:
+        cands += i.get("ms_candidates") or [i["sym"]]
+    found = {}
+    for k in range(0, len(cands), 100):
+        res = ms_call("/eod/latest", {"symbols": ",".join(cands[k:k + 100]), "limit": 1000}, key)
+        for row in (res or {}).get("data", []) or []:
+            sym = (row.get("symbol") or "").upper()
+            if sym:
+                found[sym] = row
+    for i in need:
+        mapping[i["sym"]] = None  # remembered as not available, so later runs do not spend requests on it
+        for c in i.get("ms_candidates") or [i["sym"]]:
+            if c.upper() in found:
+                mapping[i["sym"]] = c
+                break
+    with open(path, "w", encoding="utf-8") as f:
+        json.dump(mapping, f, indent=1)
+    missing = [i["sym"] for i in items if not mapping.get(i["sym"])]
+    print(f"  marketstack symbols: {len(items) - len(missing)} of {len(items)} found. Missing: {', '.join(missing) or 'none'}", flush=True)
+    return mapping
+
+
+def ms_history(ms_syms, date_from, key):
+    """Daily bars for many symbols, paging through results. Returns {ms_symbol: {currency, exchange, bars}}."""
+    out = {}
+    for k in range(0, len(ms_syms), 100):
+        chunk = ms_syms[k:k + 100]
+        offset, total = 0, None
+        while total is None or offset < total:
+            res = ms_call("/eod", {"symbols": ",".join(chunk), "date_from": date_from, "limit": 1000, "offset": offset, "sort": "ASC"}, key)
+            if not res:
+                break
+            rows = res.get("data") or []
+            pg = res.get("pagination") or {}
+            total = pg.get("total", len(rows))
+            for r in rows:
+                sym = (r.get("symbol") or "").upper()
+                c = r.get("close")
+                if not sym or c is None:
+                    continue
+                o = out.setdefault(sym, {"currency": r.get("price_currency") or "", "exchange": r.get("exchange") or "", "bars": []})
+                o["bars"].append([(r.get("date") or "")[:10], _r(r.get("open") if r.get("open") is not None else c), _r(r.get("high") if r.get("high") is not None else c),
+                                  _r(r.get("low") if r.get("low") is not None else c), _r(c), int(r.get("volume") or 0)])
+            if not rows:
+                break
+            offset += len(rows)
+            if MS["requests"] > 80:
+                print("  marketstack: stopping at 80 requests in one run to protect the monthly quota", flush=True)
+                return out
+    return out
+
+
+def merge_bars(old, new):
+    by = {b[0]: b for b in (old or [])}
+    for b in new:
+        by[b[0]] = b
+    cut = (dt.date.today() - dt.timedelta(days=380)).isoformat()
+    return [by[d] for d in sorted(by) if d >= cut]
+
+
+def collect_marketstack(cfg, key, series):
+    mapping = {k: v for k, v in ms_discover(cfg, key, os.path.join(HERE, "ms_symbols.json")).items() if v}
+    if not mapping:
+        print("  marketstack: no symbols resolved. Last error:", MS["last_error"], flush=True)
+        return series, [i["sym"] for i in cfg["indices"] + cfg["companies"]]
+    have_hist = all(len((series.get(s) or {}).get("bars") or []) > 200 for s in mapping)
+    if have_hist:
+        last = min(series[s]["bars"][-1][0] for s in mapping)
+        date_from = (dt.date.fromisoformat(last) - dt.timedelta(days=5)).isoformat()
+    else:
+        date_from = (dt.date.today() - dt.timedelta(days=372)).isoformat()
+    got = ms_history(list(dict.fromkeys(mapping.values())), date_from, key)
+    failed = []
+    for i in cfg["indices"] + cfg["companies"]:
+        ms = mapping.get(i["sym"])
+        d = got.get((ms or "").upper())
+        if d and d["bars"]:
+            prev = series.get(i["sym"], {})
+            proxy = ms if ms and "." not in ms and "-" not in ms and i["sym"].startswith("^") else None
+            series[i["sym"]] = {"currency": d["currency"] or prev.get("currency", ""), "exchange": d["exchange"] or prev.get("exchange", ""),
+                                "bars": merge_bars(prev.get("bars"), d["bars"]), "source": "marketstack", **({"proxy": proxy} if proxy else {})}
+            b = series[i["sym"]]["bars"]
+            print(f"  {i['sym']:12} marketstack {ms:14} {len(b)} bars, last {b[-1][0]} close {b[-1][4]}", flush=True)
+        else:
+            failed.append(i["sym"])
+            print(f"  {i['sym']:12} FAILED marketstack ({ms or 'no symbol'})", flush=True)
+    print(f"  marketstack requests this run: {MS['requests']}", flush=True)
+    return series, failed
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--out", default=os.path.join(HERE, "prices.json"))
@@ -119,6 +253,10 @@ def main(argv=None):
     series = dict(old.get("series", {}))
     failed = []
     syms = [(i["sym"], i.get("fallback")) for i in cfg["indices"]] + [(c["sym"], None) for c in cfg["companies"]]
+    key = os.environ.get("MARKETSTACK_KEY", "").strip()
+    if key:
+        series, failed = collect_marketstack(cfg, key, series)
+        syms = []
     for sym, fb in syms:
         d, src = fetch(sym)
         if not d and fb:
