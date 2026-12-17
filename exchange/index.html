@@ -203,7 +203,10 @@ fetch("data.json",{cache:"no-cache"}).then(r=>r.json()).then(init).catch(()=>{$(
 function init(D){
  const C=D.companies,BY=Object.fromEntries(C.map(c=>[c.sym,c])),I=D.indices,SOX=I["^SOX"]||{};
  const ad=new Date(D.as_of+"T00:00:00");
- $("#asof").textContent="Close "+ad.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+ const SIM=!!D.simulated;
+ $("#asof").textContent=(SIM?"Simulated · ":"Close ")+ad.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"});
+ if(SIM){const p=document.querySelector(".pill.eod");p.textContent="SIMULATED";p.style.color="#F05252";p.style.borderColor="#5a2020";
+  $("#screen").insertAdjacentHTML("afterbegin",'<div style="margin-top:12px;border:1px solid #F05252;color:#F05252;border-radius:10px;padding:10px 14px;font-weight:600">Simulated prices. Each company is shown as an index starting at 100 one year ago, not as a share price. Revenue, physical signals and headlines are real.</div>')}
  const short=c=>/^\d/.test(c.sym)?(c.name||c.sym).replace(/ \(.*\)$/,""):c.sym.replace(/\.(TW|KS|T|HK|AS|DE)$/,"");
  /* tape */
  const tk=C.slice().sort((a,b)=>(b.rev_q||0)-(a.rev_q||0)).map(c=>`<span class="tk"><b>${esc(short(c))}</b>${f2(c.last)} <span class="${cls(c.d1)}">${fp(c.d1)}</span></span>`).join("");
@@ -217,7 +220,7 @@ function init(D){
  $("#strip").innerHTML=cells.join("");
  /* note */
  const N=D.note||{};
- $("#note").innerHTML=`<div><span class="k">Market note · ${esc(D.as_of)}</span><h1>${esc(N.headline||"")}</h1><p>${esc(N.note||"")}</p></div><div>${(N.watch||[]).length?`<span class="k">What to watch</span><ul>${N.watch.map(w=>"<li>"+esc(w)+"</li>").join("")}</ul>`:""}${N.plain?'<p class="mu" style="font-size:12px;margin-top:8px">Numbers-only note. The written note returns once the daily analysis runs.</p>':""}</div>`;
+ $("#note").innerHTML=`<div><span class="k">${SIM?"About this screen":"Market note · "+esc(D.as_of)}</span><h1>${esc(N.headline||"")}</h1><p>${esc(N.note||"")}</p></div><div>${(N.watch||[]).length?`<span class="k">What to watch</span><ul>${N.watch.map(w=>"<li>"+esc(w)+"</li>").join("")}</ul>`:""}${N.plain?'<p class="mu" style="font-size:12px;margin-top:8px">Numbers-only note. The written note returns once the daily analysis runs.</p>':""}</div>`;
 
  /* watchlist */
  let per="d1",seg="all",sel=(C.find(c=>c.sym==="NVDA")||C[0]).sym,sortK="chg",sortD=-1,q="";
@@ -325,7 +328,7 @@ function init(D){
  $("#ntape").innerHTML=(D.tape||[]).length?D.tape.map(n=>`<div><span class="mu m">${esc(n.d)}</span><span><a href="${esc(n.u)}" rel="noopener">${esc(n.t)}</a> <span class="mu">· ${esc(n.co||n.src)}</span></span></div>`).join(""):'<div class="mu">No headlines yet.</div>';
 
  /* method */
- $("#meth").innerHTML=`Prices are daily bars (open, high, low, close, volume) for ${C.length} listed chip companies on their home exchanges, in local currency, from Yahoo Finance with Stooq as a fallback. They are collected after each trading day, last on ${esc((D.collected||"").slice(0,10))}. Returns compare the latest close with the close 1, 5, 21, 63 and about 250 trading days earlier, and with the last close of the previous year. Segment indices are equal-weighted and rebased to 100. Breadth counts the tracked companies. Revenue and growth come from the Silicon Atlas market map. Headlines come from the Directions collector. The market note is written by Claude from these figures each day and states no figure it was not given. ${D.failed&&D.failed.length?"Symbols missing from the latest run: "+esc(D.failed.join(", "))+".":""} End-of-day data, not real-time. Not investment advice.`;
+ $("#meth").innerHTML=SIM?`Prices on this screen are simulated: each company and index follows a random walk that starts at 100 one year ago, so the charts, returns, segment indices, breadth and movers show how the screen works, not how the market moved. Revenue and growth come from the Silicon Atlas market map. Physical signals are updated weekly with Silicon Atlas. Headlines come from the Directions collector. Live end-of-day prices from a licensed source will replace the simulation. Not investment advice.`:`Prices are daily bars (open, high, low, close, volume) for ${C.length} listed chip companies on their home exchanges, in local currency, from Yahoo Finance with Stooq as a fallback. They are collected after each trading day, last on ${esc((D.collected||"").slice(0,10))}. Returns compare the latest close with the close 1, 5, 21, 63 and about 250 trading days earlier, and with the last close of the previous year. Segment indices are equal-weighted and rebased to 100. Breadth counts the tracked companies. Revenue and growth come from the Silicon Atlas market map. Headlines come from the Directions collector. The market note is written by Claude from these figures each day and states no figure it was not given. ${D.failed&&D.failed.length?"Symbols missing from the latest run: "+esc(D.failed.join(", "))+".":""} End-of-day data, not real-time. Not investment advice.`;
 }
 </script>
 </body>

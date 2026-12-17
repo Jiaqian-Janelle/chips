@@ -263,13 +263,20 @@ def main(argv=None):
                "segments": [{k: s[k] for k in ("name", "d1", "w1", "m1", "ytd")} for s in segs], "breadth": breadth,
                "movers": movers, "headlines": [{"title": t["t"], "date": t["d"], "company": t["co"]} for t in tape[:25]],
                "signals": [{"item": i["item"], "value": i["value"], "unit": i["unit"], "dir": i["dir"]} for g in sig["groups"] for i in g["items"]]}
-    m["note"] = claude_note(payload) or plain_note(m)
+    if P.get("simulated"):
+        m["simulated"] = True
+        m["note"] = {"headline": "Simulated prices while the live data feed is set up",
+                     "note": "Prices, returns, indices and movers on this screen are simulated. Each company is shown as an index that starts at 100 one year ago, not as a share price. Company names, revenue, growth, physical signals and headlines are real. Live end-of-day prices will replace the simulation once a licensed data source is connected.",
+                     "watch": ["Price figures are simulated, not market data", "Revenue and growth come from the Silicon Atlas market map", "Headlines come from Directions"],
+                     "segments": {}, "plain": False}
+    else:
+        m["note"] = claude_note(payload) or plain_note(m)
     m = scrub(m)
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump(m, f, separators=(",", ":"), ensure_ascii=False)
     print(f"exchange/data.json: {len(cos)} companies, {len(indices)} indices, as of {as_of}, {os.path.getsize(a.out)//1024} KB, "
-          f"note: {'plain' if m['note'].get('plain') else 'Claude'}")
+          f"note: {'simulated' if m.get('simulated') else 'plain' if m['note'].get('plain') else 'Claude'}")
 
 
 if __name__ == "__main__":

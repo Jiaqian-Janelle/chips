@@ -5,9 +5,8 @@ name: exchange
 # Runs after the US close on weekdays. The market note uses ANTHROPIC_API_KEY when set.
 
 on:
-  # schedule paused until a licensed price source is chosen. Restore with:
-  # schedule:
-  #   - cron: "37 22 * * 1-5"   # 22:37 UTC, after the US close
+  schedule:
+    - cron: "37 22 * * 1-5"   # 22:37 UTC, after the US close
   workflow_dispatch:
     inputs:
       publish:
@@ -22,6 +21,10 @@ permissions:
 concurrency:
   group: exchange
   cancel-in-progress: false
+
+env:
+  # simulated until a licensed source is connected. Set to "marketstack" once the paid plan is active.
+  PRICE_SOURCE: simulated
 
 jobs:
   run:
@@ -48,7 +51,8 @@ jobs:
       - name: Collect prices
         env:
           MARKETSTACK_KEY: ${{ secrets.MARKETSTACK_KEY }}
-        run: python tools/exchange/collect.py
+        run: |
+          if [ "$PRICE_SOURCE" = "simulated" ]; then python tools/exchange/simulate.py; else python tools/exchange/collect.py; fi
 
       - name: Build data and market note
         env:
@@ -80,7 +84,8 @@ jobs:
           set -e
           git config user.name "Jiaqian-Janelle"
           git config user.email "Jiaqian-Janelle@users.noreply.github.com"
-          git add exchange/data.json tools/exchange/prices.json tools/exchange/ms_symbols.json
+          git add exchange/data.json
+          if [ "$PRICE_SOURCE" != "simulated" ]; then git add tools/exchange/prices.json tools/exchange/ms_symbols.json || true; fi
           if git diff --cached --quiet; then echo "No change."; exit 0; fi
           git commit -q -m "Exchange data $(date -u +%Y-%m-%d)"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done
