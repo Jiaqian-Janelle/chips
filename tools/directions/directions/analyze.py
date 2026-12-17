@@ -264,7 +264,7 @@ def compute(layers, docs, ext, canon, st, total_collected, cutoff):
     def momentum(rec, pri, side):
         # change in share of that side's attention, recent window vs earlier, with +1 smoothing.
         # None when the side has too few documents for a meaningful rate.
-        if rec + pri < 5:
+        if rec + pri < 10:
             return None
         a = (rec + 1) / (tot_recent[side] + 10)
         b = (pri + 1) / (tot_prior[side] + 10)
