@@ -156,13 +156,17 @@ def ms_discover(cfg, key, path):
     cands = []
     for i in need:
         cands += i.get("ms_candidates") or [i["sym"]]
-    found = {}
+    found, answered = {}, False
+    since = (dt.date.today() - dt.timedelta(days=7)).isoformat()
     for k in range(0, len(cands), 100):
-        res = ms_call("/eod/latest", {"symbols": ",".join(cands[k:k + 100]), "limit": 1000}, key)
+        res = ms_call("/eod", {"symbols": ",".join(cands[k:k + 100]), "date_from": since, "limit": 1000}, key)
+        answered = answered or res is not None
         for row in (res or {}).get("data", []) or []:
             sym = (row.get("symbol") or "").upper()
             if sym:
                 found[sym] = row
+    if not answered:
+        return mapping  # the API did not answer, so nothing is learned and nothing is saved
     for i in need:
         mapping[i["sym"]] = None  # remembered as not available, so later runs do not spend requests on it
         for c in i.get("ms_candidates") or [i["sym"]]:
@@ -274,9 +278,10 @@ def main(argv=None):
     out = {"collected": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "failed": failed, "series": series}
     with open(a.out, "w", encoding="utf-8") as f:
         json.dump(out, f, separators=(",", ":"))
-    ok = len(syms) - len(failed)
-    print(f"Prices: {ok} of {len(syms)} symbols. Failed: {', '.join(failed) or 'none'}")
-    if ok < len(syms) * 0.6:
+    total = len(cfg["indices"]) + len(cfg["companies"])
+    ok = total - len(failed)
+    print(f"Prices: {ok} of {total} symbols. Failed: {', '.join(failed) or 'none'}")
+    if ok < total * 0.6:
         raise SystemExit("Too many symbols failed. Not updating the page.")
 
 
