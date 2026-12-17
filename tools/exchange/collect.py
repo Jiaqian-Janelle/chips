@@ -18,22 +18,32 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 14_6) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.6 Safari/605.1.15"
 
 
-def get(url, tries=4):
+DEAD = {}      # source -> consecutive failures. After 6 in a row the source is skipped for the rest of the run.
+LAST_ERR = {}
+
+
+def get(url, tries=2, src="other"):
+    if DEAD.get(src, 0) >= 6:
+        return None
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "application/json,text/csv,*/*"})
-            with urllib.request.urlopen(req, timeout=30) as r:
+            with urllib.request.urlopen(req, timeout=15) as r:
+                DEAD[src] = 0
                 return r.read().decode("utf-8", "replace")
         except urllib.error.HTTPError as e:
+            LAST_ERR[src] = "HTTP %d" % e.code
             if e.code in (429, 500, 502, 503, 504) and i < tries - 1:
-                time.sleep(4 * (i + 1))
+                time.sleep(3)
                 continue
-            return None
-        except Exception:
+            break
+        except Exception as e:
+            LAST_ERR[src] = type(e).__name__ + ": " + str(e)[:80]
             if i < tries - 1:
-                time.sleep(3 * (i + 1))
+                time.sleep(2)
                 continue
-            return None
+            break
+    DEAD[src] = DEAD.get(src, 0) + 1
     return None
 
 
@@ -84,15 +94,15 @@ def _r(x):
 
 def fetch(sym):
     url = "https://query1.finance.yahoo.com/v8/finance/chart/%s?%s" % (urllib.parse.quote(sym), urllib.parse.urlencode({"range": "1y", "interval": "1d", "includePrePost": "false"}))
-    d = parse_yahoo(get(url) or "")
+    d = parse_yahoo(get(url, src="yahoo") or "")
     if d:
         return d, "yahoo"
     url2 = url.replace("query1.", "query2.")
-    d = parse_yahoo(get(url2) or "")
+    d = parse_yahoo(get(url2, src="yahoo2") or "")
     if d:
         return d, "yahoo"
     if "." not in sym and not sym.startswith("^"):
-        d = parse_stooq(get("https://stooq.com/q/d/l/?s=%s.us&i=d" % sym.lower()) or "")
+        d = parse_stooq(get("https://stooq.com/q/d/l/?s=%s.us&i=d" % sym.lower(), src="stooq") or "")
         if d:
             cut = (dt.date.today() - dt.timedelta(days=372)).isoformat()
             d["bars"] = [b for b in d["bars"] if b[0] >= cut]
@@ -118,10 +128,10 @@ def main(argv=None):
         if d:
             d["source"] = src
             series[sym] = d
-            print(f"  {sym:12} {src:6} {len(d['bars'])} bars, last {d['bars'][-1][0]} close {d['bars'][-1][4]}")
+            print(f"  {sym:12} {src:6} {len(d['bars'])} bars, last {d['bars'][-1][0]} close {d['bars'][-1][4]}", flush=True)
         else:
             failed.append(sym)
-            print(f"  {sym:12} FAILED" + ("  (keeping previous data)" if sym in series else ""))
+            print(f"  {sym:12} FAILED " + json.dumps(LAST_ERR) + ("  (keeping previous data)" if sym in series else ""), flush=True)
         time.sleep(0.6)
     out = {"collected": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"), "failed": failed, "series": series}
     with open(a.out, "w", encoding="utf-8") as f:
