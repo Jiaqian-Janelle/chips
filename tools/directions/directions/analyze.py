@@ -67,7 +67,7 @@ For each document decide:
 - approach: the method or product, 3-10 words.
 - claim: the main quantified result if one is stated, under 12 words, else "".
 - maturity: one of research, prototype, product, deployment.
-Reply with a JSON array only, one object per document: {{"i": <index>, "relevant": true|false, "layer": "...", "problem": "...", "approach": "...", "claim": "...", "maturity": "..."}}.
+Reply with a compact JSON array only, no indentation, one object per line, one object per document: {{"i": <index>, "relevant": true|false, "layer": "...", "problem": "...", "approach": "...", "claim": "...", "maturity": "..."}}.
 Never use semicolons."""
 
 
@@ -98,8 +98,11 @@ def run_extract(docs, layers, st, assume_yes):
             txt = d.get("summary") or ""
             lines.append(json.dumps({"i": i, "type": d["channel"], "from": d.get("source", ""),
                                      "title": d["title"], "text": txt[:900]}, ensure_ascii=False))
-        out = llm.call("extract", system, "Documents:\n" + "\n".join(lines), model, max_tokens=120 * len(batch) + 400)
-        rows = llm.parse_json(out)
+        out = llm.call("extract", system, "Documents:\n" + "\n".join(lines), model, max_tokens=250 * len(batch) + 1000)
+        try:
+            rows = llm.parse_json(out)
+        except ValueError:
+            rows = llm.parse_objects(out)  # a cut-off reply still yields its complete objects
         if isinstance(rows, dict):  # tolerate {"documents": [...]} and similar wrappers
             rows = next((v for v in rows.values() if isinstance(v, list)), [])
         if not isinstance(rows, list) or not rows:
@@ -191,7 +194,7 @@ def run_canon(layers, docs, ext, st, recanon):
             top = [p for p, _ in phrases.most_common(320)]
             listing = "\n".join(f"{p} (A {sides[p]['academia']}, I {sides[p]['industry']})" for p in top)
             out = llm.call("canon", CANON_SYS, f"Layer: {layer['name']} ({layer['desc']})\nLayer id: {lid}\nPhrases:\n{listing}",
-                           model_s, max_tokens=3000)
+                           model_s, max_tokens=6000)
             probs = llm.parse_json(out).get("problems", [])
             seen = set()
             clean = []
@@ -214,7 +217,7 @@ def run_canon(layers, docs, ext, st, recanon):
 
             def work(chunk):
                 body = "Problems:\n" + plist + "\n\nPhrases:\n" + "\n".join(f"{i}: {p}" for i, p in enumerate(chunk))
-                m = llm.parse_json(llm.call("map", MAP_SYS, body, model_e, max_tokens=20 * len(chunk) + 200)).get("map", {})
+                m = llm.parse_json(llm.call("map", MAP_SYS, body, model_e, max_tokens=40 * len(chunk) + 800)).get("map", {})
                 return {chunk[int(k)]: (v if v in valid else "other") for k, v in m.items() if str(k).isdigit() and int(k) < len(chunk)}
 
             with ThreadPoolExecutor(max_workers=st["llm"]["concurrency"]) as ex:
@@ -422,7 +425,7 @@ def write_commentary(res, st):
         body = json.dumps({"layer": layer["name"], "papers": layer["academia"], "industry_items": layer["industry"],
                            "academia_momentum_pct": layer["a_mom"], "industry_momentum_pct": layer["i_mom"],
                            "recent_window_days": res["meta"]["recent_days"], "problems": ps}, ensure_ascii=False)
-        return layer["id"], llm.parse_json(llm.call("layer", LAYER_SYS, body, model, max_tokens=2500))
+        return layer["id"], llm.parse_json(llm.call("layer", LAYER_SYS, body, model, max_tokens=6000))
 
     with ThreadPoolExecutor(max_workers=st["llm"]["concurrency"]) as ex:
         for f in as_completed([ex.submit(one, l) for l in res["layers"]]):
@@ -443,7 +446,7 @@ def write_commentary(res, st):
                        "problems": [{k: v for k, v in brief_problem(p).items() if k not in ("example_titles", "claims", "desc")}
                                     for p in res["problems"] if not p["other"]]}, ensure_ascii=False)
     try:
-        top = C.scrub(llm.parse_json(llm.call("top", TOP_SYS, body, model, max_tokens=3000)))
+        top = C.scrub(llm.parse_json(llm.call("top", TOP_SYS, body, model, max_tokens=6000)))
         valid = {p["pid"] for p in res["problems"]}
         top["top"] = [t for t in top.get("top", []) if t.get("pid") in valid]
     except Exception as e:
@@ -460,7 +463,7 @@ def write_opportunities(res, st):
         {"layers": [{"id": l["id"], "name": l["name"], "headline": (l.get("brief") or {}).get("headline", "")} for l in res["layers"]],
          "problems": [brief_problem(p) for p in res["problems"] if not p["other"]]}, ensure_ascii=False)
     try:
-        opp = C.scrub(llm.parse_json(llm.call("opp", OPP_SYS, body, st["models"]["synthesize"], max_tokens=6000)))
+        opp = C.scrub(llm.parse_json(llm.call("opp", OPP_SYS, body, st["models"]["synthesize"], max_tokens=10000)))
     except Exception as e:
         C.log(f"  opportunities failed: {str(e)[:160]}")
         return None

@@ -16,7 +16,7 @@
     "note": "extract reads every document (many calls, short answers). synthesize writes the commentary (about 30 calls). Any Claude model string works here."
   },
   "llm": {
-    "extract_batch": 25,
+    "extract_batch": 20,
     "map_batch": 150,
     "concurrency": 4,
     "max_retries": 6

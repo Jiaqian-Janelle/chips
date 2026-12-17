@@ -153,6 +153,17 @@ def parse_json(text):
     return json.loads(t[s:e + 1])
 
 
+def parse_objects(text):
+    """Every complete flat JSON object in a reply, for replies cut off before the closing bracket."""
+    out = []
+    for m in re.finditer(r"\{[^{}]*\}", text or ""):
+        try:
+            out.append(json.loads(m.group(0)))
+        except ValueError:
+            pass
+    return out
+
+
 def cost(prices):
     total, lines = 0.0, []
     for m, u in usage.items():
