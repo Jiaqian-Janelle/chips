@@ -23,7 +23,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from . import common as C
 from . import llm
 
-EXTRACT_VERSION = "v1"
+EXTRACT_VERSION = "v2"
 STYLE = ("Write in English. Professional, plain, short sentences. Never use semicolons. "
          "Use only the numbers given to you. Do not invent figures, companies or results.")
 
@@ -100,8 +100,12 @@ def run_extract(docs, layers, st, assume_yes):
                                      "title": d["title"], "text": txt[:900]}, ensure_ascii=False))
         out = llm.call("extract", system, "Documents:\n" + "\n".join(lines), model, max_tokens=120 * len(batch) + 400)
         rows = llm.parse_json(out)
+        if isinstance(rows, dict):  # tolerate {"documents": [...]} and similar wrappers
+            rows = next((v for v in rows.values() if isinstance(v, list)), [])
+        if not isinstance(rows, list) or not rows:
+            raise RuntimeError("reply had no document list: " + (out or "")[:200])
         res = []
-        for r in rows if isinstance(rows, list) else []:
+        for r in rows:
             try:
                 d = batch[int(r["i"])]
             except Exception:
@@ -113,6 +117,8 @@ def run_extract(docs, layers, st, assume_yes):
                         "approach": C.no_semicolons((r.get("approach") or "").strip())[:120],
                         "claim": C.no_semicolons((r.get("claim") or "").strip())[:120],
                         "maturity": r.get("maturity") if r.get("maturity") in ("research", "prototype", "product", "deployment") else "research"})
+        if len(res) < len(batch) // 2:
+            raise RuntimeError(f"only {len(res)} of {len(batch)} documents answered: " + (out or "")[:200])
         got = {x["id"] for x in res}
         for d in batch:  # documents the model skipped are marked so they are not retried forever
             if d["id"] not in got:
@@ -128,7 +134,8 @@ def run_extract(docs, layers, st, assume_yes):
                 res = f.result()
             except Exception as e:
                 failed += 1
-                C.log(f"  batch failed, will retry next run: {str(e)[:160]}")
+                if failed <= 5:
+                    C.log(f"  batch failed: {str(e)[:400]}")
                 continue
             C.append_jsonl(path, res)
             for r in res:
@@ -137,7 +144,10 @@ def run_extract(docs, layers, st, assume_yes):
             if done % 10 == 0 or done == len(batches):
                 C.log(f"  extracted {done}/{len(batches)} batches")
     if failed:
-        C.log(f"  {failed} batches failed. Their documents are left out of this run and retried next time.")
+        C.log(f"  {failed} of {len(batches)} batches failed. Their documents are retried next run.")
+        if failed > max(2, 0.1 * len(batches)):
+            C.die(f"Too many failed batches ({failed} of {len(batches)}). Stopping so a thin page is not published. "
+                  "The batches that worked are cached, so the next run continues from here.")
     return cache
 
 

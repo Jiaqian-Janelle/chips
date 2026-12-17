@@ -76,6 +76,9 @@ def main():
             problems.append("this is an offline test build (DIRECTIONS_FAKE_LLM=1). Rebuild with a real API key before publishing")
         if not data.get("problems"):
             problems.append("no problems in the data")
+        rel = data.get("meta", {}).get("relevant", 0)
+        if rel < 300:
+            problems.append(f"only {rel} relevant documents. The analysis probably failed part-way, so the page would be misleading")
     if problems:
         C.log(f"CHECK FAILED ({len(problems)}):")
         for x in problems[:30]:
