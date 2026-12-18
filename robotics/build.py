@@ -21,6 +21,7 @@ CATS = [
 
 # conf: hi (reported) / med (approx) / est (estimate)
 # basis: revenue | valuation | funding | est
+# sitekind (optional): "news" when `site` is news coverage, not an official page; absent = official
 C = [
  # ================= INDUSTRIAL =================
  dict(cat="industrial", n="FANUC", hq="Oshino, Japan", founded=1972, sort=2400,
@@ -285,8 +286,8 @@ C = [
  dict(cat="field", n="Monarch Tractor", hq="Livermore, CA, USA", founded=2018, sort=400,
    rev="Raised >$200M (before 2026 asset sale)", basis="funding", conf="med",
    prod="MK-V electric, driver-optional tractor (no longer manufactured)", share="ceased manufacturing",
-   site="https://techcrunch.com/2026/04/15/monarch-tractors-collapse-ends-in-with-an-acquisition-by-caterpillar/", demo="https://www.youtube.com/watch?v=mLfJVfnARoU", paper="https://techcrunch.com/2026/04/15/monarch-tractors-collapse-ends-in-with-an-acquisition-by-caterpillar/",
-   note="Assets acquired by Caterpillar (reported Apr 2026) after a shift from manufacturing to technology licensing; no longer an independent tractor maker. Official site offline as of Dec 2026, so Site and Docs link to news coverage."),
+   sitekind="news", site="https://techcrunch.com/2026/04/15/monarch-tractors-collapse-ends-in-with-an-acquisition-by-caterpillar/", demo="https://www.youtube.com/watch?v=mLfJVfnARoU", paper="https://techcrunch.com/2026/04/15/monarch-tractors-collapse-ends-in-with-an-acquisition-by-caterpillar/",
+   note="Assets acquired by Caterpillar (reported Apr 2026) after a shift from manufacturing to technology licensing; no longer an independent tractor maker. Official site offline as of Dec 2026, so News and Docs link to news coverage."),
  dict(cat="field", n="Carbon Robotics", hq="Seattle, WA, USA", founded=2018, sort=300,
    rev="Raised ~$150M+", basis="funding", conf="med",
    prod="LaserWeeder (AI laser weeding)", share="laser weeding leader",
@@ -320,12 +321,14 @@ for cat_key, cat_name, cat_desc in CATS:
     for i, c in enumerate(items):
         bc, bl = BADGE.get(c["basis"], ("#8aa0b4", c["basis"]))
         share = f'<div class="share">{esc(c["share"])}</div>' if c.get("share") else ""
+        is_news = c.get("sitekind") == "news"
+        slot_label, site_label = ("news", "News") if is_news else ("official", "Site")
         links = []
-        links.append(f'<a href="{esc(c["site"])}" target="_blank" rel="noopener">Site \u2197</a>')
+        links.append(f'<a href="{esc(c["site"])}" target="_blank" rel="noopener">{site_label} \u2197</a>')
         if c.get("demo"): links.append(f'<a href="{esc(c["demo"])}" target="_blank" rel="noopener">Demo \u2197</a>')
         if c.get("paper"): links.append(f'<a href="{esc(c["paper"])}" target="_blank" rel="noopener">Docs / whitepaper \u2197</a>')
         rows.append(f'''<div class="card">
-  <div class="imgslot"><span>image</span><a href="{esc(c["site"])}" target="_blank" rel="noopener">official \u2197</a></div>
+  <div class="imgslot"><span>image</span><a href="{esc(c["site"])}" target="_blank" rel="noopener">{slot_label} \u2197</a></div>
   <div class="body">
     <div class="chd"><span class="rank">{i+1}</span><b>{esc(c["n"])}</b></div>
     <div class="meta">{esc(c["hq"])} \u00b7 est. {esc(c["founded"])}</div>
